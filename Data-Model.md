@@ -1,5 +1,4 @@
-# Text-Fabric data model
-Text with annotations is modeled as a sequence of text positions, started with 0, without gaps.
+Text-Fabric models text with annotations as a sequence of text positions, started with 0, without gaps.
 These are the *slots*. Text objects:
 
 * are arbitrary compositions of slots, slots by themselves also function as text objects;
