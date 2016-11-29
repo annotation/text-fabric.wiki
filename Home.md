@@ -1,4 +1,4 @@
-![text-fabric](/blob/master/tf.png)
+![text-fabric](Images/tf.png)
 
 Text-Fabric is a Python3 package for Text plus Annotations.
 
