@@ -132,3 +132,6 @@ meaning
 1. four edges: 0->1, 0->2, 1->1, 1->2, all with value bar.
    Note that edges can go from a node to itself.
    Note also that two edges get new values here: 0->1 and 1->2.
+
+[Previous](File-formats)
+[Next](Api)

@@ -153,3 +153,6 @@ In Text-Fabric, we have various ways of encoding this model:
 * as plain text in `.tf` feature files
 * as python datastructures in memory
 * as compressed serializations of the same datastructures inside `.tfx` files inside `.tf` directories.
+
+[Previous](Home)
+[Next](File-formats)

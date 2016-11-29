@@ -115,3 +115,6 @@ Likewise, it is assumed that an edge feature assigns only one value to the same 
 If the data contains multiple assignments to an edge, only the last assignment will be honoured.
 
 Violations maybe reported, but processing may continue without warnings.
+
+[Previous](Data-model)
+[Next](Optimizations)

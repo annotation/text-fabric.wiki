@@ -149,3 +149,5 @@ It does not have `.f` and `.t` methods, but an `.s` method instead.
     
 Gives the sorted list of slot numbers linked to `node`.
 
+[Previous](Optimizations)
+[Next](Roadmap)

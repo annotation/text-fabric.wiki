@@ -16,5 +16,6 @@ kind of data processing we have in mind.
 
 [Data](https://github.com/dirkroorda/text-fabric-data)
 
-
+[Previous](Roadmap)
+[Next](Data-Model)
 
