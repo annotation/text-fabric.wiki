@@ -1,7 +1,11 @@
 # At a glance
 
 Text-Fabric models text with annotations as a sequence of text positions, started with 0, without gaps.
-These are the *slots*. Text objects:
+These are the *slots*.
+
+![Slots](DataModel/DataModel.001.jpeg)
+
+Text objects:
 
 * occupy arbitrary compositions of slots;
 * carry a *type* (just a string label); all slots carry a single type, the *slot type*;
