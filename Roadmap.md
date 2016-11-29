@@ -18,7 +18,40 @@ Streamline the generation of new features from other data.
 The API function [`save()`](Api#saving-features) does this.
 It can save arbitrary data of the right shape into a new features.
 As an example, see
-[tfFromLAF](/dirkroorda/text-fabric/blob/master/docs/tfFromLAF.ipynb).
+[tfFromLAF](/dirkroorda/text-fabric/blob/master/docs/tfFromLAF.ipynb)
 where we used this to generate the Text-Fabric representation of the *etcbc4c* data set from a LAF-Fabric representation.
 
-It is already very easy to write out a dictionary as a tf data file.
+# MQL export facility
+Provide a MQL export function.
+So you can turn your Text-Fabric resource into a queryable MQL database.
+
+Especially in conjunction with [Feature construction](#feature-construction)
+this is a powerful feature.
+With relative easy you can construct your own additions to the etcbc data, such as tree structures,
+accent patterns, Strong numbers.
+And in one go you can incorporate all that data together with the base data into a fresh MQL database.
+
+# Text-Fabric to SHEBANQ
+Adapt the
+[notebooks](https://shebanq.ancient-data.org/tools?goto=shebanq)
+that create shebanq data to text-fabric, assuming that all source data comes from a canonical text-fabric source.
+
+# Pipeline from ETCBC to SHEBANQ
+It is worthwhile to maintain a current version of the ETCBC data in Text-Fabric format in a
+[Github repo](/dirkroorda/text-fabric-data).
+
+This dataset should conform to certain fixed conventions as to feature names.
+Ideally, these files should be derivable directly from the *qdf* source files of the ETCBC,
+without third-party software intervening.
+
+The next step is to generate the SHEBANQ data from the 
+[text-fabric-data](/dirkroorda/text-fabric-data)
+fully automatically, preferably triggered by a commit.
+
+Then we can have a live, most recent version of the ETCBC data in SHEBANQ.
+
+# Archiving
+
+Produce a streamlined, rich **etcbc4c** version in text-fabric format,
+and archive it in an independent repository, such as we did for the previous version,
+[etcbc4b](https://easy.dans.knaw.nl/ui/datasets/id/easy-dataset:62732).
