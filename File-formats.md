@@ -1,7 +1,7 @@
 A `.tf` feature file starts with a *header*, and is followed by the actual data.
 The whole file is a plain text in UNICODE-utf8.
 
-## Header
+# Header
 A `.tf` feature file always starts with one or more metadata lines of the form
 
     @key
@@ -25,10 +25,10 @@ The rest of the metadata is optional for now, but it is recommended to put a dat
 
 The time format should be [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601).
     
-## Data
+# Data
 After the metadata, there must be exactly one blank line, and everything there after is data.
 
-### Data lines
+## Data lines
 The form of a data line is
 
     node_spec value
@@ -44,7 +44,7 @@ These fields are separated by single tabs.
 **NB**: This is the default format. Under *Optimizations* below we shall describe the bits that can be left
 out, which will lead to significant improvement in space demands and speed of processing.
 
-### Node Spec
+## Node Spec
 Every line contains a feature value that pertains to all nodes defined by its *node_spec*, or to
 all edges defined by its pair of *node_spec*s.
 
@@ -85,13 +85,13 @@ We will also be tolerant in that you may specify the end points of ranges in arb
 
     1-3 is the same as 3-1
     
-#### Edges
+## Edges
 An edge is specified by an *ordered* pair of nodes. The edge is *from* the first node in the pair *to* the second one.
 An edge spec consists of two node specs. It denotes all edges that are *from* a node denoted by the first node spec
 and *to* a node denoted by the second node spec.
 An edge might be labeled, in that case the label of the edge is specified by the *value* after the two node specs.
 
-### Value
+## Value
 
 The value is arbitrary text. 
 We do not distinguish types: all values are taken as unicode utf8 strings.
@@ -101,21 +101,12 @@ There are a few escapes:
 * `\n` newline
 Thes characters MUST always be escaped in a value string, otherwise the line as a whole might be ambiguous.
 
-### Note on redundancy
-Some features assign the same value to many nodes. 
-It is tempting to make a value definition facility, so that values are coded by short codes,
-the most frequent values getting the shortest codes. 
-After some experiments, it turned out that the overall gain was just 50%.
+# Consistency requirements
 
-I find this advantage too small to justify the increased code complexity, and above all,
-the reduced transparency of the `.tf` files.
-
-## Consistency requirements
-
-There are a few additional requirementson feature data, having to do with the fact that feature data
+There are a few additional requirements on feature data, having to do with the fact that feature data
 annotates nodes or edges of a graph.
 
-### Single values
+## Single values
 It is assumed that a node feature assigns only one value to the same node.
 If the data contains multiple assignments to a node, only the last assignment will be honoured, the previous
 ones will be discarded.
