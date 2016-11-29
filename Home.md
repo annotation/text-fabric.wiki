@@ -13,7 +13,7 @@ Have [Python3](https://www.python.org/downloads/) on your system.
 
 Optionally install [Jupyter](http://jupyter.org) as well:
 
-    (sudo) pip(3) install jupyter```
+    (sudo) pip(3) install jupyter
 
 Install Text-Fabric:
 
@@ -36,7 +36,7 @@ Enter the following text
     T = TF.load('sp lex')
 
 Maybe you have to tell Text-Fabric exactly where your data is.
-If you cloned the data into ~/github, Text-Fabric can find it.
+If you cloned the data into `~/github`, Text-Fabric can find it.
 Otherwise you have to say something like:
 
     TF = Fabric(locations='mydirectory/text-fabric-data/hebrew/etcbc4c')
