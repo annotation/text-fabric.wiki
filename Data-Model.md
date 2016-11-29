@@ -31,27 +31,31 @@ The collection of these edges from nodes of the second kind to nodes of the firs
 *feature* of edges: a mapping that assigns to each pair of nodes a boolean value: is this pair a link or not.
 This particular edge feature is called **oslots**, and every Text-Fabric dataset has such a feature.
 
-This pair of node feature **otype** and edge feature **oslots** is called the *skeleton* of a 
+This pair of node feature **otype** and edge feature **oslots** is called the *grid* of a 
 Text-Fabric dataset.
 It provides the structure of a text and its annotation, without the content of the annotations.
 Even the text itself is left out!
 
-![Skeleton](DataModel/DataModel.003.jpeg)
+![Grid](DataModel/DataModel.003.jpeg)
 
-Or 
-Text-Fabric models text with annotations as a graph with *nodes* and *edges*.
-Nodes corresponds to sets of textual positions, also known as *slots*.
-Some nodes are linked to textual postions, also called *slots*, others are linked to sets of slots.
-Thi
-Nodes are linked to each other by means of edges, and both nodes and edges can be annotated with additional
-information. 
+All other information is added to the grid as *features*: node features and edge features.
+A feature is a special aspect of the textual information, isolated as a kind of module.
+It is a collection of values which can be hung onto the grid. 
+Or, using an other metaphor: features are strings that can be stitched unto the fabric.
 
-Text-Fabric models text with annotations as a sequence of text positions, started with 0, without gaps.
-These are the *slots*.
+On of the more basic things to add to the grid is the text itself.
+Ancient texts often have several text representations, like original (unicode) characters
+or transliterated characters.
+With or without the complete set of diacritical marks.
+In Text-Fabric we do not have to choose between them: we can package each representation into 
+a feature, and add it to the fabric.
 
+We call the collection of features the *fabric* of the dataset.
+It is just a collection of strings (in the computing sense), precisely put into place.
 
+![Fabric](DataModel/DataModel.004.jpeg)
 
-
+# Model
 Text objects:
 
 * occupy arbitrary compositions of slots;
@@ -60,9 +64,7 @@ Text objects:
 * can be annotated by *features* (key-value pairs)
 * can be linked (directionally, labeled) to other text objects.
 
-This model suffices to represent intricate text with many complicated and structured annotations.
-
-The data in Text-Fabric describes an annotated directed graph with a bit of additional structure.
+The data in Text-Fabric is organized as an annotated directed graph with a bit of additional structure.
 The correspondence is
 
 * text positions => the first so many slot numbers
@@ -72,8 +74,9 @@ The correspondence is
 * labels on links between text objects => edge features
 * types of text objects => a special node feature called `otype` (read: object type)
 * extent of text objects in terms of slots => a special edge feature called `oslots` (read: object slots)
-* together, the `otype` and `oslots` feature are called the **skeleton** of a Text-Fabric dataset
+* together, the `otype` and `oslots` feature are called the **grid** of a Text-Fabric dataset
 
+# Representation
 We represent the elements that make up such a graph as follows:
 
 * nodes are integers, starting with 0, without gaps;
@@ -89,11 +92,11 @@ We represent the elements that make up such a graph as follows:
 * the `oslots` feature is an unlabeled edge feature, mapping all non-slot nodes to corresponding sets of slots;
   so there is an edge between each non-slot node and each slot *contained* by that node
 * a Text-Fabric dataset is a collection of node features and edge features containing at least the
-  skeleton features `otype` and `oslots`.
+  grid features `otype` and `oslots`.
 
-## More about the skeleton
+## More about the grid
 
-Remember that the node feature `otype` and the edge feature `oslots` constitute the *skeleton* of a Text-Fabric dataset.
+Remember that the node feature `otype` and the edge feature `oslots` constitute the *grid* of a Text-Fabric dataset.
 
 ## otype
 
@@ -125,7 +128,7 @@ It is also assumed that there is at least one slot in the dataset.
 So the `otype` feature will map node `0` on an object type, and this object type is the type of the
 (things that fill the) slots.
 
-We do not have to hard code the slot type in our program, we can find it in the skeleton data by looking at
+We do not have to hard code the slot type in our program, we can find it in the grid data by looking at
 
     otype[0]
 
@@ -143,7 +146,7 @@ such as here in a Jupyter notebook. To that end, Text-Fabric
 
 * optimizes feature data after reading it for the first time and stores it in binary form
   so that it can load fast in next invocations;
-* precomputes additional data from the skeleton features in order to provide convenient API functions
+* precomputes additional data from the grid features in order to provide convenient API functions
 
 In Text-Fabric, we have various ways of encoding this model:
 
