@@ -1,9 +1,29 @@
 # At a glance
 
+Take a text, put a grid around the words, and then leave out the words.
+What is left, are the textual positions, or *slots*.
+
+![Slots](DataModel/DataModel.001.jpg)
+
+Pieces of text correspond to phrases, clauses, sentences, verses, chapters, books.
+Draw circles around those pieces, and then leave out their contents.
+What is left, are the textual objects, or *nodes*.
+
+![Nodes](DataModel/DataModel.002.jpeg)
+
+
+Text-Fabric models text with annotations as a graph with *nodes* and *edges*.
+Nodes corresponds to sets of textual positions, also known as *slots*.
+Some nodes are linked to textual postions, also called *slots*, others are linked to sets of slots.
+Thi
+Nodes are linked to each other by means of edges, and both nodes and edges can be annotated with additional
+information. 
+
 Text-Fabric models text with annotations as a sequence of text positions, started with 0, without gaps.
 These are the *slots*.
 
-![Slots](DataModel/DataModel.001.jpg)
+
+
 
 Text objects:
 
