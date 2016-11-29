@@ -13,6 +13,7 @@ We have taken out everything that makes LAF-Fabric complicated and is not essent
 kind of data processing we have in mind.
 
 [Motivation](http://www.slideshare.net/dirkroorda/text-fabric)
+
 [Data](https://github.com/dirkroorda/text-fabric-data)
 
 
