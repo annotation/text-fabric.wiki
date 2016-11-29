@@ -1,12 +1,13 @@
+# At a glance
+
 Text-Fabric models text with annotations as a sequence of text positions, started with 0, without gaps.
 These are the *slots*. Text objects:
 
-* are arbitrary compositions of slots, slots by themselves also function as text objects;
-* are identified by numbers; the first non-slot text object starts just after the last slot;
-* carry a *type* (just a string label); and all slots carry the same type, the *slot type*;
+* occupy arbitrary compositions of slots;
+* carry a *type* (just a string label); all slots carry a single type, the *slot type*;
   e.g. *word* or *character*;
 * can be annotated by *features* (key-value pairs)
-* can be linked (directionally, labeled) to other text objects;
+* can be linked (directionally, labeled) to other text objects.
 
 This model suffices to represent intricate text with many complicated and structured annotations.
 
@@ -24,19 +25,67 @@ The correspondence is
 
 We represent the elements that make up such a graph as follows:
 
-* nodes are integers, starting with 0, without gaps
-* edges are ordered pairs of integers
-* values (for nodes and for edges) are strings (Unicode, utf8)
-* node features are mappings of integers to strings
-* edge features are mappings of pairs of integers to strings
-* the `otype` feature maps the integers `0..maxSlot` (including) to the *slot type*, 
-  where `maxSlot` is the last *slot*, and the integers `maxSlot+1..maxNode` (including)
-  to the relevant text obbject types
-* the `oslots` feature is an unlabeled edge feature, mapping all non-slot nodes to the set of slots
-  corresponding to them. So there is an edge between each non-slot node and each slot "contained" by that node
+* nodes are integers, starting with 0, without gaps;
+* the first `maxSlot` nodes correspond exactly with the slots, in the same order, where `maxSlot` is the number of slots;
+* nodes greater than *n* correspond to general text objects;
+* edges are ordered pairs of integers;
+* values (for nodes and for edges) are strings (Unicode, utf8);
+* node features are mappings of integers to strings;
+* edge features are mappings of pairs of integers to strings;
+* the `otype` feature maps
+  * the integers `0..maxSlot` (including) to the *slot type*, where `maxSlot` is the last *slot*,
+  * the integers `maxSlot+1..maxNode` (including) to the relevant text object types
+* the `oslots` feature is an unlabeled edge feature, mapping all non-slot nodes to corresponding sets of slots;
+  so there is an edge between each non-slot node and each slot *contained* by that node
 * a Text-Fabric dataset is a collection of node features and edge features containing at least the
   skeleton features `otype` and `oslots`.
 
+## More about the skeleton
+
+Remember that the node feature `otype` and the edge feature `oslots` constitute the *skeleton* of a Text-Fabric dataset.
+
+## otype
+
+A node feature, which maps each node to a label. The label typically is the kind of object that the node represents, 
+with typical values
+
+    book
+    chapter
+    verse
+    sentence
+    clause
+    phrase
+    word
+
+There is a special kind of object type, the *slot type*, which is the atomic building block of the text objects.
+It is assumed that the complete text is built from a sequence of *slots*, from slot 0 till the last slot, where 
+the slots are numbered consecutively. There must be at least one slot.
+
+All other objects are defined with respect to the *slots* they contain.
+
+The *slot type* does not have to be called `slot` literally. 
+If your basic entity is `word`, you may also call it `word`. Slots are then filled with *words*.
+You can model text on the basis of another atomic entity, such as `character`.
+In that case, slots are filled with *characters*.
+
+The only requirement is that all slots correspond exactly with the first so many nodes.
+It is also assumed that there is at least one slot in the dataset.
+
+So the `otype` feature will map node `0` on an object type, and this object type is the type of the
+(things that fill the) slots.
+
+We do not have to hard code the slot type in our program, we can find it in the skeleton data by looking at
+
+    otype[0]
+
+since there is always at least one slot.
+
+## oslots
+
+An edge feature, defining which slots are occupied by which objects.
+There is an edge from each node to each slot it contains.
+
+From this we can compute a nice node ordering, and node embedding relationships.
 When Text-Fabric works with a dataset, it reads feature data files, and offers an API to process that feature data.
 The main task of Text-Fabric is to make processing efficient, so that it can be done in interactive ways,
 such as here in a Jupyter notebook. To that end, Text-Fabric
