@@ -45,7 +45,37 @@ It is this easy to export new data as features: build the data, feed it to `TF.s
 The data will be written to the very last location in the list of locations that you specified when calling
 `Fabric()`.
 
-# Sorting nodes
+# Navigating nodes
+
+Most processing boils down to walking through the nodes by visiting node sets in a suitable order.
+Occasionally, during the walk you might want to visit embedding or embedded nodes to glean
+some feature information from them.
+
+## Walking through nodes
+
+    for n in T.N():
+        action
+
+A generator that walks through all nodes in the canonical order.
+
+**NB**: Later, under *Features* there is another convenient way to walk through nodes.
+
+## Layers
+
+Here are the methods by which you can navigate easily from a node to its embedders and embeddees.
+
+    T.L.u(node, otype=nodetype)
+    
+Produces an ordered tuple of nodes **upward** from `node`, i.e. embedder nodes of `node`.
+
+    T.L.d(node, otype=nodetype)
+    
+Produces an ordered tuple of nodes **downward** from `node`, i.e. embedded nodes of `node`.
+
+In both the `.u` and `.d` methods, if the `otype` parameter is present, the result is filtered
+and only nodes with `otype=nodetype` are retained.
+
+## Sorting nodes
 
     T.sorted(nodeset)
     
@@ -59,15 +89,6 @@ Briefly:
 * if two objects are intersecting, but none embeds the other, the one with the smallest slot that does not occur
   in the other, comes before.
   
-# Walking through nodes
-
-    for n in T.N():
-        action
-
-A generator that walks through all nodes in the canonical order.
-
-**NB**: Later, under *Features* there is another convenient way to walk through nodes.
-
 # Node features
 
     T.Fall()
@@ -128,17 +149,3 @@ It does not have `.f` and `.t` methods, but an `.s` method instead.
     
 Gives the sorted list of slot numbers linked to `node`.
 
-# Layers
-
-Here are the methods by which you can navigate easily from a node to its embedders and embeddees.
-
-    T.L.u(node, otype=nodetype)
-    
-Produces an ordered tuple of nodes **upward** from `node`, i.e. embedder nodes of `node`.
-
-    T.L.d(node, otype=nodetype)
-    
-Produces an ordered tuple of nodes **downward** from `node`, i.e. embedded nodes of `node`.
-
-In both the `.u` and `.d` methods, if the `otype` parameter is present, the result is filtered
-and only nodes with `otype=nodetype` are retained.
