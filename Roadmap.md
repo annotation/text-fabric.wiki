@@ -31,6 +31,42 @@ With relative easy you can construct your own additions to the etcbc data, such 
 accent patterns, Strong numbers.
 And in one go you can incorporate all that data together with the base data into a fresh MQL database.
 
+# Greek data
+Convert the
+[SBLGNT treebank data](https://github.com/biblicalhumanities/greek-new-testament/tree/master/syntax-trees/sblgnt)
+to a Text-Fabric data source. 
+Preparatory work already done by Cody Kingham
+[here](https://github.com/ETCBC/gnt2emdros).
+
+# Greek manuscripts
+Stitch Tommy Wasserman's
+[560 transcriptions of Jude](http://dx.doi.org/10.17026/dans-xcz-cqbr)
+onto the Text-Fabric resource obtained from the SBLGNT treebanks.
+The challenge is to make this data visual is useful ways.
+
+# Hebrew Strong numbers
+Stephen Ku has contributed Strong numbers linked to the etcbc4b version as in SHEBANQ.
+Stitch this data unto a Text-Fabric dataset of the newest etcbc4c version.
+
+The challenge is to construct a *slot mapping* from etcbc4c to etcbc4b (and etcbc4).
+
+# Hebrew accents
+David van Acker has accent data for Hebrew.
+Add it as a module to the etcbc4c text-fabric dataset.
+
+# Hebrew treebanks
+Convert Hebrew treebanks (as indicated by Randall Tan) to Text-Fabric format,
+and stitch them to the ETCBC data.
+
+Now this is an interesting challenge, because the Hebrew Treebanks are based on
+a different text (Westminster Leningrad Codex), and a different style of morphology (Groves Center).
+Yet we think we can exploit the correspondence at the word level to stitch the trees of the one text
+to the slots of the other text.
+
+# Syriac data
+There are large corpora in Syrica (Peshitta, ...).
+Transform them into Text-Fabric, and gradually add linguistic analysis as feature modules to them.
+
 # Text-Fabric to SHEBANQ
 Adapt the
 [notebooks](https://shebanq.ancient-data.org/tools?goto=shebanq)
