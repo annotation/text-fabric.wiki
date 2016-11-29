@@ -11,7 +11,34 @@ What is left, are the textual objects, or *nodes*.
 
 ![Nodes](DataModel/DataModel.002.jpeg)
 
+Nodes can be connected to other nodes by *edges*. 
+A basic function of edges is to indicate *containment*:
+*this* node corresponds to a set of slots that is
+contained in the slots of *that* node.
+But edges can also denote more abstract, linguistic relations between nodes.
 
+Nodes have types. Types are just a label that we use to make distinctions between word nodes,
+phrase nodes, ..., book nodes.
+The type assignment is an example of a *feature* of nodes: a mapping that assigns to each node
+a piece of information. The type assignment has a name: **otype**, and every Text-Fabric dataset has
+such a feature.
+
+Nodes are linked to textual positions or *slots*.
+Some nodes are linked to a single slot, others to a set of slots. 
+Nodes of the first kind are identified with their slots, they have the same number as slot as as node.
+Nodes of the second kind have an edge to every slot (which is also a node) that they are linked to.
+The collection of these edges from nodes of the second kind to nodes of the first kind, is an example of a
+*feature* of edges: a mapping that assigns to each pair of nodes a boolean value: is this pair a link or not.
+This particular edge feature is called **oslots**, and every Text-Fabric dataset has such a feature.
+
+This pair of node feature **otype** and edge feature **oslots** is called the *skeleton* of a 
+Text-Fabric dataset.
+It provides the structure of a text and its annotation, without the content of the annotations.
+Even the text itself is left out!
+
+![Skeleton](DataModel/DataModel.003.jpeg)
+
+Or 
 Text-Fabric models text with annotations as a graph with *nodes* and *edges*.
 Nodes corresponds to sets of textual positions, also known as *slots*.
 Some nodes are linked to textual postions, also called *slots*, others are linked to sets of slots.
