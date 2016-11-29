@@ -1,4 +1,4 @@
-![text-fabric](docs/tf.png)
+![logo](https://raw.github.com/dirkroorda/text-fabric/master/docs/tf.png)
 
 Text-Fabric is a Python3 package for Text plus Annotations.
 
