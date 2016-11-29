@@ -90,6 +90,15 @@ Nodes on the other hand, usually do not have empty values, and they are often sp
 especially slot (word) nodes. 
 There are quite many distinct word features, and it would be a waste to have a column of half a million incremental integers in those files.
 
+# Note on redundancy
+Some features assign the same value to many nodes. 
+It is tempting to make a value definition facility, so that values are coded by short codes,
+the most frequent values getting the shortest codes. 
+After some experiments, it turned out that the overall gain was just 50%.
+
+I find this advantage too small to justify the increased code complexity, and above all,
+the reduced transparency of the `.tf` files.
+
 # Examples
 
 Here are a few more and less contrived examples of legal feature data lines.
