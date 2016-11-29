@@ -3,6 +3,6 @@
 * [File Formats](File-formats)
   * [Optimizations](Optimizations)
 * [API](Api)
-* Importing and calling Text-Fabric
-  * [`Fabric()`](Api#importing-and-calling-text-fabric)
-  * [`T.L.u()`](Api#layers)
+  [`Fabric()`](Api#importing-and-calling-text-fabric)
+
+  [`T.L.u()`](Api#layers)
