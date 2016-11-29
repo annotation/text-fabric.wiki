@@ -1,3 +1,3 @@
 ### Text-Fabric logic
-* [Data Model](/wiki/Data-model)
+* [Data Model](/text-fabric/wiki/Data-model)
 * File Formats
