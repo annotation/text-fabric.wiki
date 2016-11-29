@@ -1,5 +1,7 @@
 ![logo](https://raw.github.com/dirkroorda/text-fabric/master/docs/tf.png)
 
+![logo](tf.png)
+
 Text-Fabric is a Python3 package for Text plus Annotations.
 
 It provides a data model, a text file format, and a binary format for (ancient) text plus
