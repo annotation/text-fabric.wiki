@@ -3,7 +3,7 @@
 Text-Fabric models text with annotations as a sequence of text positions, started with 0, without gaps.
 These are the *slots*.
 
-![Slots](DataModel/DataModel.001.jpeg)
+![Slots](DataModel/DataModel.001.jpg)
 
 Text objects:
 
