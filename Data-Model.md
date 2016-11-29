@@ -3,7 +3,7 @@
 Take a text, put a grid around the words, and then leave out the words.
 What is left, are the textual positions, or *slots*.
 
-![Slots](DataModel/DataModel.001.jpg)
+![Slots](DataModel/DataModel.001.jpeg)
 
 Pieces of text correspond to phrases, clauses, sentences, verses, chapters, books.
 Draw circles around those pieces, and then leave out their contents.
