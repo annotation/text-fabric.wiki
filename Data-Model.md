@@ -31,8 +31,8 @@ The collection of these edges from nodes of the second kind to nodes of the firs
 *feature* of edges: a mapping that assigns to each pair of nodes a boolean value: is this pair a link or not.
 This particular edge feature is called **oslots**, and every Text-Fabric dataset has such a feature.
 
-This pair of node feature **otype** and edge feature **oslots** is called the *grid* of a 
-Text-Fabric dataset.
+This pair of node feature **otype** and edge feature **oslots** is part of the so-called the *grid* of a 
+Text-Fabric dataset. (Later on we'll see a third member of the grid).
 It provides the structure of a text and its annotation, without the content of the annotations.
 Even the text itself is left out!
 
@@ -55,6 +55,18 @@ It is just a collection of strings (in the computing sense), precisely put into 
 
 ![Fabric](DataModel/DataModel.004.jpeg)
 
+Some features deserve a privileged place.
+After all, we are dealing with *text*, so we need a bit of information about which features carry
+textual representations and sectioning information (e.g. book, chapters, verses).
+
+This information is not hard-wired into Text-Fabric, but it is given in the form of a *config* feature.
+A config feature has no data, only metadata. Every Text-Fabric dataset must contain a config feature
+called **otext**, which specify which node types and features correspond to sectional units
+such as books, chapters, and verses.
+It contains also templates for generating text representations for the slots.
+
+![Text](DataModel/DataModel.005.jpeg)
+
 # Model
 Text objects:
 
@@ -74,6 +86,7 @@ The correspondence is
 * labels on links between text objects => edge features
 * types of text objects => a special node feature called `otype` (read: object type)
 * extent of text objects in terms of slots => a special edge feature called `oslots` (read: object slots)
+* specifications for sectioning and text representations => a special config feature called `otext` (read: object text)
 * together, the `otype` and `oslots` feature are called the **grid** of a Text-Fabric dataset
 
 # Representation
@@ -92,16 +105,14 @@ We represent the elements that make up such a graph as follows:
 * the `oslots` feature is an unlabeled edge feature, mapping all non-slot nodes to corresponding sets of slots;
   so there is an edge between each non-slot node and each slot *contained* by that node
 * a Text-Fabric dataset is a collection of node features and edge features containing at least the
-  grid features `otype` and `oslots`.
+  *grid* features `otype`, `oslots`, and `otext`.
 
 ## More about the grid
 
-Remember that the node feature `otype` and the edge feature `oslots` constitute the *grid* of a Text-Fabric dataset.
+## Node feature otype
 
-## otype
-
-A node feature, which maps each node to a label. The label typically is the kind of object that the node represents, 
-with typical values
+Maps each node to a label. The label typically is the kind of object that the node represents, 
+with values such as
 
     book
     chapter
@@ -134,12 +145,27 @@ We do not have to hard code the slot type in our program, we can find it in the 
 
 since there is always at least one slot.
 
-## oslots
+Note also the sectional features `book chapter verse` here.
+They will play a role in the third grid feature `otext`.
 
-An edge feature, defining which slots are occupied by which objects.
+## Edge feature oslots
+
+Defines which slots are occupied by which objects.
 There is an edge from each node to each slot it contains.
 
-From this we can compute a nice node ordering, and node embedding relationships.
+From this we can compute a nice node
+[ordering](Api#sorting-nodes),
+and node embedding relationships.
+
+## Config feature otext
+
+Declares which node types correspond to the first three levels of sectioning, usually *book*, *chapter*, *verse*.
+Also declares corresponding features to get names or numbers for sections in those levels.
+Text-Fabric uses this information to construct the so-called Text-API, with functions to convert nodes to
+section labels and vice versa, to represent section names in multiple languages, and to print
+formatted text for node sets.
+
+# Serializing and precomputing
 When Text-Fabric works with a dataset, it reads feature data files, and offers an API to process that feature data.
 The main task of Text-Fabric is to make processing efficient, so that it can be done in interactive ways,
 such as here in a Jupyter notebook. To that end, Text-Fabric

@@ -18,7 +18,13 @@ or
 
     @edge
 
+or
+
+    @config
+
 This tells Text-Fabric whether the data in the feature file is a *node* feature or an *edge* feature.
+The value `@config` means that the file will be used as configuration data. It will only have matadata.
+
 The rest of the metadata is optional for now, but it is recommended to put a date stamp in it like this
 
     @dateCreated=2016-11-20T13:26:59Z

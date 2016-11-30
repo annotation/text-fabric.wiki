@@ -17,6 +17,8 @@
     * [`T.sorted()`](Api#sorting-nodes)
   * [Text](Api#text)
     * [`T.T.languages`](Api#booknames)
+    * [`T.T.bookName()`](Api#booknames)
+    * [`T.T.bookNode()`](Api#booknames)
   * [Node features](Api#node-features)
     * [`T.Fall()`](Api#node-features)
     * [`T.F.feature.v()`](Api#node-features)

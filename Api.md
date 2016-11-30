@@ -90,6 +90,16 @@ There are several things to accomplish here, such as
 * handle multilingual book names;
 * switch between various text representations.
 
+The details of the Text API are dependent on the *grid* feature `otext`, which is a config feature.
+It defines the names of the three main section levels (usually `book`, `chapter`, `verse`).
+It loads the features it needs (so you do not have to specify those features, unless you want to
+use them via `T.F`.
+And finally, it makes some functions available by which you can make handy use of that information.
+The names of those functions may be dependent on the contents of the `otext` feature.
+For the sake of clarity, I will refer to those names by their concrete incarnations in the
+etcbc4c Hebrew text dataset, which are `book`, `chapter`, `verse`. Wherever you see
+those terms in the API documentation, remember that they are configurable by the config feature `otext`.
+
 ## Book names
 
 The names of the books may be available in multiple languages.
@@ -123,6 +133,21 @@ If `lang` can not be found,
 the value of the ordinary `book` feature of the dataset will be used.
 
 If `name` cannot be found in the specified language, `None` will be returned.
+
+## Sectioning
+
+    T.T.sectionFromNode(n, lastSlot=False, lang='en')
+
+Returns the book/chapter/verse indications that correspond to the reference node,
+which is the first or last slot belonging `n`, dependent on `lastSlot`.
+The result is a tuple, consisting of the book name (in language `lang`),
+the chapter number, and the verse number.
+
+**NB:** Sometimes a sentence or clause in a verse continue into the next verse.
+In those cases, this function will return a different results for
+`lastSlot=False`
+and
+`lastSlot=True`.
 
 # Sorting nodes
 
