@@ -1,6 +1,6 @@
-Last updated: 2016-11-29
+Last updated: 2016-11-30
 
-# T-API
+# Text-API -IN PROGRESS: multilingual book names done-
 
 Build the
 [T-Api of](http://laf-fabric.readthedocs.io/en/latest/texts/ETCBC-reference.html#texts)

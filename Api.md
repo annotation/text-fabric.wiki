@@ -15,7 +15,7 @@ The locations list is prepended with a few standard directories, such as
     .
     
 in that order. 
-So if you have stored your main LAF-Fabric dataset in `text-fabric-data` in your home directory,
+So if you have stored your main LAF-Fabric dataset in `text-fabric-data` in your `~/github` directory,
 you do not have to pass a location to Fabric.
 If you want to add features from outside this dataset, you can add the directories that contain them
 to the `locations` parameter.
@@ -27,6 +27,11 @@ In this way you can easily override certain features in the main dataset by your
 
 where `features` is a string containing space separated feature names, or an iterable of feature names.
 The feature names are just the file names without directory information and without extension.
+
+If you want to know which features were found but ignored (because the feature is also present in another,
+later, location), use:
+
+    T.ignored
 
 # Saving features
 
@@ -75,7 +80,51 @@ Produces an ordered tuple of nodes **downward** from `node`, i.e. embedded nodes
 In both the `.u` and `.d` methods, if the `otype` parameter is present, the result is filtered
 and only nodes with `otype=nodetype` are retained.
 
-## Sorting nodes
+# Text
+
+Here are the functions that give enable you to get to the actual text in the dataset.
+There are several things to accomplish here, such as
+
+* getting text given book, chapter, and verse indicators;
+* given a node, produce the book, chapter and verse indicators in which the node is contained;
+* handle multilingual book names;
+* switch between various text representations.
+
+## Book names
+
+The names of the books may be available in multiple languages.
+The book names are stored in node features with names of the form `book@`*la*,
+where *la* is the
+[ISO 639](https://nl.wikipedia.org/wiki/ISO_639)
+two-letter code for that language.
+Text-Fabric will always load these features.
+
+    T.T.languages
+
+A dictionary of the languages that are available for book names.
+
+    T.T.bookName(n, lang='en')
+
+gives the name of the book in which node `n` occurs.
+
+The `lang` parameter is a two letter language code. The default is `en` (English).
+
+If there is no feature data for the language chosen,
+the value of the ordinary `book` feature of the dataset will be returned.
+For the etcbc4c data those are Latin names.
+
+**NB:** `n` may or may not be a book node. If not, `bookName()` retrieves the embedding book node first.
+
+    T.T.bookNode(name, lang='en')
+
+gives the node of the book identified by `name` in language `lang`.
+
+If `lang` can not be found, 
+the value of the ordinary `book` feature of the dataset will be used.
+
+If `name` cannot be found in the specified language, `None` will be returned.
+
+# Sorting nodes
 
     T.sorted(nodeset)
     
