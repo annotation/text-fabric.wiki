@@ -149,5 +149,26 @@ It does not have `.f` and `.t` methods, but an `.s` method instead.
     
 Gives the sorted list of slot numbers linked to `node`.
 
+# Messaging
+
+Error and informational messages can be issued, with a time indication.
+
+    T.info(msg, tm=True, nl=True)
+    T.error(msg, tm=True, nl=True)
+    T.indent(level=None, reset=False)
+
+`info()` sends the message to standard output, `error()` to standard error.
+In a Jupyter notebook, the standard error is displayed with a reddish background color.
+
+If you want to suppress the time info, say `tm=False`.
+
+If you want to suppress the newline at the end, say `nl=False`.
+
+`indent()`
+You can indicate a level, which must be an integer.
+Subsequent `info()` and `error()` will display their messages with an indent.
+Timers at different levels are independent of each other. 
+If `reset`, the elapsed time to 0 at this level will be set to 0. 
+    
 [Previous](Optimizations)
 [Next](Roadmap)

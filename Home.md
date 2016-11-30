@@ -41,6 +41,33 @@ Otherwise you have to say something like:
 
     TF = Fabric(locations='mydirectory/text-fabric-data/hebrew/etcbc4c')
 
+As a test, perform a simple counting task (top 10 frequent verbs):
+
+    import collections
+
+    verbs = collections.Counter()
+    for w in T.F.otype.s('word'):
+        if T.F.sp.v(w) != 'verb': continue
+        verbs[T.F.lex.v(w)] +=1
+    print(''.join(
+        '{}: {}\n'.format(verb, cnt) for (verb, cnt) in sorted(
+            verbs.items() , key=lambda x: (-x[1], x[0]))[0:10],
+        )
+    )
+
+which should yield:
+
+    >MR[: 5378
+    HJH[: 3561
+    <FH[: 2629
+    BW>[: 2570
+    NTN[: 2017
+    HLK[: 1554
+    R>H[: 1298
+    CM<[: 1168
+    DBR[: 1138
+    JCB[: 1082
+
 You might want to consult the
 [notebooks](https://github.com/dirkroorda/text-fabric/tree/master/docs)
 in this repo.

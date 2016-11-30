@@ -29,4 +29,8 @@
      * [`T.E.feature.t()`](Api#edge-features)
      * [`T.Es()`](Api#edge-features)
      * [`T.E.oslots.s()`](Api#skeleton-feature-oslots)
+  * [Messaging](Api#messaging)
+     * [`TF=info()`](Api#messaging)
+     * [`TF=error()`](Api#messaging)
+     * [`TF=zero()`](Api#messaging)
 
