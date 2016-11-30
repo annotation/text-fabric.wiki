@@ -4,7 +4,8 @@
     TF = Fabric(locations=directories)
 
 Here directory is a single directory name as string, or an iterable of directories.
-These directories will be searched for `.tf` files (non-recursively), and an index of features will be made.
+These directories will be searched for `.tf` files (non-recursively),
+and an index of features will be made.
 If a `.tf` file name occurs in multiple directories, the last one encountered will be used.
 
 The locations list is prepended with a few standard directories, such as
@@ -28,8 +29,8 @@ In this way you can easily override certain features in the main dataset by your
 where `features` is a string containing space separated feature names, or an iterable of feature names.
 The feature names are just the file names without directory information and without extension.
 
-If you want to know which features were found but ignored (because the feature is also present in another,
-later, location), use:
+If you want to know which features were found but ignored
+(because the feature is also present in another, later, location), use:
 
     T.ignored
 
@@ -42,12 +43,21 @@ These parameters are dicts, mapping a feature name to its data.
 
 The data of a node feature is a dict with nodes as keys (integers!) and strings as (feature) values.
 
-The data of an edge feature is a dict with nodes as keys, and sets of dicts as values.
-The sets should be sets of nodes (integers!), and the dicts should have nodes as keys, and strings as values.
+The data of an edge feature is a dict with nodes as keys, and sets or dicts as values.
+These sets should be sets of nodes (integers!),
+and these dicts should have nodes as keys and strings as values.
 
-It is this easy to export new data as features: build the data, feed it to `TF.save()` and there you go.
+Every feature will receive metadata from `metaData`, which is a dict mapping a feature name to its metadata.
+`metaData` may also contain fields under the empty name. 
+These fields will be added to all features in `nodeFeatures` and `edgeFeatures`.
 
-The data will be written to the very last location in the list of locations that you specified when calling
+If you need to write *config* features, which are metadata-only features,
+just add the metadata under a name that is not a key in `nodeFeatures` nor in `edgeFeatures`.
+This fields will be written into a separate feature of that name, with no data associated. 
+
+It is this easy to export new data as features: build the (meta)data, feed it to `TF.save()` and there you go.
+
+The (meta)data will be written to the very last location in the list of locations that you specified when calling
 `Fabric()`.
 
 # Navigating nodes
@@ -80,25 +90,33 @@ Produces an ordered tuple of nodes **downward** from `node`, i.e. embedded nodes
 In both the `.u` and `.d` methods, if the `otype` parameter is present, the result is filtered
 and only nodes with `otype=nodetype` are retained.
 
+**NB:** Even if these functions return a single node, it is packed in a *tuple*.
+So to get the node itself, you have to dereference the tuple:
+
+    L.u(node)[0]
+
 # Text
 
-Here are the functions that give enable you to get to the actual text in the dataset.
+Here are the functions that enable you to get the actual text in the dataset.
 There are several things to accomplish here, such as
 
-* getting text given book, chapter, and verse indicators;
+* getting text given book, chapter, and verse;
 * given a node, produce the book, chapter and verse indicators in which the node is contained;
 * handle multilingual book names;
 * switch between various text representations.
 
 The details of the Text API are dependent on the *grid* feature `otext`, which is a config feature.
-It defines the names of the three main section levels (usually `book`, `chapter`, `verse`).
-It loads the features it needs (so you do not have to specify those features, unless you want to
-use them via `T.F`.
+It defines the names of the main section levels (usually `book`, `chapter`, `verse`).
+It loads the features it needs
+(so you do not have to specify those features, unless you want to use them via `T.F`).
 And finally, it makes some functions available by which you can make handy use of that information.
+
 The names of those functions may be dependent on the contents of the `otext` feature.
 For the sake of clarity, I will refer to those names by their concrete incarnations in the
-etcbc4c Hebrew text dataset, which are `book`, `chapter`, `verse`. Wherever you see
-those terms in the API documentation, remember that they are configurable by the config feature `otext`.
+etcbc4c Hebrew text dataset, which are `book`, `chapter`, `verse`.
+Wherever you see these words in the rest of this API documentation,
+either on its own, or as part of a larger word,
+remember that they have been configured by the config feature `otext`.
 
 ## Book names
 
@@ -184,7 +202,7 @@ This works for all feature names, so you can call features programmatically.
 This is the other way to walk through nodes: it returns a generator of all nodes in the canonical order
 that have the value `value` for the feature `feature`.
 
-## Skeleton feature otype
+## Grid feature otype
 
 `otype` is a special node feature and has additional capabilities.
 
@@ -213,7 +231,7 @@ Same as `.f`, but now you get the nodes that are **to** `node`.
 Again, `T.Es('feature')` is the same as `T.E.feature`, but works also if `feature` is not a valid python
 identifier.
 
-## Skeleton feature oslots
+## Grid feature oslots
 
 `oslots` is a special edge feature and is mainly used to construct other parts of the API.
 It has less capabilities, and you will rarely need it.

@@ -23,7 +23,8 @@ or
     @config
 
 This tells Text-Fabric whether the data in the feature file is a *node* feature or an *edge* feature.
-The value `@config` means that the file will be used as configuration data. It will only have matadata.
+The value `@config` means that the file will be used as configuration info.
+It will only have metadata.
 
 The rest of the metadata is optional for now, but it is recommended to put a date stamp in it like this
 
@@ -32,7 +33,7 @@ The rest of the metadata is optional for now, but it is recommended to put a dat
 The time format should be [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601).
     
 # Data
-After the metadata, there must be exactly one blank line, and everything there after is data.
+After the metadata, there must be exactly one blank line, and every line after that is data.
 
 ## Data lines
 The form of a data line is
@@ -47,12 +48,13 @@ for edge features.
 
 These fields are separated by single tabs.
 
-**NB**: This is the default format. Under *Optimizations* below we shall describe the bits that can be left
-out, which will lead to significant improvement in space demands and speed of processing.
+**NB**: This is the default format.
+Under *Optimizations* below we shall describe the bits that can be left out,
+which will lead to significant improvement in space demands and processing speed.
 
 ## Node Spec
-Every line contains a feature value that pertains to all nodes defined by its *node_spec*, or to
-all edges defined by its pair of *node_spec*s.
+Every line contains a feature value that pertains to all nodes defined by its *node_spec*,
+or to all edges defined by its pair of *node_spec*s.
 
 A node spec denotes a *set* of nodes.
 
@@ -75,7 +77,8 @@ So
 
 denotes the nodes `2`, `3`, and `4`.
 
-You can also combine numbers and ranges arbitrarily by separating them with commas. Examples
+You can also combine numbers and ranges arbitrarily by separating them with commas.
+Examples
 
     1-3,5-10,15,23-37
 
@@ -87,15 +90,18 @@ Such a specification denotes the union of what is denoted by each comma-separate
     2-3 and 3,2
     1-5,2-7 and 1-7
 
-We will also be tolerant in that you may specify the end points of ranges in arbitrary order:
+We will be tolerant in that you may specify the end points of ranges in arbitrary order:
 
     1-3 is the same as 3-1
     
 ## Edges
-An edge is specified by an *ordered* pair of nodes. The edge is *from* the first node in the pair *to* the second one.
-An edge spec consists of two node specs. It denotes all edges that are *from* a node denoted by the first node spec
-and *to* a node denoted by the second node spec.
-An edge might be labeled, in that case the label of the edge is specified by the *value* after the two node specs.
+An edge is specified by an *ordered* pair of nodes.
+The edge is *from* the first node in the pair *to* the second one.
+An edge spec consists of two node specs.
+It denotes all edges that are *from* a node denoted by the first node spec
+*to* a node denoted by the second node spec.
+An edge might be labeled,
+in that case the label of the edge is specified by the *value* after the two node specs.
 
 ## Value
 
@@ -109,8 +115,8 @@ Thes characters MUST always be escaped in a value string, otherwise the line as 
 
 # Consistency requirements
 
-There are a few additional requirements on feature data, having to do with the fact that feature data
-annotates nodes or edges of a graph.
+There are a few additional requirements on feature data, having to do with the fact that features
+annotate nodes or edges of a graph.
 
 ## Single values
 It is assumed that a node feature assigns only one value to the same node.
@@ -120,7 +126,7 @@ ones will be discarded.
 Likewise, it is assumed that an edge feature assigns only one value to the same edge.
 If the data contains multiple assignments to an edge, only the last assignment will be honoured.
 
-Violations maybe reported, but processing may continue without warnings.
+Violations maybe or may not be reported, and processing may continue without warnings.
 
 [Previous](Data-model)
 [Next](Optimizations)

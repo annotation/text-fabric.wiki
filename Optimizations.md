@@ -1,18 +1,19 @@
 It is important to avoid an explosion of redundant data in `.tf` files.
-We want the `.tf` format to be suitable for archiving, transparent to the human eye, and easy(fast) to process.
+We want the `.tf` format to be suitable for archiving, transparent to the human eye,
+and easy (i.e. fast) to process.
 
 # Using the implicit node
 You may leave out the node spec for node features, and the first node spec for edge features.
-When leaving out a node spec, you also must leave out the tab following the node spec.
+When leaving out a node spec, you must also leave out the tab following the node spec.
 
-A line with a left-out node spec denotes the singleton node set consisting of the *implicit node*. 
+A line with the first node spec left out denotes the singleton node set consisting of the *implicit node*. 
 Here are the rules for implicit nodes.
 
 * On a line where there is an explicit node spec, the implicit node is equal to the highest node
   denoted by the explicit node spec;
 * On a line without an explicit node spec, the implicit node is determined from the previous line as follows:
-  * if there is no previous line, take `0`
-  * else take the implicit node of the previous line and increment by `1`
+  * if there is no previous line, take `0`;
+  * else take the implicit node of the previous line and increment it by `1`.
 
 For edges, this optimization only happens for the *first* node spec.
 The second node spec must always be explicit.
@@ -59,8 +60,8 @@ This optimization will cause a conceptual ambiguity if there is only one field p
 or if there are only two fields in an edge feature. 
 It could mean that the (first) node spec has been left out, or that the value has been left out.
 
-In those cases we will assume that the node spec has been left out for node features, and that the value has been
-left out for edge features.
+In those cases we will assume that the node spec has been left out for node features,
+and that the value has been left out for edge features.
 
 So, in a node feature a line like this
 
@@ -72,23 +73,24 @@ Likewise, an edge feature line like this
 
     42 43
  
-means that there is an edge from `42` to `43` with empty value, and not that there is an edge from the implicit node
-to `42` with value 43.
+means that there is an edge from `42` to `43` with empty value,
+and not that there is an edge from the implicit node to `42` with value 43.
 
 An an edge feature line like this
 
     42
 
-means that there is an edge from the implicit node to `42` with the empty value, and not that there is an
-edge from the implicit node to itself with the value `42`.
+means that there is an edge from the implicit node to `42` with the empty value,
+and not that there is an edge from the implicit node to itself with the value `42`.
 
 The reason for these conventions is practical: edge features usually have empty labels, and there are many edges.
 In case of the ETCBC database, there are 1.5 million edges, so every extra character that is needed on a data line
 means that the filesize increases with 1.5 MB.
 
-Nodes on the other hand, usually do not have empty values, and they are often specified in a consecutive way,
-especially slot (word) nodes. 
-There are quite many distinct word features, and it would be a waste to have a column of half a million incremental integers in those files.
+Nodes on the other hand, usually do not have empty values,
+and they are often specified in a consecutive way, especially slot (word) nodes. 
+There are quite many distinct word features,
+and it would be a waste to have a column of half a million incremental integers in those files.
 
 # Note on redundancy
 Some features assign the same value to many nodes. 
