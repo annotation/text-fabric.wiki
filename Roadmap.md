@@ -1,18 +1,21 @@
-Last updated: 2016-11-30
+Last updated: 2016-11-01
 
-# Text-API -IN PROGRESS: multilingual book names done-
+# -IN PROGRESS- Text-API -IN PROGRESS: multilingual book names, sectioning, text representation done-
 
 Build the
 [T-Api of](http://laf-fabric.readthedocs.io/en/latest/texts/ETCBC-reference.html#texts)
 Laf-fabric into text-fabric.
 This API takes care of all matters that have to do with representing the actual text.
-E.g. `T.words(nodes, fmt='ha')` outputs a formatted text representation of all text "contained" by `nodes` in
-Hebrew unicode characters, complete with vowels and accents.
 
-Needed: a mapping of the ETCBC features that carry textual representations to more general text-fabric names for 
-formats.
+* DONE multilingual book names
+* DONE sectioning: from passage indicators to nodes and back
+* DONE definition of text formats in the `otext` config feature, plus compilation into working
+  text representation functions
+* DONE apply text representations to arbitrary sets of words
+* TO DO make functions to print the formatted text for the whole, of for given passages,
+  plus options to print verse labels as well, and the choice to output plain text or html
 
-# Feature construction -DONE-
+# -DONE- Feature construction
 
 Streamline the generation of new features from other data.
 The API function [`save()`](Api#saving-features) does this.
@@ -21,7 +24,7 @@ As an example, see
 [tfFromLAF](/dirkroorda/text-fabric/blob/master/docs/tfFromLAF.ipynb)
 where we used this to generate the Text-Fabric representation of the *etcbc4c* data set from a LAF-Fabric representation.
 
-# MQL export facility
+# -TO DO- MQL export facility
 Provide a MQL export function.
 So you can turn your Text-Fabric resource into a queryable MQL database.
 
@@ -31,30 +34,30 @@ With relative easy you can construct your own additions to the etcbc data, such 
 accent patterns, Strong numbers.
 And in one go you can incorporate all that data together with the base data into a fresh MQL database.
 
-# Greek data
+# -TO DO- Greek data
 Convert the
 [SBLGNT treebank data](https://github.com/biblicalhumanities/greek-new-testament/tree/master/syntax-trees/sblgnt)
 to a Text-Fabric data source. 
 Preparatory work already done by Cody Kingham
 [here](https://github.com/ETCBC/gnt2emdros).
 
-# Greek manuscripts
+# -TO DO- Greek manuscripts
 Stitch Tommy Wasserman's
 [560 transcriptions of Jude](http://dx.doi.org/10.17026/dans-xcz-cqbr)
 onto the Text-Fabric resource obtained from the SBLGNT treebanks.
 The challenge is to make this data visual is useful ways.
 
-# Hebrew Strong numbers
-Stephen Ku has contributed Strong numbers linked to the etcbc4b version as in SHEBANQ.
+# -IN PROGRESS- Hebrew Strong numbers
+Stephen Ku has contributed Strong numbers linked to the etcbc4 version as in SHEBANQ.
 Stitch this data unto a Text-Fabric dataset of the newest etcbc4c version.
 
 The challenge is to construct a *slot mapping* from etcbc4c to etcbc4b (and etcbc4).
 
-# Hebrew accents
+# -TO DO- Hebrew accents
 David van Acker has accent data for Hebrew.
 Add it as a module to the etcbc4c text-fabric dataset.
 
-# Hebrew treebanks
+# -TO DO- Hebrew treebanks
 Convert Hebrew treebanks (as indicated by Randall Tan) to Text-Fabric format,
 and stitch them to the ETCBC data.
 
@@ -63,16 +66,32 @@ a different text (Westminster Leningrad Codex), and a different style of morphol
 Yet we think we can exploit the correspondence at the word level to stitch the trees of the one text
 to the slots of the other text.
 
-# Syriac data
+# -TO DO- Syriac data
 There are large corpora in Syrica (Peshitta, ...).
 Transform them into Text-Fabric, and gradually add linguistic analysis as feature modules to them.
 
-# Text-Fabric to SHEBANQ
+# -IN PROGRESS- Text-Fabric to SHEBANQ
 Adapt the
 [notebooks](https://shebanq.ancient-data.org/tools?goto=shebanq)
 that create shebanq data to text-fabric, assuming that all source data comes from a canonical text-fabric source.
 
-# Pipeline from ETCBC to SHEBANQ
+* -IN PROGRESS- ketiv / qere. Although there is a new qere feature in the etcbc4c, it does not fit our purpose well
+  because there is no asscociated trailer feature for qeres.
+  My earlier approach by getting this from other files at the etcbc4c must be continued.
+  An other thing: when there is no ketiv/qere I do not want the qere to be the empty string, but
+  non-existent. That will make this feature much smaller, and the logic is better: if there is a qere, take it
+  (even if it is the empty string), and if not, take the `g_word_utf8` as usual. 
+* -IN PROGRESS- Lexicon: I will create a new kind of node type: `lexeme`, which contains the lexemes and every lexeme node
+  will be linked to the slots that are filled by its occurrences.
+  So you can get the lexeme of a word occurrence at slot s by `L.u(s, 'lexeme')`, and by `L.d(l, 'word')`
+  you get all the occurrences of a lexeme. This is new, and it will also show up in the MQL export,
+  maybe it will give rise to interesting queries.
+* -IN-PROGRESS- Phonetic representation. Just adapt my phono notebook to the subtle differences of the text features.
+  I will add it as new formats: `text-phono-full` and `text-phono-plain`.
+* -TO DO- There is also paragraph information. I will try and see if I can make yet another node type: `para`,
+  and link it to the slots.
+
+# -TO DO- Pipeline from ETCBC to SHEBANQ
 It is worthwhile to maintain a current version of the ETCBC data in Text-Fabric format in a
 [Github repo](/dirkroorda/text-fabric-data).
 
@@ -86,7 +105,7 @@ fully automatically, preferably triggered by a commit.
 
 Then we can have a live, most recent version of the ETCBC data in SHEBANQ.
 
-# Archiving
+# -TO DO- Archiving
 
 Produce a streamlined, rich **etcbc4c** version in text-fabric format,
 and archive it in an independent repository, such as we did for the previous version,
