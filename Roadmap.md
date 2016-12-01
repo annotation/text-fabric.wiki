@@ -1,17 +1,17 @@
 Last updated: 2016-11-01
 
-# -IN PROGRESS- Text-API -IN PROGRESS: multilingual book names, sectioning, text representation done-
+# -IN PROGRESS- Text-API
 
 Build the
 [T-Api of](http://laf-fabric.readthedocs.io/en/latest/texts/ETCBC-reference.html#texts)
 Laf-fabric into text-fabric.
 This API takes care of all matters that have to do with representing the actual text.
 
-* DONE multilingual book names
-* DONE sectioning: from passage indicators to nodes and back
-* DONE definition of text formats in the `otext` config feature, plus compilation into working
+* -DONE- multilingual book names
+* -DONE- sectioning: from passage indicators to nodes and back
+* -DONE- definition of text formats in the `otext` config feature, plus compilation into working
   text representation functions
-* DONE apply text representations to arbitrary sets of words
+* -DONE- apply text representations to arbitrary sets of words
 * TO DO make functions to print the formatted text for the whole, of for given passages,
   plus options to print verse labels as well, and the choice to output plain text or html
 
