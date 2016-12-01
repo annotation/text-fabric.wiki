@@ -106,17 +106,22 @@ There are several things to accomplish here, such as
 * switch between various text representations.
 
 The details of the Text API are dependent on the *grid* feature `otext`, which is a config feature.
-It defines the names of the main section levels (usually `book`, `chapter`, `verse`).
+It defines the main section levels (usually `book`, `chapter`, `verse`).
 It loads the features it needs
 (so you do not have to specify those features, unless you want to use them via `T.F`).
 And finally, it makes some functions available by which you can make handy use of that information.
 
-The names of those functions may be dependent on the contents of the `otext` feature.
-For the sake of clarity, I will refer to those names by their concrete incarnations in the
-etcbc4c Hebrew text dataset, which are `book`, `chapter`, `verse`.
-Wherever you see these words in the rest of this API documentation,
-either on its own, or as part of a larger word,
-remember that they have been configured by the config feature `otext`.
+In Text-Fabric, we call the main section level `book`, the second level `chapter`, and the third level `verse`.
+Your data set may have other names for the corresponding node types and features.
+The task of the `otext` feature is to declare which node type and feature
+correspond with which section level.
+
+In that way, from the point of view of the Text API, every dataset has books, chapters and verses.
+For the moment we also assume that books have names with potentially multilingual representations.
+Chapters and verses have numbers, not subject to multiple language translation.
+
+**NB** Chapter and verse numbers will still be considered to be strings, not integers.
+If you need integer values, you have to do the conversion yourself (`int(chapter)`).
 
 ## Book names
 
@@ -161,11 +166,69 @@ which is the first or last slot belonging `n`, dependent on `lastSlot`.
 The result is a tuple, consisting of the book name (in language `lang`),
 the chapter number, and the verse number.
 
+**NB:** The chapter number and verse number are returned as *strings*, not as integers.
+Conceivably, other works might have chapter and verse numbers like `XIV`, '3A', '4.5'.
+That's why.
+
 **NB:** Sometimes a sentence or clause in a verse continue into the next verse.
 In those cases, this function will return a different results for
 `lastSlot=False`
 and
 `lastSlot=True`.
+
+    T.T.nodeFromSection(section, lang='en')
+
+Given a `section` specification, return the node of it.
+`section` is a tuple, consisting of a book name (in language `lang`), and
+a chapter number and a verse number (both as strings).
+The verse number may be left out, the result is then a chapter node.
+Both verse and chapter numbers may be left out, the result is then a book node.
+If all three are present, de result is a verse node.
+
+## Text representation
+
+Text can be represented in multiple ways.
+We provide a number of formats with structured names.
+
+A format name is a string of keywords separated by `-`:
+
+*what*`-`*how*`-`*fullness*`-`*modifier*
+
+Currently, the following are defined (and most combinations of them supported as wel).
+In order to see what formats exist for your data set, use
+
+    T.T.formats
+
+Remember that the formats are defined in the `otext` grid config feature of your set,
+not by Text-Fabric.
+
+keyword    | value   | meaning
+-----------|---------|-------------------------------------------------------------------------------------
+*what*     | `text`  | words as they belong to the text
+           | `lex`   | lexemes of the words
+*how*      | `orig`  | in the original script (Hebrew, Greek, Syriac) (all unicode)
+           | `trans` | in (latin) transliteration
+           | `phono` | in phonetic/phonological transcription
+*fullness* | `full`  | complete with accents and all diacritical marks
+           | `plain` | with accents and diacritical marks stripped, in Hebrew only the consonants are left
+*modifier* | `ketiv` | (Hebrew): where there is ketiv/qere, follow ketiv instead of qere (default);
+ 
+The default format is `text-orig-full`, we assume that every TF dataset defines this format.
+
+Now we can define the functions that use these formats.
+
+    T.T.text(slots, fmt=None)
+
+Gives the text that corresponds to the slots, which can be an arbitrary iterable of slots.
+No attempt will be made to sort the slots, if you need order, it is better to order
+the slots between you feed them to `text()`.
+
+The format is given with `fmt`, with default `text-orig-full`.
+If the `fmt` cannot be found, the default is taken.
+If the default format is not defined in the dataset, the slot numbers will be output instead.
+
+This function does not give error messages, because that could easily overwhelm
+the output stream, especially in a notebook.
 
 # Sorting nodes
 

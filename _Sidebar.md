@@ -20,6 +20,9 @@
     * [`T.T.bookName()`](Api#booknames)
     * [`T.T.bookNode()`](Api#booknames)
     * [`T.T.sectionFromNode()`](Api#sectioning)
+    * [`T.T.nodeFromSection()`](Api#sectioning)
+    * [`T.T.formats`](Api#text-representation)
+    * [`T.T.text()`](Api#text-representation)
   * [Node features](Api#node-features)
     * [`T.Fall()`](Api#node-features)
     * [`T.F.feature.v()`](Api#node-features)
@@ -38,5 +41,5 @@
   * [Messaging](Api#messaging)
     * [`TF=info()`](Api#messaging)
     * [`TF=error()`](Api#messaging)
-    * [`TF=zero()`](Api#messaging)
+    * [`TF=indent()`](Api#messaging)
 

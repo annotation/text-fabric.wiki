@@ -24,13 +24,20 @@ a piece of information to each node.
 This type assignment has a name: **otype**, and every Text-Fabric dataset has
 such a feature.
 
-Nodes are linked to textual positions or *slots*.
-Some nodes are linked to a single slot, others to a set of slots. 
+Nodes may be linked to textual positions or *slots*.
+Some nodes are linked to a single slot, others to a set of slots, and yet others to no slots at all. 
+
 Nodes of the first kind are identified with their slots, they have the same number as slot as they have as node.
+
 Nodes of the second kind have an edge to every slot (which is also a node) that they are linked to.
 The collection of these edges from nodes of the second kind to nodes of the first kind, is an example of a
 *feature* of edges: a mapping that assigns to each pair of nodes a boolean value: is this pair a link or not?
 This particular edge feature is called **oslots**, and every Text-Fabric dataset has such a feature.
+
+Nodes of the third kind represent information that is not part of the main body of text.
+We could represent the lexicon in this way.
+However, it is also possible to consider *lexeme* as a node type, where every lexeme node is linked
+to the set of slots that have an occurrence of that lexeme.
 
 These two features **otype** and **oslots** are part of the so-called *grid* of a 
 Text-Fabric dataset. (Later on we'll see a third member of the grid).
