@@ -69,8 +69,9 @@ which should yield:
     JCB[: 1082
 
 You might want to consult the
-[notebooks](https://github.com/dirkroorda/text-fabric/tree/master/docs)
+[tf notebook](https://github.com/dirkroorda/text-fabric/tree/master/docs/tf.ipynb)
 in this repo.
+It contains a lot of test cases and elementary examples of what Text-Fabric can do.
 
 # About
 
