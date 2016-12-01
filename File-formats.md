@@ -111,7 +111,14 @@ There are a few escapes:
 * `\\` backslash
 * `\t` tab
 * `\n` newline
-Thes characters MUST always be escaped in a value string, otherwise the line as a whole might be ambiguous.
+These characters MUST always be escaped in a value string, otherwise the line as a whole might be ambiguous.
+
+**NB:**
+There is no representation for the absence of a value. 
+The empty string as value means that there is a value and it is the empty string.
+If you want to describe the fact that node `n` does not have a value for the feature in question,
+the node must be left out of the feature.
+In order words, there should be no data line in the feature that targets this node.
 
 # Consistency requirements
 

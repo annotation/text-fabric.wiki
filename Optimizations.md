@@ -92,6 +92,28 @@ and they are often specified in a consecutive way, especially slot (word) nodes.
 There are quite many distinct word features,
 and it would be a waste to have a column of half a million incremental integers in those files.
 
+# Absence of values
+
+Say you have a node feature assigning a value to only 2000 of 400,000 nodes.
+(The Hebrew `qere` would be an example).
+It is better to make sure that the absent values are not coded as the empty string.
+So the feature data will look like 2000 lines, each with a node spec, rather than a sequence
+of 400,000 lines, most empty.
+
+If you want to leave out just a few isolated cases in a feature where most nodes get a value, you can do it like this:
+
+    @node
+
+    x0000
+    ...
+    x1000
+    1002 x1002
+    x1003
+    ...
+    x9999
+
+Here all 10,000 nodes get a value, except node `1001`.
+
 # Note on redundancy
 Some features assign the same value to many nodes. 
 It is tempting to make a value definition facility, so that values are coded by short codes,
