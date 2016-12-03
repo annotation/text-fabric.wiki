@@ -69,10 +69,16 @@ textual representations and sectioning information (e.g. books, chapters, verses
 
 This information is not hard-wired into Text-Fabric, but it is given in the form of a *config* feature.
 A config feature has no data, only metadata.
-Every Text-Fabric dataset must contain a config feature called **otext**,
+Every Text-Fabric dataset may contain a config feature called **otext**,
 which specifies which node types and features correspond to sectional units
 such as books, chapters, and verses.
 It also contains templates for generating text representations for the slots.
+
+The **otext** feature is optional, because not all Text-Fabric datasets are expected to have extensive
+sectioning and text representation definitions.
+Especially when you are in the process of converting a data source (such as a treebanks set)
+into a Text-Fabric dataset, it is handy that Text-Fabric can load the data without bothering
+about these matters.
 
 ![Text](DataModel/DataModel.005.jpeg)
 
@@ -106,9 +112,9 @@ The correspondence is
   those labels come on top of the implicit label. 
 * types of text objects => a special node feature called `otype` (read: object type)
 * extent of text objects in terms of slots => a special edge feature called `oslots` (read: object slots)
-* specifications for sectioning and representing text => a special config feature called `otext` (read: object text)
+* optional specifications for sectioning and representing text => a special config feature called `otext` (read: object text)
 
-Together, the `otype`, `oslots`, and `otext` features are called the **grid** of a Text-Fabric dataset.
+Together, the `otype`, `oslots`, and the optional `otext` features are called the **grid** of a Text-Fabric dataset.
 
 # Representation
 We represent the elements that make up such a graph as follows:
@@ -126,7 +132,7 @@ We represent the elements that make up such a graph as follows:
 * the `oslots` feature is an unlabeled edge feature, mapping all non-slot nodes to sets of slots;
   so there is an `oslots` edge between each non-slot node and each slot *contained* by that node;
 * a Text-Fabric dataset is a collection of node features and edge features containing at least the
-  *grid* features `otype`, `oslots`, and `otext`.
+  *grid* features `otype`, `oslots`, and, optionally `otext`.
 
 ## More about the grid
 
@@ -166,7 +172,7 @@ The `otype` feature will map node `0` to a node type,
 and this node type is the type of all subsequent slots and also of the things that fill the slots.
 
 Note also the sectional features `book chapter verse` here.
-They will play a role in the third grid feature `otext`.
+They will play a role in the third, optional, grid feature `otext`.
 
 ## oslots: edge feature
 
@@ -180,14 +186,18 @@ It gives also rise to a canonical
 [ordering](Api#sorting-nodes)
 of nodes.
 
-## otext: config feature
+## otext: config feature (optional)
 
 Declares which node types correspond to the first three levels of sectioning, usually *book*, *chapter*, *verse*.
 Also declares the corresponding features to get the names or numbers of the sections in those levels.
 Text-Fabric uses this information to construct the so-called Text-API, with functions to
+
 * convert nodes to section labels and vice versa,
 * represent section names in multiple languages,
 * print formatted text for node sets.
+
+If information about sections or text representations are missing, Text-Fabric will build a reduced Text-API
+for you, but it will continue.
 
 # Serializing and precomputing
 When Text-Fabric works with a dataset, it reads feature data files, and offers an API to process that data.

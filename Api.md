@@ -123,6 +123,11 @@ Chapters and verses have numbers, not subject to multiple language translation.
 **NB** Chapter and verse numbers will still be considered to be strings, not integers.
 If you need integer values, you have to do the conversion yourself (`int(chapter)`).
 
+**NB**
+If `otext` is missing, the Text API will not be build.
+If it exists, but does not specify sections, that part of the Text API will not be built.
+Likewise for text representations. 
+
 ## Book names
 
 The names of the books may be available in multiple languages.
