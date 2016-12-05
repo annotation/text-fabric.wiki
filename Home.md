@@ -33,7 +33,8 @@ Enter the following text
 
     from tf.fabric import Fabric
     TF = Fabric()
-    T = TF.load('sp lex')
+    api = TF.load('sp lex')
+    api.makeAvailableIn(globals())
 
 Maybe you have to tell Text-Fabric exactly where your data is.
 If you cloned the data into `~/github`, Text-Fabric can find it.
@@ -46,9 +47,9 @@ As a test, perform a simple counting task (top 10 frequent verbs):
     import collections
 
     verbs = collections.Counter()
-    for w in T.F.otype.s('word'):
-        if T.F.sp.v(w) != 'verb': continue
-        verbs[T.F.lex.v(w)] +=1
+    for w in F.otype.s('word'):
+        if F.sp.v(w) != 'verb': continue
+        verbs[F.lex.v(w)] +=1
     print(''.join(
         '{}: {}\n'.format(verb, cnt) for (verb, cnt) in sorted(
             verbs.items() , key=lambda x: (-x[1], x[0]))[0:10],
@@ -69,7 +70,7 @@ which should yield:
     JCB[: 1082
 
 You might want to consult the
-[tf notebook](https://github.com/dirkroorda/text-fabric/tree/master/docs/tf.ipynb)
+[tutorial](https://github.com/dirkroorda/text-fabric/tree/master/docs/tutorial.ipynb)
 in this repo.
 It contains a lot of test cases and elementary examples of what Text-Fabric can do.
 

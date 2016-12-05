@@ -1,6 +1,8 @@
-Last updated: 2016-11-01
+Last updated: 2016-12-05
 
-# -IN PROGRESS- Text-API
+# Text-Fabric API
+
+## -DONE- Text-API
 
 Build the
 [T-Api of](http://laf-fabric.readthedocs.io/en/latest/texts/ETCBC-reference.html#texts)
@@ -12,10 +14,8 @@ This API takes care of all matters that have to do with representing the actual 
 * -DONE- definition of text formats in the `otext` config feature, plus compilation into working
   text representation functions
 * -DONE- apply text representations to arbitrary sets of words
-* TO DO make functions to print the formatted text for the whole, of for given passages,
-  plus options to print verse labels as well, and the choice to output plain text or html
 
-# -DONE- Feature construction
+## -DONE- Feature construction
 
 Streamline the generation of new features from other data.
 The API function [`save()`](Api#saving-features) does this.
@@ -24,7 +24,7 @@ As an example, see
 [tfFromLAF](/dirkroorda/text-fabric/blob/master/docs/tfFromLAF.ipynb)
 where we used this to generate the Text-Fabric representation of the *etcbc4c* data set from a LAF-Fabric representation.
 
-# -TO DO- MQL export facility
+## -TO DO- MQL export facility
 Provide a MQL export function.
 So you can turn your Text-Fabric resource into a queryable MQL database.
 
@@ -34,43 +34,10 @@ With relative easy you can construct your own additions to the etcbc data, such 
 accent patterns, Strong numbers.
 And in one go you can incorporate all that data together with the base data into a fresh MQL database.
 
-# -TO DO- Greek data
-Convert the
-[SBLGNT treebank data](https://github.com/biblicalhumanities/greek-new-testament/tree/master/syntax-trees/sblgnt)
-to a Text-Fabric data source. 
-Preparatory work already done by Cody Kingham
-[here](https://github.com/ETCBC/gnt2emdros).
+# Data Preparation
 
-# -TO DO- Greek manuscripts
-Stitch Tommy Wasserman's
-[560 transcriptions of Jude](http://dx.doi.org/10.17026/dans-xcz-cqbr)
-onto the Text-Fabric resource obtained from the SBLGNT treebanks.
-The challenge is to make this data visual is useful ways.
+## -IN PROGRESS- Prepare ETCBC4C dataset in .tf format
 
-# -IN PROGRESS- Hebrew Strong numbers
-Stephen Ku has contributed Strong numbers linked to the etcbc4 version as in SHEBANQ.
-Stitch this data unto a Text-Fabric dataset of the newest etcbc4c version.
-
-The challenge is to construct a *slot mapping* from etcbc4c to etcbc4b (and etcbc4).
-
-# -TO DO- Hebrew accents
-David van Acker has accent data for Hebrew.
-Add it as a module to the etcbc4c text-fabric dataset.
-
-# -TO DO- Hebrew treebanks
-Convert Hebrew treebanks (as indicated by Randall Tan) to Text-Fabric format,
-and stitch them to the ETCBC data.
-
-Now this is an interesting challenge, because the Hebrew Treebanks are based on
-a different text (Westminster Leningrad Codex), and a different style of morphology (Groves Center).
-Yet we think we can exploit the correspondence at the word level to stitch the trees of the one text
-to the slots of the other text.
-
-# -TO DO- Syriac data
-There are large corpora in Syrica (Peshitta, ...).
-Transform them into Text-Fabric, and gradually add linguistic analysis as feature modules to them.
-
-# -IN PROGRESS- Text-Fabric to SHEBANQ
 Adapt the
 [notebooks](https://shebanq.ancient-data.org/tools?goto=shebanq)
 that create shebanq data to text-fabric, assuming that all source data comes from a canonical text-fabric source.
@@ -99,13 +66,64 @@ This dataset should conform to certain fixed conventions as to feature names.
 Ideally, these files should be derivable directly from the *qdf* source files of the ETCBC,
 without third-party software intervening.
 
+## -TO DO- Import the ETCBC4C dataset into SHEBANQ
 The next step is to generate the SHEBANQ data from the 
 [text-fabric-data](/dirkroorda/text-fabric-data)
 fully automatically, preferably triggered by a commit.
-
 Then we can have a live, most recent version of the ETCBC data in SHEBANQ.
 
+# Other Corpora
+
+## -IN PROGRESS- Greek data
+Convert the
+[SBLGNT treebank data](https://github.com/biblicalhumanities/greek-new-testament/tree/master/syntax-trees/sblgnt)
+[here](https://github.com/ETCBC/gnt2emdros)
+to a Text-Fabric data source. 
+Preparatory work already done by Cody Kingham.
+On Friday 2016-12-02 Cody and Dirk achieved a full conversion from SBLGNT to TF.
+There are still a few rough edges.
+
+## -TO DO- Greek manuscripts
+Stitch Tommy Wasserman's
+[560 transcriptions of Jude](http://dx.doi.org/10.17026/dans-xcz-cqbr)
+onto the Text-Fabric resource obtained from the SBLGNT treebanks.
+The challenge is to make this data visual is useful ways.
+
+## -TO DO- Syriac data
+There are large corpora in Syrica (Peshitta, ...).
+Transform them into Text-Fabric, and gradually add linguistic analysis as feature modules to them.
+
+# Enrich Hebrew data by contributions from outside ETCBC
+
+## -IN PROGRESS- Hebrew Strong numbers
+Stephen Ku has contributed Strong numbers linked to the etcbc4 version as in SHEBANQ.
+Stitch this data unto a Text-Fabric dataset of the newest etcbc4c version.
+
+The challenge is to construct a *slot mapping* from etcbc4c to etcbc4b (and etcbc4).
+
+## -TO DO- Hebrew accents
+David van Acker has accent data for Hebrew.
+Add it as a module to the etcbc4c text-fabric dataset.
+
+## -TO DO- Hebrew treebanks
+Convert Hebrew treebanks (as indicated by Randall Tan) to Text-Fabric format,
+and stitch them to the ETCBC data.
+
+Now this is an interesting challenge, because the Hebrew Treebanks are based on
+a different text (Westminster Leningrad Codex), and a different style of morphology (Groves Center).
+Yet we think we can exploit the correspondence at the word level to stitch the trees of the one text
+to the slots of the other text.
+
 # -TO DO- Archiving
+
+## Archiving at Github/Zenodo
+
+Collect significant data sources on github, preferably in 
+[text-fabric-data](https://github.com/dirkroorda/text-fabric-data)
+Whenever a data set is has crystallized out, archive a snapshot at
+[Zenodo](https://zenodo.org).
+
+## Archiving at DANS
 
 Produce a streamlined, rich **etcbc4c** version in text-fabric format,
 and archive it in an independent repository, such as we did for the previous version,

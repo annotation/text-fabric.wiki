@@ -1,9 +1,14 @@
+**NB:**
+See the
+[tutorial](https://github.com/dirkroorda/text-fabric/tree/master/docs/tutorial.ipynb)
+for examples of how to use the Text-Fabric API.
+
 # Importing and calling Text-Fabric
 
     from tf.fabric import Fabric
     TF = Fabric(locations=directories)
 
-Here directory is a single directory name as string, or an iterable of directories.
+Here directory is string with directory names separated by newlines, or an iterable of directories.
 These directories will be searched for `.tf` files (non-recursively),
 and an index of features will be made.
 If a `.tf` file name occurs in multiple directories, the last one encountered will be used.
@@ -24,15 +29,37 @@ In this way you can easily override certain features in the main dataset by your
 
 # Loading features
 
-    T = TF.load(features)
+    api = TF.load(features)
 
 where `features` is a string containing space separated feature names, or an iterable of feature names.
 The feature names are just the file names without directory information and without extension.
 
+The features will be load rather silently, most messages will be suppressed.
+After loading you can view all messages by saying:
+
+    api.loadlog()
+
+Time consuming operations will always be announced, so that you know what Text-Fabric is doing.
+
 If you want to know which features were found but ignored
 (because the feature is also present in another, later, location), use:
 
-    T.ignored
+    api.ignored
+
+# After loading
+
+After having loaded the features by `api = TF.load(...)`, the `api` harbors your API.
+You can access node feature `mydata` by `api.F.mydata.v(node)`,
+edge feature `mylink` by `api.E.mylink.v(node)`, and so on.
+
+If you are working a single data source in your program, it is a bit tedious
+to write the initial `api.` all the time. It is easy to get rid of it.
+Just say, at the start of your program, but after the `api = load()` command:
+
+    api.makeAvailableIn(globals())    
+
+This will export every member of the API (such as `N`, `F`, `E`, `L`, `T`, `info`) to the global namespace.
+From now on, we will omit the `api.` in our documentation.
 
 # Saving features
 
@@ -68,7 +95,7 @@ some feature information from them.
 
 ## Walking through nodes
 
-    for n in T.N():
+    for n in N():
         action
 
 A generator that walks through all nodes in the canonical order.
@@ -79,11 +106,11 @@ A generator that walks through all nodes in the canonical order.
 
 Here are the methods by which you can navigate easily from a node to its embedders and embeddees.
 
-    T.L.u(node, otype=nodetype)
+    L.u(node, otype=nodetype)
     
 Produces an ordered tuple of nodes **upward** from `node`, i.e. embedder nodes of `node`.
 
-    T.L.d(node, otype=nodetype)
+    L.d(node, otype=nodetype)
     
 Produces an ordered tuple of nodes **downward** from `node`, i.e. embedded nodes of `node`.
 
@@ -108,7 +135,7 @@ There are several things to accomplish here, such as
 The details of the Text API are dependent on the *grid* feature `otext`, which is a config feature.
 It defines the main section levels (usually `book`, `chapter`, `verse`).
 It loads the features it needs
-(so you do not have to specify those features, unless you want to use them via `T.F`).
+(so you do not have to specify those features, unless you want to use them via `F`).
 And finally, it makes some functions available by which you can make handy use of that information.
 
 In Text-Fabric, we call the main section level `book`, the second level `chapter`, and the third level `verse`.
@@ -137,11 +164,11 @@ where *la* is the
 two-letter code for that language.
 Text-Fabric will always load these features.
 
-    T.T.languages
+    T.languages
 
 A dictionary of the languages that are available for book names.
 
-    T.T.bookName(n, lang='en')
+    T.bookName(n, lang='en')
 
 gives the name of the book in which node `n` occurs.
 
@@ -153,7 +180,7 @@ For the etcbc4c data those are Latin names.
 
 **NB:** `n` may or may not be a book node. If not, `bookName()` retrieves the embedding book node first.
 
-    T.T.bookNode(name, lang='en')
+    T.bookNode(name, lang='en')
 
 gives the node of the book identified by `name` in language `lang`.
 
@@ -164,7 +191,7 @@ If `name` cannot be found in the specified language, `None` will be returned.
 
 ## Sectioning
 
-    T.T.sectionFromNode(n, lastSlot=False, lang='en')
+    T.sectionFromNode(n, lastSlot=False, lang='en')
 
 Returns the book/chapter/verse indications that correspond to the reference node,
 which is the first or last slot belonging `n`, dependent on `lastSlot`.
@@ -181,7 +208,7 @@ In those cases, this function will return a different results for
 and
 `lastSlot=True`.
 
-    T.T.nodeFromSection(section, lang='en')
+    T.nodeFromSection(section, lang='en')
 
 Given a `section` specification, return the node of it.
 `section` is a tuple, consisting of a book name (in language `lang`), and
@@ -202,7 +229,7 @@ A format name is a string of keywords separated by `-`:
 Currently, the following are defined (and most combinations of them supported as wel).
 In order to see what formats exist for your data set, use
 
-    T.T.formats
+    T.formats
 
 Remember that the formats are defined in the `otext` grid config feature of your set,
 not by Text-Fabric.
@@ -222,7 +249,7 @@ The default format is `text-orig-full`, we assume that every TF dataset defines 
 
 Now we can define the functions that use these formats.
 
-    T.T.text(slots, fmt=None)
+    T.text(slots, fmt=None)
 
 Gives the text that corresponds to the slots, which can be an arbitrary iterable of slots.
 No attempt will be made to sort the slots, if you need order, it is better to order
@@ -237,7 +264,7 @@ the output stream, especially in a notebook.
 
 # Sorting nodes
 
-    T.sorted(nodeset)
+    sortNodes(nodeset)
     
 delivers `nodeset` as a tuple sorted by the canonical ordering.
 Briefly:
@@ -251,21 +278,21 @@ Briefly:
   
 # Node features
 
-    T.Fall()
+    Fall()
 
 Returns a sorted list of all usable, loaded feature names.
 
-    T.F.feature.v(node)
+    F.feature.v(node)
     
 Get the value of a `feature` for `node`.
 The feature name can be used unquoted if it is a valid python identifier.
 If not, you should say:
 
-    T.Fs('feature').v(node)
+    Fs('feature').v(node)
 
 This works for all feature names, so you can call features programmatically.
 
-    T.F.feature.s(value)
+    F.feature.s(value)
     
 This is the other way to walk through nodes: it returns a generator of all nodes in the canonical order
 that have the value `value` for the feature `feature`.
@@ -274,29 +301,29 @@ that have the value `value` for the feature `feature`.
 
 `otype` is a special node feature and has additional capabilities.
 
-* `T.F.otype.slotType` is the node type that can fill the slots (usually: `word`)
-* `T.F.otype.maxSlot` is the largest slot number
-* `T.F.otype.maxNode` is the largest node number
-* `T.F.otype.all` is a list of all *otypes* from big to small (from books through clauses to words)
+* `F.otype.slotType` is the node type that can fill the slots (usually: `word`)
+* `F.otype.maxSlot` is the largest slot number
+* `F.otype.maxNode` is the largest node number
+* `F.otype.all` is a list of all *otypes* from big to small (from books through clauses to words)
 
 # Edge features
 
-    T.Eall()
+    Eall()
 
 Returns a sorted list of all usable, loaded edge names.
 
-    T.E.feature.f(node)
+    E.feature.f(node)
     
 Get the nodes reached by edges **from** `node`.
 The result is an order tuple (again, in the canonical node ordering).
 The members of the result are just nodes, if `feature` describes edges without labels.
 Otherwise the members are pairs (tuples) of a node and a value.
 
-    T.E.feature.t(node)
+    E.feature.t(node)
 
 Same as `.f`, but now you get the nodes that are **to** `node`.
 
-Again, `T.Es('feature')` is the same as `T.E.feature`, but works also if `feature` is not a valid python
+Again, `Es('feature')` is the same as `E.feature`, but works also if `feature` is not a valid python
 identifier.
 
 ## Grid feature oslots
@@ -305,7 +332,7 @@ identifier.
 It has less capabilities, and you will rarely need it.
 It does not have `.f` and `.t` methods, but an `.s` method instead.
 
-    T.E.monads.s(node)
+    E.monads.s(node)
     
 Gives the sorted list of slot numbers linked to `node`.
 
@@ -313,9 +340,9 @@ Gives the sorted list of slot numbers linked to `node`.
 
 Error and informational messages can be issued, with a time indication.
 
-    T.info(msg, tm=True, nl=True)
-    T.error(msg, tm=True, nl=True)
-    T.indent(level=None, reset=False)
+    info(msg, tm=True, nl=True)
+    error(msg, tm=True, nl=True)
+    indent(level=None, reset=False)
 
 `info()` sends the message to standard output, `error()` to standard error.
 In a Jupyter notebook, the standard error is displayed with a reddish background color.
