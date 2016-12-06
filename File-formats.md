@@ -26,6 +26,16 @@ This tells Text-Fabric whether the data in the feature file is a *node* feature 
 The value `@config` means that the file will be used as configuration info.
 It will only have metadata.
 
+There must also be a type declaration:
+
+    @valueType=type
+
+where type is `str` or `int`.
+`@valueType` declares the type of the values in this feature file.
+If it is anything other than `str` (=*string*), Text-Fabric will convert it to that type when it reads 
+the data from the file.
+Currently, the only other supported type is `int` for integers.
+
 The rest of the metadata is optional for now, but it is recommended to put a date stamp in it like this
 
     @dateCreated=2016-11-20T13:26:59Z
@@ -106,7 +116,10 @@ in that case the label of the edge is specified by the *value* after the two nod
 ## Value
 
 The value is arbitrary text. 
-We do not distinguish types: all values are taken as unicode utf8 strings.
+The type of the value must conform to the `@valueType` declaration in the feature file.
+If it is missing, it is assumed to be `str`, which is the type of Unicode-UTF8 strings.
+If it is `int`, it should be a valid representation of an integer number,
+
 There are a few escapes:
 * `\\` backslash
 * `\t` tab
@@ -119,6 +132,9 @@ The empty string as value means that there is a value and it is the empty string
 If you want to describe the fact that node `n` does not have a value for the feature in question,
 the node must be left out of the feature.
 In order words, there should be no data line in the feature that targets this node.
+
+If the declared value type (`@valueType`) of a feature is `int`,
+then its empty values will be taken as absence of values, though.
 
 # Consistency requirements
 

@@ -6,26 +6,33 @@ for examples of how to use the Text-Fabric API.
 # Importing and calling Text-Fabric
 
     from tf.fabric import Fabric
-    TF = Fabric(locations=directories)
+    TF = Fabric(locations=directories, modules=subdirectories)
 
-Here directory is string with directory names separated by newlines, or an iterable of directories.
-These directories will be searched for `.tf` files (non-recursively),
-and an index of features will be made.
-If a `.tf` file name occurs in multiple directories, the last one encountered will be used.
+Here `directories` and `subdirectories` are strings with directory names separated by newlines,
+or iterables of directories.
 
-The locations list is prepended with a few standard directories, such as
+The directories specified in `locations` will be searched for `modules`,
+which are paths that will be appended to the paths in `locations`.
 
-    ~/Downloads
+All `.tf` files (non-recursively) in any `module` will be added to the featureset to be loaded in this session.
+The order in `modules` is important, because if a feature occurs in multiple modules,
+the last one will be chosen.
+In this way you can easily override certain features in one module
+by features in an other module of your choice.
+
+If modules contain features with a name starting with `otext@`, then the format definitions in these features
+will be added to the format definitions in the regular `otext` feature (which is a GRID feature).
+In this way, modules that define new features for text representation, also can add new formats to the Text-API.
+
+The `locations` list defaults to
+
+    ~/Downloads/text-fabric-data
     ~/text-fabric-data
     ~/github/text-fabric-data
-    .
     
 in that order. 
-So if you have stored your main LAF-Fabric dataset in `text-fabric-data` in your `~/github` directory,
+So if you have stored your main LAF-Fabric dataset in `text-fabric-data` in your `~/github`  or `~` directory,
 you do not have to pass a location to Fabric.
-If you want to add features from outside this dataset, you can add the directories that contain them
-to the `locations` parameter.
-In this way you can easily override certain features in the main dataset by your own features.
 
 # Loading features
 
@@ -68,11 +75,15 @@ From now on, we will omit the `api.` in our documentation.
 Saves all features specified in `nodeFeatures` and `edgeFeatures`.
 These parameters are dicts, mapping a feature name to its data.
 
-The data of a node feature is a dict with nodes as keys (integers!) and strings as (feature) values.
+The data of a node feature is a dict with nodes as keys (integers!)
+and strings or numbers as (feature) values.
 
 The data of an edge feature is a dict with nodes as keys, and sets or dicts as values.
 These sets should be sets of nodes (integers!),
-and these dicts should have nodes as keys and strings as values.
+and these dicts should have nodes as keys and strings or numbers as values.
+
+The type of the values should conform to `@valueType` (`int` or `str`),
+which must be stated in the metadata.
 
 Every feature will receive metadata from `metaData`, which is a dict mapping a feature name to its metadata.
 `metaData` may also contain fields under the empty name. 
@@ -84,8 +95,10 @@ This fields will be written into a separate feature of that name, with no data a
 
 It is this easy to export new data as features: build the (meta)data, feed it to `TF.save()` and there you go.
 
-The (meta)data will be written to the very last location in the list of locations that you specified when calling
+The (meta)data will be written to the very last module in the list of locations that you specified when calling
 `Fabric()`.
+If that module does not exist, it will be created in the last `location`.
+If both `locations` and `modules` are empty, writing will take place in the current directory.
 
 # Navigating nodes
 
@@ -147,8 +160,9 @@ In that way, from the point of view of the Text API, every dataset has books, ch
 For the moment we also assume that books have names with potentially multilingual representations.
 Chapters and verses have numbers, not subject to multiple language translation.
 
-**NB** Chapter and verse numbers will still be considered to be strings, not integers.
-If you need integer values, you have to do the conversion yourself (`int(chapter)`).
+**NB** Chapter and verse numbers will still be considered to be strings or integers,
+depending on whether your dataset has declared the corresponding feature type as
+`str` or as `int`.
 
 **NB**
 If `otext` is missing, the Text API will not be build.
@@ -198,9 +212,11 @@ which is the first or last slot belonging `n`, dependent on `lastSlot`.
 The result is a tuple, consisting of the book name (in language `lang`),
 the chapter number, and the verse number.
 
-**NB:** The chapter number and verse number are returned as *strings*, not as integers.
+**NB** Chapter and verse numbers will be considered to be strings or integers,
+depending on whether your dataset has declared the corresponding feature type as
+`str` or as `int`.
 Conceivably, other works might have chapter and verse numbers like `XIV`, '3A', '4.5'.
-That's why.
+and in those cases these numbers are obviously not `int`s.
 
 **NB:** Sometimes a sentence or clause in a verse continue into the next verse.
 In those cases, this function will return a different results for
@@ -212,7 +228,8 @@ and
 
 Given a `section` specification, return the node of it.
 `section` is a tuple, consisting of a book name (in language `lang`), and
-a chapter number and a verse number (both as strings).
+a chapter number and a verse number (both as strings or number depending on the value type of
+the corresponding feature).
 The verse number may be left out, the result is then a chapter node.
 Both verse and chapter numbers may be left out, the result is then a book node.
 If all three are present, de result is a verse node.

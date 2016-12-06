@@ -59,7 +59,7 @@ In Text-Fabric we do not have to choose between them: we can package each repres
 a feature, and add it to the fabric.
 
 We call the collection of features the *fabric* of the dataset.
-It is just a collection of strings (in the computing sense), precisely put into place.
+It is just a collection of values (strings or numbers in the computing sense), precisely put into place.
 
 ![Fabric](DataModel/DataModel.004.jpeg)
 
@@ -90,7 +90,7 @@ serialize it, and compute with it.
 Text objects:
 
 * occupy arbitrary compositions of slots;
-* carry a *type* (just a string label); all *slots* carry the same type, the *slot type*;
+* carry a *type* (just a label); all *slots* carry the same type, the *slot type*;
   e.g. *word* or *character*;
 * can be annotated by *features* (key-value pairs)
 * can be connected by directed, labeled links to other text objects.
@@ -123,9 +123,9 @@ We represent the elements that make up such a graph as follows:
 * the first `maxSlot` nodes correspond exactly with the slots, in the same order, where `maxSlot` is the number of slots;
 * nodes greater than `maxSlot` correspond to general text objects;
 * edges are ordered pairs of integers; labeled edges are ordered tuples of two nodes and a label;
-* values (for nodes and for edges) are strings (Unicode, utf8);
-* node features are mappings of integers to strings;
-* edge features are mappings of pairs of integers to strings;
+* values (for nodes and for edges) are strings (Unicode, utf8) or numbers;
+* node features are mappings of integers to values;
+* edge features are mappings of pairs of integers to values;
 * the `otype` feature maps
   * the integers `0..maxSlot` (including) to the *slot type*, where `maxSlot` is the last *slot*,
   * the integers `maxSlot+1..maxNode` (including) to the relevant text object types;

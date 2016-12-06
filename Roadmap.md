@@ -42,21 +42,21 @@ Adapt the
 [notebooks](https://shebanq.ancient-data.org/tools?goto=shebanq)
 that create shebanq data to text-fabric, assuming that all source data comes from a canonical text-fabric source.
 
-* -IN PROGRESS- ketiv / qere. Although there is a new qere feature in the etcbc4c, it does not fit our purpose well
+* -DONE- ketiv / qere. Although there is a new qere feature in the etcbc4c, it does not fit our purpose well
   because there is no asscociated trailer feature for qeres.
   My earlier approach by getting this from other files at the etcbc4c must be continued.
   An other thing: when there is no ketiv/qere I do not want the qere to be the empty string, but
   non-existent. That will make this feature much smaller, and the logic is better: if there is a qere, take it
   (even if it is the empty string), and if not, take the `g_word_utf8` as usual. 
-* -IN PROGRESS- Lexicon: I will create a new kind of node type: `lexeme`, which contains the lexemes and every lexeme node
+* -DONE- Lexicon: I will create a new kind of node type: `lexeme`, which contains the lexemes and every lexeme node
   will be linked to the slots that are filled by its occurrences.
   So you can get the lexeme of a word occurrence at slot s by `L.u(s, 'lexeme')`, and by `L.d(l, 'word')`
   you get all the occurrences of a lexeme. This is new, and it will also show up in the MQL export,
   maybe it will give rise to interesting queries.
-* -IN-PROGRESS- Phonetic representation. Just adapt my phono notebook to the subtle differences of the text features.
+* -SKIP- There is also paragraph information. I have not seen demand for this data. I skip it for now.
+  If it is really important, it is better that the ETCBC delivers the data directly in TF format.
+* -IN PROGRESS- Phonetic representation. Just adapt my phono notebook to the subtle differences of the text features.
   I will add it as new formats: `text-phono-full` and `text-phono-plain`.
-* -TO DO- There is also paragraph information. I will try and see if I can make yet another node type: `para`,
-  and link it to the slots.
 
 # -TO DO- Pipeline from ETCBC to SHEBANQ
 It is worthwhile to maintain a current version of the ETCBC data in Text-Fabric format in a
