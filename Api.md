@@ -70,7 +70,7 @@ From now on, we will omit the `api.` in our documentation.
 
 # Saving features
 
-    TF.save(nodeFeatures=nodeFeatures, edgeFeatures=edgeFeatures, metaData=metaData)
+    TF.save(nodeFeatures={}, edgeFeatures={}, metaData={}, module=None)
     
 Saves all features specified in `nodeFeatures` and `edgeFeatures`.
 These parameters are dicts, mapping a feature name to its data.
@@ -96,7 +96,7 @@ This fields will be written into a separate feature of that name, with no data a
 It is this easy to export new data as features: build the (meta)data, feed it to `TF.save()` and there you go.
 
 The (meta)data will be written to the very last module in the list of locations that you specified when calling
-`Fabric()`.
+`Fabric()` or to what you passed as `module` in the same location.
 If that module does not exist, it will be created in the last `location`.
 If both `locations` and `modules` are empty, writing will take place in the current directory.
 
