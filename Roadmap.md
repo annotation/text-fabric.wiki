@@ -55,8 +55,10 @@ that create shebanq data to text-fabric, assuming that all source data comes fro
   maybe it will give rise to interesting queries.
 * -SKIP- There is also paragraph information. I have not seen demand for this data. I skip it for now.
   If it is really important, it is better that the ETCBC delivers the data directly in TF format.
-* -DONE- Phonetic representation. Just adapt my phono notebook to the subtle differences of the text features.
-  I will add it as new formats: `text-phono-full` and `text-phono-plain`.
+* -DONE- Phonetic representation. Here is the
+  [phono notebook](https://rawgit.com/dirkroorda/text-fabric/master/phono/phonoTf.html)
+  adapted to the subtle differences of the text features.
+  I have added a new format: `text-phono-full`.
 
 # -TO DO- Pipeline from ETCBC to SHEBANQ
 It is worthwhile to maintain a current version of the ETCBC data in Text-Fabric format in a
