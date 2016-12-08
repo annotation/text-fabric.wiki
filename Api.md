@@ -133,7 +133,7 @@ With these provisos:
 * the TF *otypes* correspond to the MQL *objects*
 * the TF *features* correspond to the MQL *features*
 
-### Node features
+### Node features in MQL
 The values of TF features are of two types, `int` and `str`, and they translate to corresponding MQL types
 `integer` and `string`.
 The actual values do not undergo any transformation.
@@ -145,7 +145,7 @@ Only if the feature is a number feature, you may omit the quotes:
     [word sp='verb']
     [verse chapter=1 and verse=1]
 
-### Edge features
+### Edge features in MQL
 **NB: We ignore the values on edge features.**
 There is no place for them in Emdros.
 There is only one concept of feature in MQL: object features, so node features.
