@@ -1,4 +1,5 @@
 ### [Home](Home)
+### [News](News)
 ### [Roadmap](Roadmap)
 ### Text-Fabric logic
 * [Data Model](Data-model)
