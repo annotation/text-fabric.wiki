@@ -41,7 +41,7 @@ you do not have to pass a location to Fabric.
 where `features` is a string containing space separated feature names, or an iterable of feature names.
 The feature names are just the file names without directory information and without extension.
 
-The features will be load rather silently, most messages will be suppressed.
+The features will be loaded rather silently, most messages will be suppressed.
 After loading you can view all messages by saying:
 
     api.loadlog()
@@ -91,7 +91,7 @@ These fields will be added to all features in `nodeFeatures` and `edgeFeatures`.
 
 If you need to write *config* features, which are metadata-only features,
 just add the metadata under a name that is not a key in `nodeFeatures` nor in `edgeFeatures`.
-This fields will be written into a separate feature of that name, with no data associated. 
+These fields will be written into a separate feature of that name, with no data associated. 
 
 It is this easy to export new data as features: build the (meta)data, feed it to `TF.save()` and there you go.
 
@@ -160,7 +160,7 @@ If `dirName` starts with `~`, the `~` will be expanded to your home directory.
 Likewise, `..` will be expanded to the parent of the current directory, and `.` to the current directory, 
 both only at the start of `dirName`.
 
-**NB:** The MQL export is usually massive (500 GB for the etcbc4c).
+**NB:** The MQL export is usually quite massive (500 MB for the etcbc4c).
 It can be compressed greatly, especially by the program `bzip2`.
 
 If you try to import an MQL file in Emdros, and there exists already a file or directory with the same
@@ -187,7 +187,8 @@ some feature information from them.
     for n in N():
         action
 
-A generator that walks through all nodes in the canonical order.
+A generator that walks through all nodes in the
+[canonical order](#sorting-nodes).
 
 **NB**: Later, under *Features* there is another convenient way to walk through nodes.
 
@@ -227,17 +228,21 @@ It loads the features it needs
 (so you do not have to specify those features, unless you want to use them via `F`).
 And finally, it makes some functions available by which you can make handy use of that information.
 
-In Text-Fabric, we call the main section level `book`, the second level `chapter`, and the third level `verse`.
-Your data set may have other names for the corresponding node types and features.
+In this documentation, we call the
+main section level `book`, the second level `chapter`, and the third level `verse`.
+Text-Fabric, however, is completely agnostic about how these levels are called.
+It is prepared to distinguish three section levels, but how they are called, must be configured
+in the dataset.
 The task of the `otext` feature is to declare which node type and feature
 correspond with which section level.
+Text-Fabric assumes that the first section level may have multilingual headings,
+but that section levels two and three have single language headings (numbers of some kind).
 
-In that way, from the point of view of the Text API, every dataset has books, chapters and verses.
-For the moment we also assume that books have names with potentially multilingual representations.
-Chapters and verses have numbers, not subject to multiple language translation.
+Ok, let us switch back to the words *book*, *chapter* and *verse* for the purpose
+of this documentation.
 
 **NB** Chapter and verse numbers will still be considered to be strings or integers,
-depending on whether your dataset has declared the corresponding feature type as
+depending on whether your dataset has declared the corresponding feature *valueType* as
 `str` or as `int`.
 
 **NB**
@@ -278,6 +283,10 @@ If `lang` can not be found,
 the value of the ordinary `book` feature of the dataset will be used.
 
 If `name` cannot be found in the specified language, `None` will be returned.
+
+**NB:** If your dataset has configured section level one under an other name, say `volume`, 
+then these two methods follow that name. Instead of `T.bookName()` and `T.bookNode()` 
+we have then `T.volumeName()` and `T.volumeNode()`.
 
 ## Sectioning
 
@@ -359,8 +368,8 @@ the output stream, especially in a notebook.
 
     sortNodes(nodeset)
     
-delivers `nodeset` as a tuple sorted by the canonical ordering.
-Briefly:
+delivers `nodeset` as a tuple sorted by the *canonical ordering*.
+Briefly, that means:
 
 * embedders come before embeddees,
 * earliers stuff comes before later stuff,
@@ -387,7 +396,8 @@ This works for all feature names, so you can call features programmatically.
 
     F.feature.s(value)
     
-This is the other way to walk through nodes: it returns a generator of all nodes in the canonical order
+This is the other way to walk through nodes: it returns a generator of all nodes in the
+[canonical order](#sorting-nodes)
 that have the value `value` for the feature `feature`.
 
     F.feature.freqList()
@@ -413,7 +423,9 @@ Returns a sorted list of all usable, loaded edge names.
     E.feature.f(node)
     
 Get the nodes reached by edges **from** `node`.
-The result is an order tuple (again, in the canonical node ordering).
+The result is an order tuple (again, in the
+[canonical order](#sorting-nodes)
+ordering).
 The members of the result are just nodes, if `feature` describes edges without labels.
 Otherwise the members are pairs (tuples) of a node and a value.
 
