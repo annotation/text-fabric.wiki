@@ -1,6 +1,6 @@
 **NB:**
 See the
-[tutorial](https://github.com/dirkroorda/text-fabric/tree/master/docs/tutorial.ipynb)
+[tutorial](/dirkroorda/text-fabric/blob/master/docs/tutorial.ipynb)
 for examples of how to use the Text-Fabric API.
 
 # Importing and calling Text-Fabric
@@ -95,10 +95,86 @@ This fields will be written into a separate feature of that name, with no data a
 
 It is this easy to export new data as features: build the (meta)data, feed it to `TF.save()` and there you go.
 
+## Save location
 The (meta)data will be written to the very last module in the list of locations that you specified when calling
 `Fabric()` or to what you passed as `module` in the same location.
 If that module does not exist, it will be created in the last `location`.
 If both `locations` and `modules` are empty, writing will take place in the current directory.
+
+# Export to MQL
+
+You can export a complete dataset into single MQL database:
+
+    TF.export(dbName, dirName)
+
+The export is a so-called MQL dump. It is like an SQL dump:
+it contains the instructions to create and fill a complete database.
+
+The resulting MQL database has the following properties with respect to the Text-Fabric dataset it comes from:
+
+* the TF *slots* correspond exactly with the MQL *monads* and have the same numbers
+* the TF *nodes* correspond exactly with the MQL *objects* and have the same numbers
+
+MQL names for databases, object types and features must be valid C identifiers (yes, the computer language C).
+The requirements are:
+
+* start with a letter (ASCII, uppercase or lowercase)
+* follow by any sequence of ASCII upper/lowercase letters or digits or underscores (`_`)
+* avoid being a reserved word in the C language
+
+So, we have to change names coming from TF if they are invalid in MQL.
+We do that by replacing illegal characters by `_`, and, if the result does not start with a letter,
+we prepend an `x`.
+We do not check whether the name is a reserved C word.
+
+With these provisos:
+
+* the given `dbName` correspond to the MQL *database name*
+* the TF *otypes* correspond to the MQL *objects*
+* the TF *features* correspond to the MQL *features*
+
+### Node features
+The values of TF features are of two types, `int` and `str`, and they translate to corresponding MQL types
+`integer` and `string`.
+The actual values do not undergo any transformation.
+We do not use *enumeration types*.
+
+That means that in queries, you *always* uses quotes if the feature is a string feature.
+Only if the feature is a number feature, you may omit the quotes:
+
+    [word sp='verb']
+    [verse chapter=1 and verse=1]
+
+### Edge features
+**NB: We ignore the values on edge features.**
+There is no place for them in Emdros.
+There is only one concept of feature in MQL: object features, so node features.
+But TF edges without values can be seen as node features: nodes are mapped onto sets of nodes to which the edges go.
+And that notion is supported by Emdros.
+
+So, TF edge features are translated into MQL features of type `LIST OF id_d`, i.e. lists of object identifiers.
+
+## Export location
+The exported file will be written to `dirName/dbName.mql`.
+If `dirName` starts with `~`, the `~` will be expanded to your home directory.
+Likewise, `..` will be expanded to the parent of the current directory, and `.` to the current directory, 
+both only at the start of `dirName`.
+
+**NB:** The MQL export is usually massive (500 GB for the etcbc4c).
+It can be compressed greatly, especially by the program `bzip2`.
+
+If you try to import an MQL file in Emdros, and there exists already a file or directory with the same
+name as the MQL database, your import will fail spectacularly. 
+So do not do that.
+A good way to prevent it is:
+
+* export the MQL to outside your `text-fabric-data` directory, e.g. to `~/Downloads`;
+* before importing the MQL file, delete the previous copy;
+
+So:
+
+    cd ~/Downloads
+    rm etcbc4c ; mql -b 3 < etcbc4c.mql
 
 # Navigating nodes
 
@@ -313,6 +389,11 @@ This works for all feature names, so you can call features programmatically.
     
 This is the other way to walk through nodes: it returns a generator of all nodes in the canonical order
 that have the value `value` for the feature `feature`.
+
+    F.feature.freqList()
+
+Inspect the values of `feature` and see how often they occur.
+The result is a list of pairs `(value, frequency)`, ordered by `frequency`, highest frequencies first.
 
 ## Grid feature otype
 

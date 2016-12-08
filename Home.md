@@ -70,7 +70,7 @@ which should yield:
     JCB[: 1082
 
 You might want to consult the
-[tutorial](https://github.com/dirkroorda/text-fabric/tree/master/docs/tutorial.ipynb)
+[tutorial](/dirkroorda/text-fabric/blob/master/docs/tutorial.ipynb)
 in this repo.
 It contains a lot of test cases and elementary examples of what Text-Fabric can do.
 
@@ -86,5 +86,5 @@ kind of data processing we have in mind.
 [Data](https://github.com/dirkroorda/text-fabric-data)
 
 [Previous](Roadmap)
-[Next](Data-Model)
+[Next](News)
 

@@ -12,7 +12,7 @@ Here are the rules for implicit nodes.
 * On a line where there is an explicit node spec, the implicit node is equal to the highest node
   denoted by the explicit node spec;
 * On a line without an explicit node spec, the implicit node is determined from the previous line as follows:
-  * if there is no previous line, take `0`;
+  * if there is no previous line, take `1`;
   * else take the implicit node of the previous line and increment it by `1`.
 
 For edges, this optimization only happens for the *first* node spec.
@@ -22,17 +22,17 @@ This optimizes some feature files greatly, e.g. the feature that contains the ac
 
 Instead of
 
-    0 be
-    1 reshit
-    2 bara
-    3 elohim
-    4 et
-    5 ha
-    6 shamajim
-    7 we
-    8 et
-    9 ha
-    10 arets
+    1 be
+    2 reshit
+    3 bara
+    4 elohim
+    5 et
+    6 ha
+    7 shamajim
+    8 we
+    9 et
+    10 ha
+    11 arets
 
 you can just say
 
@@ -136,10 +136,10 @@ Here are a few more and less contrived examples of legal feature data lines.
 
 meaning
 
-1. node 0 has value tab-newline
-1. node 1 has value 2 tab 3
-1. node 2 has value foo newline bar
-1. node 1 gets a new value: the string `Escape \t as \\t`
+1. node 1 has value tab-newline
+1. node 2 has value 2 tab 3
+1. node 3 has value foo newline bar
+1. node 4 gets a new value: the string `Escape \t as \\t`
 
 ## Edge features
 
@@ -150,12 +150,12 @@ meaning
 
 meaning
 
-1. edge from 0 to 1 with no value
 1. edge from 1 to 2 with no value
-1. edge from 1 to 2 with value foo
-1. four edges: 0->1, 0->2, 1->1, 1->2, all with value bar.
+1. edge from 2 to 3 with no value
+1. edge from 2 to 3 with value foo
+1. four edges: 1->2, 1->3, 2->2, 2->3, all with value bar.
    Note that edges can go from a node to itself.
-   Note also that two edges get new values here: 0->1 and 1->2.
+   Note also that two edges get new values here: 1->2 and 2->3.
 
 [Previous](File-formats)
 [Next](Api)

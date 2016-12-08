@@ -24,7 +24,7 @@ As an example, see
 [tfFromLAF](/dirkroorda/text-fabric/blob/master/docs/tfFromLAF.ipynb)
 where we used this to generate the Text-Fabric representation of the *etcbc4c* data set from a LAF-Fabric representation.
 
-## -TO DO- MQL export facility
+## -DONE- MQL export facility
 Provide a MQL export function.
 So you can turn your Text-Fabric resource into a queryable MQL database.
 
@@ -34,9 +34,24 @@ With relative easy you can construct your own additions to the etcbc data, such 
 accent patterns, Strong numbers.
 And in one go you can incorporate all that data together with the base data into a fresh MQL database.
 
+## -TO DO- Feature Documentation
+Create a new feature documentation, analogous to
+[on SHEBANQ]()
+but now on the Wiki of the 
+[text-fabric-data github repo](/dirkroorda/text-fabric-data).
+
+In that way it becomes much easiers for others to contribute to the documentation, and the documentation is
+also closer to the data.
+
+I will not compile frequency lists any more, because it is now very easy to do that yourself in Text-Fabric
+with the new 
+[`freqList()`](Api#node-features)
+function.
+Basically it is a conversion from `.rst` to *gfm* (github-flavoured markdown).
+
 # Data Preparation
 
-## -IN PROGRESS- Prepare ETCBC4C dataset in .tf format
+## -DONE- Prepare ETCBC4C dataset in .tf format
 
 Adapt the
 [notebooks](https://shebanq.ancient-data.org/tools?goto=shebanq)
@@ -59,6 +74,11 @@ that create shebanq data to text-fabric, assuming that all source data comes fro
   [phono notebook](https://rawgit.com/dirkroorda/text-fabric/master/phono/phonoTf.html)
   adapted to the subtle differences of the text features.
   I have added a new format: `text-phono-full`.
+
+## -TO DO- Migrate some existing notebooks from LAF-Fabric to Text-Fabric
+Especially the ones that are mentioned at the
+[tools pages](https://shebanq.ancient-data.org/tools)
+of SHEBANQ.
 
 # -TO DO- Pipeline from ETCBC to SHEBANQ
 It is worthwhile to maintain a current version of the ETCBC data in Text-Fabric format in a

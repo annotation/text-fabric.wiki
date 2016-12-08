@@ -119,7 +119,7 @@ Together, the `otype`, `oslots`, and the optional `otext` features are called th
 # Representation
 We represent the elements that make up such a graph as follows:
 
-* nodes are integers, starting with 0, without gaps;
+* nodes are integers, starting with 1, without gaps;
 * the first `maxSlot` nodes correspond exactly with the slots, in the same order, where `maxSlot` is the number of slots;
 * nodes greater than `maxSlot` correspond to general text objects;
 * edges are ordered pairs of integers; labeled edges are ordered tuples of two nodes and a label;
@@ -127,7 +127,7 @@ We represent the elements that make up such a graph as follows:
 * node features are mappings of integers to values;
 * edge features are mappings of pairs of integers to values;
 * the `otype` feature maps
-  * the integers `0..maxSlot` (including) to the *slot type*, where `maxSlot` is the last *slot*,
+  * the integers `1..maxSlot` (including) to the *slot type*, where `maxSlot` is the last *slot*,
   * the integers `maxSlot+1..maxNode` (including) to the relevant text object types;
 * the `oslots` feature is an unlabeled edge feature, mapping all non-slot nodes to sets of slots;
   so there is an `oslots` edge between each non-slot node and each slot *contained* by that node;
@@ -153,7 +153,7 @@ with values such as
     word
 
 There is a special kind of object type, the *slot type*, which is the atomic building block of the text objects.
-It is assumed that the complete text is built from a sequence of *slots*, from slot `0` till slot `maxSlot` (including),
+It is assumed that the complete text is built from a sequence of *slots*, from slot `1` till slot `maxSlot` (including),
 where the slots are numbered consecutively.
 There must be at least one slot.
 
@@ -168,7 +168,7 @@ Other choices may be equally viable.
 
 The only requirement is that all slots correspond exactly with the first so many nodes.
 
-The `otype` feature will map node `0` to a node type,
+The `otype` feature will map node `1` to a node type,
 and this node type is the type of all subsequent slots and also of the things that fill the slots.
 
 Note also the sectional features `book chapter verse` here.
@@ -215,5 +215,5 @@ In Text-Fabric, we have various ways of encoding this model:
 * as Python datastructures in memory,
 * as compressed serializations of the same datastructures inside `.tfx` files in `.tf`  cache directories.
 
-[Previous](Home)
+[Previous](News)
 [Next](File-formats)
