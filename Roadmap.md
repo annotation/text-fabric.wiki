@@ -9,11 +9,11 @@ Build the
 Laf-fabric into text-fabric.
 This API takes care of all matters that have to do with representing the actual text.
 
--[x] multilingual book names
--[x] sectioning: from passage indicators to nodes and back
--[x] definition of text formats in the `otext` config feature, plus compilation into working
-     text representation functions
--[x] apply text representations to arbitrary sets of words
+- [x] multilingual book names
+- [x] sectioning: from passage indicators to nodes and back
+- [x] definition of text formats in the `otext` config feature, plus compilation into working
+      text representation functions
+- [x] apply text representations to arbitrary sets of words
 
 ## [x] Feature construction
 
