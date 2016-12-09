@@ -1,10 +1,11 @@
 ### [Home](Home)
 ### [News](News)
 ### [Roadmap](Roadmap)
-### Text-Fabric logic
+### Text-Fabric design
 * [Data Model](Data-model)
 * [File Formats](File-formats)
   * [Optimizations](Optimizations)
+### Text-Fabric usage
 * [API](Api)
   * [Loading/Saving](Api#importing-and-calling-text-fabric)
     * [`TF=Fabric()`](Api#importing-and-calling-text-fabric)
