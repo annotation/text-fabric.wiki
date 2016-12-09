@@ -1,3 +1,7 @@
+[nav](#nav)
+[Previous](Optimizations)
+[Next](Roadmap)
+
 **NB:**
 See the
 [tutorial](/ETCBC/text-fabric/blob/master/docs/tutorial.ipynb)
@@ -466,6 +470,3 @@ You can indicate a level, which must be an integer.
 Subsequent `info()` and `error()` will display their messages with an indent.
 Timers at different levels are independent of each other. 
 If `reset`, the elapsed time to 0 at this level will be set to 0. 
-    
-[Previous](Optimizations)
-[Next](Roadmap)
