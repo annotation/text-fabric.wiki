@@ -15,30 +15,46 @@ This API takes care of all matters that have to do with representing the actual 
       text representation functions
 - [x] apply text representations to arbitrary sets of words
 
-## [x] Feature construction
+## Feature construction
 
-Streamline the generation of new features from other data.
+- [x] Streamline the generation of new features from other data.
+
 The API function [`save()`](Api#saving-features) does this.
 It can save arbitrary data of the right shape into a new features.
 As an example, see
 [tfFromLAF](/etcbc/text-fabric/blob/master/docs/tfFromLAF.ipynb)
 where we used this to generate the Text-Fabric representation of the *etcbc4c* data set from a LAF-Fabric representation.
 
-## [x] MQL export facility
-Provide a MQL export function.
-So you can turn your Text-Fabric resource into a queryable MQL database.
+## MQL functions
+
+- [x] Provide a MQL export function.
+      So you can turn your Text-Fabric resource into a queryable MQL database.
+- [ ] Implement basic MQL queries natively in TF.
 
 Especially in conjunction with [Feature construction](#feature-construction)
-this is a powerful feature.
+the export function is a powerful feature.
 With relative easy you can construct your own additions to the etcbc data, such as tree structures,
 accent patterns, Strong numbers.
 And in one go you can incorporate all that data together with the base data into a fresh MQL database.
 
-## [ ] Feature Documentation
-Create a new feature documentation, analogous to
-[on SHEBANQ]()
-but now on the Wiki of the 
-[text-fabric-data github repo](/etcbc/text-fabric-data).
+But it is much nicer to be able to perform MQL queries natively in TF,
+because then you can combine various ways of data retrieval.
+I do not want to make TF dependent on Emdros, because Emdros is not on Github and not easy to install.
+For a fruitful cooperation between TF and Emdros, TF should be able to talk with Emdros via Python bindings.
+At the moment, Emdros does not talk Python3. Even if you want to talk in Python2, you have to build
+Emdros from source. On the Mac, that means: installing Xcode.
+Then building Emdros requires making a lot of choices.
+
+See the
+[TFQL notebook](/text-fabric/blob/master/tfql/tfql.ipynb)
+for initial steps.
+
+## Feature Documentation
+
+- [ ] Create a new feature documentation, analogous to
+      [on SHEBANQ]()
+      but now on the Wiki of the 
+      [text-fabric-data github repo](/etcbc/text-fabric-data).
 
 In that way it becomes much easiers for others to contribute to the documentation, and the documentation is
 also closer to the data.
@@ -51,35 +67,36 @@ Basically it is a conversion from `.rst` to *gfm* (github-flavoured markdown).
 
 # Data Preparation
 
-## [x] Prepare ETCBC4C dataset in .tf format
+## Prepare ETCBC4C dataset in .tf format
 
 Adapt the
 [notebooks](https://shebanq.ancient-data.org/tools?goto=shebanq)
 that create shebanq data to text-fabric, assuming that all source data comes from a canonical text-fabric source.
 
-[x] ketiv / qere. Although there is a new qere feature in the etcbc4c, it does not fit our purpose well
-    because there is no asscociated trailer feature for qeres.
-    My earlier approach by getting this from other files at the etcbc4c must be continued.
-    An other thing: when there is no ketiv/qere I do not want the qere to be the empty string, but
-    non-existent. That will make this feature much smaller, and the logic is better: if there is a qere, take it
-    (even if it is the empty string), and if not, take the `g_word_utf8` as usual. 
-[x] Lexicon: I will create a new kind of node type: `lexeme`, which contains the lexemes and every lexeme node
-    will be linked to the slots that are filled by its occurrences.
-    So you can get the lexeme of a word occurrence at slot s by `L.u(s, 'lexeme')`, and by `L.d(l, 'word')`
-    you get all the occurrences of a lexeme. This is new, and it will also show up in the MQL export,
-    maybe it will give rise to interesting queries.
-[x] **SKIPPED** ~~There is also paragraph information.~~
-    I have not seen demand for this data. I skip it for now.
-    If it is really important, it is better that the ETCBC delivers the data directly in TF format.
-[x] Phonetic representation. Here is the
-    [phono notebook](https://rawgit.com/ETCBC/text-fabric/master/phono/phonoTf.html)
-    adapted to the subtle differences of the text features.
-    I have added a new format: `text-phono-full`.
+- [x] ketiv / qere. Although there is a new qere feature in the etcbc4c, it does not fit our purpose well
+      because there is no asscociated trailer feature for qeres.
+      My earlier approach by getting this from other files at the etcbc4c must be continued.
+      An other thing: when there is no ketiv/qere I do not want the qere to be the empty string, but
+      non-existent. That will make this feature much smaller, and the logic is better: if there is a qere, take it
+      (even if it is the empty string), and if not, take the `g_word_utf8` as usual. 
+- [x] Lexicon: I will create a new kind of node type: `lexeme`, which contains the lexemes and every lexeme node
+      will be linked to the slots that are filled by its occurrences.
+      So you can get the lexeme of a word occurrence at slot s by `L.u(s, 'lexeme')`, and by `L.d(l, 'word')`
+      you get all the occurrences of a lexeme. This is new, and it will also show up in the MQL export,
+      maybe it will give rise to interesting queries.
+- [x] **SKIPPED** ~~There is also paragraph information.~~
+      I have not seen demand for this data. I skip it for now.
+      If it is really important, it is better that the ETCBC delivers the data directly in TF format.
+- [x] Phonetic representation. Here is the
+      [phono notebook](https://rawgit.com/ETCBC/text-fabric/master/phono/phonoTf.html)
+      adapted to the subtle differences of the text features.
+      I have added a new format: `text-phono-full`.
 
-## [ ] Migrate some existing notebooks from LAF-Fabric to Text-Fabric
-Especially the ones that are mentioned at the
-[tools pages](https://shebanq.ancient-data.org/tools)
-of SHEBANQ.
+## Migrate some existing notebooks from LAF-Fabric to Text-Fabric
+
+- [ ] Especially the ones that are mentioned at the
+      [tools pages](https://shebanq.ancient-data.org/tools)
+      of SHEBANQ.
 
 # [ ] Pipeline from ETCBC to SHEBANQ
 It is worthwhile to maintain a current version of the ETCBC data in Text-Fabric format in a
