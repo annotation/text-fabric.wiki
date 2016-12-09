@@ -13,61 +13,76 @@ Have [Python3](https://www.python.org/downloads/) on your system.
 
 Optionally install [Jupyter](http://jupyter.org) as well:
 
-    (sudo) pip(3) install jupyter
+```sh
+(sudo) pip(3) install jupyter
+```
 
 Install Text-Fabric:
 
-    (sudo) pip(3) install text-fabric
+```sh
+(sudo) pip(3) install text-fabric
+```
 
 Get (Hebrew) data:
 
-    cd ~/github
-    git clone https://github.com/ETCBC/text-fabric-data
+```sh
+cd ~/github
+git clone https://github.com/ETCBC/text-fabric-data
 
 Start programming: write a python script or code in the Jupyter notebook
 
-    cd somewhere-else
-    jupyter notebook
+```sh
+cd somewhere-else
+jupyter notebook
+```
 
 Enter the following text
 
-    from tf.fabric import Fabric
-    TF = Fabric()
-    api = TF.load('sp lex')
-    api.makeAvailableIn(globals())
+```python
+from tf.fabric import Fabric
+TF = Fabric()
+api = TF.load('sp lex')
+api.makeAvailableIn(globals())
+```
 
 Maybe you have to tell Text-Fabric exactly where your data is.
 If you cloned the data into `~/github`, Text-Fabric can find it.
 Otherwise you have to say something like:
 
-    TF = Fabric(locations='mydirectory/text-fabric-data/hebrew/etcbc4c')
+```python
+TF = Fabric(locations='mydirectory/text-fabric-data/hebrew/etcbc4c')
+```
 
 As a test, perform a simple counting task (top 10 frequent verbs):
 
-    import collections
+```python
+import collections
 
-    verbs = collections.Counter()
-    for w in F.otype.s('word'):
-        if F.sp.v(w) != 'verb': continue
-        verbs[F.lex.v(w)] +=1
-    print(''.join(
-        '{}: {}\n'.format(verb, cnt) for (verb, cnt) in sorted(
-            verbs.items() , key=lambda x: (-x[1], x[0]))[0:10],
-        )
+verbs = collections.Counter()
+for w in F.otype.s('word'):
+    if F.sp.v(w) != 'verb': continue
+    verbs[F.lex.v(w)] +=1
+print(''.join(
+    '{}: {}\n'.format(verb, cnt) for (verb, cnt) in sorted(
+        verbs.items() , key=lambda x: (-x[1], x[0]))[0:10],
     )
+)
+```
 
 which should yield:
 
-    >MR[: 5378
-    HJH[: 3561
-    <FH[: 2629
-    BW>[: 2570
-    NTN[: 2017
-    HLK[: 1554
-    R>H[: 1298
-    CM<[: 1168
-    DBR[: 1138
-    JCB[: 1082
+```
+>MR[: 5378
+HJH[: 3561
+<FH[: 2629
+BW>[: 2570
+NTN[: 2017
+HLK[: 1554
+R>H[: 1298
+CM<[: 1168
+DBR[: 1138
+JCB[: 1082
+```
 
 You might want to consult the
 [tutorial](/etcbc/text-fabric/blob/master/docs/tutorial.ipynb)

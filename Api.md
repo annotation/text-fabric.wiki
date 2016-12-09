@@ -9,8 +9,10 @@ for examples of how to use the Text-Fabric API.
 
 # Importing and calling Text-Fabric
 
-    from tf.fabric import Fabric
-    TF = Fabric(locations=directories, modules=subdirectories)
+```python
+from tf.fabric import Fabric
+TF = Fabric(locations=directories, modules=subdirectories)
+```
 
 Here `directories` and `subdirectories` are strings with directory names separated by newlines,
 or iterables of directories.
@@ -30,17 +32,21 @@ In this way, modules that define new features for text representation, also can 
 
 The `locations` list defaults to
 
-    ~/Downloads/text-fabric-data
-    ~/text-fabric-data
-    ~/github/text-fabric-data
-    
+```
+~/Downloads/text-fabric-data
+~/text-fabric-data
+~/github/text-fabric-data
+```
+
 in that order. 
 So if you have stored your main LAF-Fabric dataset in `text-fabric-data` in your `~/github`  or `~` directory,
 you do not have to pass a location to Fabric.
 
 # Loading features
 
-    api = TF.load(features)
+```python
+api = TF.load(features)
+```
 
 where `features` is a string containing space separated feature names, or an iterable of feature names.
 The feature names are just the file names without directory information and without extension.
@@ -48,14 +54,18 @@ The feature names are just the file names without directory information and with
 The features will be loaded rather silently, most messages will be suppressed.
 After loading you can view all messages by saying:
 
-    api.loadlog()
+```python
+api.loadlog()
+```
 
 Time consuming operations will always be announced, so that you know what Text-Fabric is doing.
 
 If you want to know which features were found but ignored
 (because the feature is also present in another, later, location), use:
 
-    api.ignored
+```python
+api.ignored
+```
 
 # After loading
 
@@ -67,15 +77,19 @@ If you are working a single data source in your program, it is a bit tedious
 to write the initial `api.` all the time. It is easy to get rid of it.
 Just say, at the start of your program, but after the `api = load()` command:
 
-    api.makeAvailableIn(globals())    
+```python
+api.makeAvailableIn(globals())    
+```
 
 This will export every member of the API (such as `N`, `F`, `E`, `L`, `T`, `info`) to the global namespace.
 From now on, we will omit the `api.` in our documentation.
 
 # Saving features
 
-    TF.save(nodeFeatures={}, edgeFeatures={}, metaData={}, module=None)
-    
+```python
+TF.save(nodeFeatures={}, edgeFeatures={}, metaData={}, module=None)
+```
+
 Saves all features specified in `nodeFeatures` and `edgeFeatures`.
 These parameters are dicts, mapping a feature name to its data.
 
@@ -109,7 +123,9 @@ If both `locations` and `modules` are empty, writing will take place in the curr
 
 You can export a complete dataset into single MQL database:
 
-    TF.export(dbName, dirName)
+```python
+TF.export(dbName, dirName)
+```
 
 The export is a so-called MQL dump. It is like an SQL dump:
 it contains the instructions to create and fill a complete database.
@@ -146,8 +162,10 @@ We do not use *enumeration types*.
 That means that in queries, you *always* uses quotes if the feature is a string feature.
 Only if the feature is a number feature, you may omit the quotes:
 
-    [word sp='verb']
-    [verse chapter=1 and verse=1]
+```
+[word sp='verb']
+[verse chapter=1 and verse=1]
+```
 
 ### Edge features in MQL
 **NB: We ignore the values on edge features.**
@@ -177,8 +195,10 @@ A good way to prevent it is:
 
 So:
 
-    cd ~/Downloads
-    rm etcbc4c ; mql -b 3 < etcbc4c.mql
+```sh
+cd ~/Downloads
+rm etcbc4c ; mql -b 3 < etcbc4c.mql
+```
 
 # Navigating nodes
 
@@ -188,8 +208,10 @@ some feature information from them.
 
 ## Walking through nodes
 
-    for n in N():
-        action
+```python
+for n in N():
+    action
+```
 
 A generator that walks through all nodes in the
 [canonical order](#sorting-nodes).
@@ -200,12 +222,16 @@ A generator that walks through all nodes in the
 
 Here are the methods by which you can navigate easily from a node to its embedders and embeddees.
 
-    L.u(node, otype=nodetype)
-    
+```python
+L.u(node, otype=nodetype)
+```
+
 Produces an ordered tuple of nodes **upward** from `node`, i.e. embedder nodes of `node`.
 
-    L.d(node, otype=nodetype)
-    
+```python
+L.d(node, otype=nodetype)
+```
+
 Produces an ordered tuple of nodes **downward** from `node`, i.e. embedded nodes of `node`.
 
 In both the `.u` and `.d` methods, if the `otype` parameter is present, the result is filtered
@@ -214,7 +240,9 @@ and only nodes with `otype=nodetype` are retained.
 **NB:** Even if these functions return a single node, it is packed in a *tuple*.
 So to get the node itself, you have to dereference the tuple:
 
-    L.u(node)[0]
+```python
+L.u(node)[0]
+```
 
 # Text
 
@@ -263,11 +291,15 @@ where *la* is the
 two-letter code for that language.
 Text-Fabric will always load these features.
 
-    T.languages
+```python
+T.languages
+```
 
 A dictionary of the languages that are available for book names.
 
-    T.bookName(n, lang='en')
+```python
+T.bookName(n, lang='en')
+```
 
 gives the name of the book in which node `n` occurs.
 
@@ -279,7 +311,9 @@ For the etcbc4c data those are Latin names.
 
 **NB:** `n` may or may not be a book node. If not, `bookName()` retrieves the embedding book node first.
 
-    T.bookNode(name, lang='en')
+```python
+T.bookNode(name, lang='en')
+```
 
 gives the node of the book identified by `name` in language `lang`.
 
@@ -294,7 +328,9 @@ we have then `T.volumeName()` and `T.volumeNode()`.
 
 ## Sectioning
 
-    T.sectionFromNode(n, lastSlot=False, lang='en')
+```python
+T.sectionFromNode(n, lastSlot=False, lang='en')
+```
 
 Returns the book/chapter/verse indications that correspond to the reference node,
 which is the first or last slot belonging `n`, dependent on `lastSlot`.
@@ -313,7 +349,9 @@ In those cases, this function will return a different results for
 and
 `lastSlot=True`.
 
-    T.nodeFromSection(section, lang='en')
+```python
+T.nodeFromSection(section, lang='en')
+```
 
 Given a `section` specification, return the node of it.
 `section` is a tuple, consisting of a book name (in language `lang`), and
@@ -335,7 +373,9 @@ A format name is a string of keywords separated by `-`:
 Currently, the following are defined (and most combinations of them supported as wel).
 In order to see what formats exist for your data set, use
 
-    T.formats
+```python
+T.formats
+```
 
 Remember that the formats are defined in the `otext` grid config feature of your set,
 not by Text-Fabric.
@@ -355,7 +395,9 @@ The default format is `text-orig-full`, we assume that every TF dataset defines 
 
 Now we can define the functions that use these formats.
 
-    T.text(slots, fmt=None)
+```python
+T.text(slots, fmt=None)
+```
 
 Gives the text that corresponds to the slots, which can be an arbitrary iterable of slots.
 No attempt will be made to sort the slots, if you need order, it is better to order
@@ -370,8 +412,10 @@ the output stream, especially in a notebook.
 
 # Sorting nodes
 
-    sortNodes(nodeset)
-    
+```python
+sortNodes(nodeset)
+```
+
 delivers `nodeset` as a tuple sorted by the *canonical ordering*.
 Briefly, that means:
 
@@ -384,27 +428,37 @@ Briefly, that means:
   
 # Node features
 
-    Fall()
+```python
+Fall()
+```
 
 Returns a sorted list of all usable, loaded feature names.
 
-    F.feature.v(node)
-    
+```python
+F.feature.v(node)
+```
+
 Get the value of a `feature` for `node`.
 The feature name can be used unquoted if it is a valid python identifier.
 If not, you should say:
 
-    Fs('feature').v(node)
+```python
+Fs('feature').v(node)
+```
 
 This works for all feature names, so you can call features programmatically.
 
-    F.feature.s(value)
-    
+```python
+F.feature.s(value)
+```
+
 This is the other way to walk through nodes: it returns a generator of all nodes in the
 [canonical order](#sorting-nodes)
 that have the value `value` for the feature `feature`.
 
-    F.feature.freqList()
+```python
+F.feature.freqList()
+```
 
 Inspect the values of `feature` and see how often they occur.
 The result is a list of pairs `(value, frequency)`, ordered by `frequency`, highest frequencies first.
@@ -420,12 +474,16 @@ The result is a list of pairs `(value, frequency)`, ordered by `frequency`, high
 
 # Edge features
 
-    Eall()
+```python
+Eall()
+```
 
 Returns a sorted list of all usable, loaded edge names.
 
-    E.feature.f(node)
-    
+```python
+E.feature.f(node)
+```
+
 Get the nodes reached by edges **from** `node`.
 The result is an order tuple (again, in the
 [canonical order](#sorting-nodes)
@@ -433,7 +491,9 @@ ordering).
 The members of the result are just nodes, if `feature` describes edges without labels.
 Otherwise the members are pairs (tuples) of a node and a value.
 
-    E.feature.t(node)
+```python
+E.feature.t(node)
+```
 
 Same as `.f`, but now you get the nodes that are **to** `node`.
 
@@ -446,17 +506,21 @@ identifier.
 It has less capabilities, and you will rarely need it.
 It does not have `.f` and `.t` methods, but an `.s` method instead.
 
-    E.monads.s(node)
-    
+```python
+E.monads.s(node)
+```
+
 Gives the sorted list of slot numbers linked to `node`.
 
 # Messaging
 
 Error and informational messages can be issued, with a time indication.
 
-    info(msg, tm=True, nl=True)
-    error(msg, tm=True, nl=True)
-    indent(level=None, reset=False)
+```python
+info(msg, tm=True, nl=True)
+error(msg, tm=True, nl=True)
+indent(level=None, reset=False)
+```
 
 `info()` sends the message to standard output, `error()` to standard error.
 In a Jupyter notebook, the standard error is displayed with a reddish background color.

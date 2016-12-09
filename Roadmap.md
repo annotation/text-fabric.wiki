@@ -46,7 +46,7 @@ Emdros from source. On the Mac, that means: installing Xcode.
 Then building Emdros requires making a lot of choices.
 
 See the
-[TFQL notebook](/text-fabric/blob/master/tfql/tfql.ipynb)
+[TFQL notebook](/etcbc/text-fabric/blob/master/tfql/tfql.ipynb)
 for initial steps.
 
 ## Feature Documentation
@@ -98,76 +98,87 @@ that create shebanq data to text-fabric, assuming that all source data comes fro
       [tools pages](https://shebanq.ancient-data.org/tools)
       of SHEBANQ.
 
-# [ ] Pipeline from ETCBC to SHEBANQ
-It is worthwhile to maintain a current version of the ETCBC data in Text-Fabric format in a
-[Github repo](/etcbc/text-fabric-data).
+# Pipeline from ETCBC to SHEBANQ
+
+- [ ] Maintain a current version of the ETCBC data in Text-Fabric format in a
+      [Github repo](/etcbc/text-fabric-data).
 
 This dataset should conform to certain fixed conventions as to feature names.
 Ideally, these files should be derivable directly from the *qdf* source files of the ETCBC,
 without third-party software intervening.
 
-## [ ] Import the ETCBC4C dataset into SHEBANQ
-The next step is to generate the SHEBANQ data from the 
-[text-fabric-data](/etcbc/text-fabric-data)
-fully automatically, preferably triggered by a commit.
+## Import the ETCBC4C dataset into SHEBANQ
+
+- [ ] Generate the SHEBANQ data from the 
+      [text-fabric-data](/etcbc/text-fabric-data)
+      fully automatically, preferably triggered by a commit.
+
 Then we can have a live, most recent version of the ETCBC data in SHEBANQ.
 
 # Other Corpora
 
-## [ ] Greek data
-Convert the
-[SBLGNT treebank data](https://github.com/biblicalhumanities/greek-new-testament/tree/master/syntax-trees/sblgnt)
-[here](https://github.com/ETCBC/gnt2emdros)
-to a Text-Fabric data source. 
+## Greek data
+
+- [ ] Convert the
+      [SBLGNT treebank data](https://github.com/biblicalhumanities/greek-new-testament/tree/master/syntax-trees/sblgnt)
+      [here](https://github.com/ETCBC/gnt2emdros)
+      to a Text-Fabric data source. 
+
 Preparatory work already done by Cody Kingham.
 On Friday 2016-12-02 Cody and Dirk achieved a full conversion from SBLGNT to TF.
 There are still a few rough edges.
 
-## [ ] Greek manuscripts
-Stitch Tommy Wasserman's
-[560 transcriptions of Jude](http://dx.doi.org/10.17026/dans-xcz-cqbr)
-onto the Text-Fabric resource obtained from the SBLGNT treebanks.
+## Greek manuscripts
+
+- [ ] Stitch Tommy Wasserman's
+      [560 transcriptions of Jude](http://dx.doi.org/10.17026/dans-xcz-cqbr)
+      onto the Text-Fabric resource obtained from the SBLGNT treebanks.
+
 The challenge is to make this data visual is useful ways.
 
-## [ ] Syriac data
+## Syriac data
 There are large corpora in Syrica (Peshitta, ...).
-Transform them into Text-Fabric, and gradually add linguistic analysis as feature modules to them.
+
+- [ ] Transform them into Text-Fabric, and gradually add linguistic analysis as feature modules to them.
 
 # Enrich Hebrew data by contributions from outside ETCBC
 
-## [ ] Hebrew Strong numbers
+## Hebrew Strong numbers
 Stephen Ku has contributed Strong numbers linked to the etcbc4 version as in SHEBANQ.
-Stitch this data unto a Text-Fabric dataset of the newest etcbc4c version.
+
+- [ ] Stitch this data unto a Text-Fabric dataset of the newest etcbc4c version.
 
 The challenge is to construct a *slot mapping* from etcbc4c to etcbc4b (and etcbc4).
 
-## [ ] Hebrew accents
+## Hebrew accents
 David van Acker has accent data for Hebrew.
-Add it as a module to the etcbc4c text-fabric dataset.
 
-## [ ] Hebrew treebanks
-Convert Hebrew treebanks (as indicated by Randall Tan) to Text-Fabric format,
-and stitch them to the ETCBC data.
+- [ ] Add it as a module to the etcbc4c text-fabric dataset.
+
+## Hebrew treebanks
+
+- [ ] Convert Hebrew treebanks (as indicated by Randall Tan) to Text-Fabric format,
+      and stitch them to the ETCBC data.
 
 Now this is an interesting challenge, because the Hebrew Treebanks are based on
 a different text (Westminster Leningrad Codex), and a different style of morphology (Groves Center).
 Yet we think we can exploit the correspondence at the word level to stitch the trees of the one text
 to the slots of the other text.
 
-# [ ] Archiving
+# Archiving
 
 ## Archiving at Github/Zenodo
 
-Collect significant data sources on github, preferably in 
-[text-fabric-data](https://github.com/ETCBC/text-fabric-data)
-Whenever a data set is has crystallized out, archive a snapshot at
-[Zenodo](https://zenodo.org).
+- [ ] Collect significant data sources on github, preferably in 
+      [text-fabric-data](https://github.com/ETCBC/text-fabric-data)
+      Whenever a data set is has crystallized out, archive a snapshot at
+      [Zenodo](https://zenodo.org).
 
 ## Archiving at DANS
 
-Produce a streamlined, rich **etcbc4c** version in text-fabric format,
-and archive it in an independent repository, such as we did for the previous version,
-[etcbc4b](https://easy.dans.knaw.nl/ui/datasets/id/easy-dataset:62732).
+- [ ] Produce a streamlined, rich **etcbc4c** version in text-fabric format,
+      and archive it in an independent repository, such as we did for the previous version,
+      [etcbc4b](https://easy.dans.knaw.nl/ui/datasets/id/easy-dataset:62732).
 
 [Previous](Api)
 [Next](Home)
