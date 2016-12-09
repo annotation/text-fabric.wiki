@@ -183,6 +183,5 @@ to the slots of the other text.
       [etcbc4b](https://easy.dans.knaw.nl/ui/datasets/id/easy-dataset:62732).
 
 ---
-[Top](#top) -
 [Previous](Api) -
 [Next](Home)

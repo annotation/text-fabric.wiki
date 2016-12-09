@@ -103,7 +103,6 @@ kind of data processing we have in mind.
 [Data](https://github.com/ETCBC/text-fabric-data)
 
 ---
-[Top](#top) -
 [Previous](Roadmap) -
 [Next](News)
 

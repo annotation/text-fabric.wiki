@@ -154,6 +154,5 @@ If the data contains multiple assignments to an edge, only the last assignment w
 Violations maybe or may not be reported, and processing may continue without warnings.
 
 ---
-[Top](#top) -
 [Previous](Data-model) -
 [Next](Optimizations)

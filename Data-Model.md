@@ -220,6 +220,5 @@ In Text-Fabric, we have various ways of encoding this model:
 * as compressed serializations of the same datastructures inside `.tfx` files in `.tf`  cache directories.
 
 ---
-[Top](#top) -
 [Previous](News) -
 [Next](File-formats)

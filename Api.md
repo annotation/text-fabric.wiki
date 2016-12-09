@@ -534,6 +534,5 @@ Timers at different levels are independent of each other.
 If `reset`, the elapsed time to 0 at this level will be set to 0. 
 
 ---
-[Top](#top) -
 [Previous](Optimizations) -
 [Next](Roadmap)

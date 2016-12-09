@@ -1,6 +1,5 @@
 <a name="top">
 
-[Top](#top) -
 [Previous](Home) -
 [Next](Data-Model)
 ---

@@ -160,6 +160,5 @@ meaning
    Note also that this line reassigns a value to two edges: 1->2 and 2->3.
 
 ---
-[Top](#top) -
 [Previous](File-formats) -
 [Next](Api)
