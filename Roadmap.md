@@ -71,7 +71,7 @@ that create shebanq data to text-fabric, assuming that all source data comes fro
 * -SKIP- There is also paragraph information. I have not seen demand for this data. I skip it for now.
   If it is really important, it is better that the ETCBC delivers the data directly in TF format.
 * -DONE- Phonetic representation. Here is the
-  [phono notebook](https://rawgit.com/etcbc/text-fabric/master/phono/phonoTf.html)
+  [phono notebook](https://rawgit.com/ETCBC/text-fabric/master/phono/phonoTf.html)
   adapted to the subtle differences of the text features.
   I have added a new format: `text-phono-full`.
 
@@ -141,7 +141,7 @@ to the slots of the other text.
 ## Archiving at Github/Zenodo
 
 Collect significant data sources on github, preferably in 
-[text-fabric-data](https://github.com/etcbc/text-fabric-data)
+[text-fabric-data](https://github.com/ETCBC/text-fabric-data)
 Whenever a data set is has crystallized out, archive a snapshot at
 [Zenodo](https://zenodo.org).
 

@@ -1,6 +1,6 @@
 **NB:**
 See the
-[tutorial](/etcbc/text-fabric/blob/master/docs/tutorial.ipynb)
+[tutorial](/ETCBC/text-fabric/blob/master/docs/tutorial.ipynb)
 for examples of how to use the Text-Fabric API.
 
 # Importing and calling Text-Fabric

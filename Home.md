@@ -1,4 +1,4 @@
-![logo](https://raw.github.com/etcbc/text-fabric/master/docs/tf.png)
+![logo](https://raw.github.com/ETCBC/text-fabric/master/docs/tf.png)
 
 Text-Fabric is a Python3 package for Text plus Annotations.
 
@@ -22,7 +22,7 @@ Install Text-Fabric:
 Get (Hebrew) data:
 
     cd ~/github
-    git clone https://github.com/etcbc/text-fabric-data
+    git clone https://github.com/ETCBC/text-fabric-data
 
 Start programming: write a python script or code in the Jupyter notebook
 
@@ -77,13 +77,13 @@ It contains a lot of test cases and elementary examples of what Text-Fabric can 
 # About
 
 Most ideas derive from an earlier project, 
-[LAF-Fabric](https://github.com/etcbc/laf-fabric).
+[LAF-Fabric](https://github.com/ETCBC/laf-fabric).
 We have taken out everything that makes LAF-Fabric complicated and is not essential for the
 kind of data processing we have in mind.
 
 [Motivation](http://www.slideshare.net/dirkroorda/text-fabric)
 
-[Data](https://github.com/etcbc/text-fabric-data)
+[Data](https://github.com/ETCBC/text-fabric-data)
 
 [Previous](Roadmap)
 [Next](News)
