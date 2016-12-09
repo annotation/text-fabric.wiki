@@ -21,7 +21,7 @@ Streamline the generation of new features from other data.
 The API function [`save()`](Api#saving-features) does this.
 It can save arbitrary data of the right shape into a new features.
 As an example, see
-[tfFromLAF](/dirkroorda/text-fabric/blob/master/docs/tfFromLAF.ipynb)
+[tfFromLAF](/etcbc/text-fabric/blob/master/docs/tfFromLAF.ipynb)
 where we used this to generate the Text-Fabric representation of the *etcbc4c* data set from a LAF-Fabric representation.
 
 ## -DONE- MQL export facility
@@ -38,7 +38,7 @@ And in one go you can incorporate all that data together with the base data into
 Create a new feature documentation, analogous to
 [on SHEBANQ]()
 but now on the Wiki of the 
-[text-fabric-data github repo](/dirkroorda/text-fabric-data).
+[text-fabric-data github repo](/etcbc/text-fabric-data).
 
 In that way it becomes much easiers for others to contribute to the documentation, and the documentation is
 also closer to the data.
@@ -71,7 +71,7 @@ that create shebanq data to text-fabric, assuming that all source data comes fro
 * -SKIP- There is also paragraph information. I have not seen demand for this data. I skip it for now.
   If it is really important, it is better that the ETCBC delivers the data directly in TF format.
 * -DONE- Phonetic representation. Here is the
-  [phono notebook](https://rawgit.com/dirkroorda/text-fabric/master/phono/phonoTf.html)
+  [phono notebook](https://rawgit.com/etcbc/text-fabric/master/phono/phonoTf.html)
   adapted to the subtle differences of the text features.
   I have added a new format: `text-phono-full`.
 
@@ -82,7 +82,7 @@ of SHEBANQ.
 
 # -TO DO- Pipeline from ETCBC to SHEBANQ
 It is worthwhile to maintain a current version of the ETCBC data in Text-Fabric format in a
-[Github repo](/dirkroorda/text-fabric-data).
+[Github repo](/etcbc/text-fabric-data).
 
 This dataset should conform to certain fixed conventions as to feature names.
 Ideally, these files should be derivable directly from the *qdf* source files of the ETCBC,
@@ -90,7 +90,7 @@ without third-party software intervening.
 
 ## -TO DO- Import the ETCBC4C dataset into SHEBANQ
 The next step is to generate the SHEBANQ data from the 
-[text-fabric-data](/dirkroorda/text-fabric-data)
+[text-fabric-data](/etcbc/text-fabric-data)
 fully automatically, preferably triggered by a commit.
 Then we can have a live, most recent version of the ETCBC data in SHEBANQ.
 
@@ -141,7 +141,7 @@ to the slots of the other text.
 ## Archiving at Github/Zenodo
 
 Collect significant data sources on github, preferably in 
-[text-fabric-data](https://github.com/dirkroorda/text-fabric-data)
+[text-fabric-data](https://github.com/etcbc/text-fabric-data)
 Whenever a data set is has crystallized out, archive a snapshot at
 [Zenodo](https://zenodo.org).
 

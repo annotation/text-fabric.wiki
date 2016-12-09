@@ -2,7 +2,7 @@
 [Next](Data-Model)
 
 **walk through the**
-[tutorial](/dirkroorda/text-fabric/blob/master/docs/tutorial.ipynb)
+[tutorial](/etcbc/text-fabric/blob/master/docs/tutorial.ipynb)
 **after each major update**
 
 It illustrates all implemented functions in a clear use case.
