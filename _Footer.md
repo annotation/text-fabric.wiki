@@ -1,5 +1,5 @@
 ---
 [top of the page](#top) -
-[data](/ETCBC/text-fabric-data) -
-[feature doc](/ETCBC/text-fabric-data.wiki) -
+[get data](/ETCBC/text-fabric-data) -
+[data doc](https://etcbc.github.io/text-fabric-data/) -
 [shebanq](https://shebanq.ancient-data.org)
