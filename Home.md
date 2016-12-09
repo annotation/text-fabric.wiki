@@ -1,3 +1,5 @@
+<a name="top">
+
 ![logo](https://raw.github.com/ETCBC/text-fabric/master/docs/tf.png)
 
 Text-Fabric is a Python3 package for Text plus Annotations.
@@ -100,6 +102,8 @@ kind of data processing we have in mind.
 
 [Data](https://github.com/ETCBC/text-fabric-data)
 
-[Previous](Roadmap)
+---
+[Top](#top) -
+[Previous](Roadmap) -
 [Next](News)
 

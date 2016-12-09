@@ -1,3 +1,5 @@
+<a name="top">
+
 Last updated: 2016-12-05
 
 # Text-Fabric API
@@ -180,5 +182,7 @@ to the slots of the other text.
       and archive it in an independent repository, such as we did for the previous version,
       [etcbc4b](https://easy.dans.knaw.nl/ui/datasets/id/easy-dataset:62732).
 
-[Previous](Api)
+---
+[Top](#top) -
+[Previous](Api) -
 [Next](Home)

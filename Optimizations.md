@@ -1,3 +1,5 @@
+<a name="top">
+
 It is important to avoid an explosion of redundant data in `.tf` files.
 We want the `.tf` format to be suitable for archiving, transparent to the human eye,
 and easy (i.e. fast) to process.
@@ -157,5 +159,7 @@ meaning
    Note that edges can go from a node to itself.
    Note also that this line reassigns a value to two edges: 1->2 and 2->3.
 
-[Previous](File-formats)
+---
+[Top](#top) -
+[Previous](File-formats) -
 [Next](Api)

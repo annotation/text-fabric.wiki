@@ -1,3 +1,5 @@
+<a name="top">
+
 A `.tf` feature file starts with a *header*, and is followed by the actual data.
 The whole file is a plain text in UNICODE-utf8.
 
@@ -151,5 +153,7 @@ If the data contains multiple assignments to an edge, only the last assignment w
 
 Violations maybe or may not be reported, and processing may continue without warnings.
 
-[Previous](Data-model)
+---
+[Top](#top) -
+[Previous](Data-model) -
 [Next](Optimizations)

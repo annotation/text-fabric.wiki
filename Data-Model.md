@@ -1,3 +1,5 @@
+<a name="top">
+
 # At a glance
 
 Take a text, put a grid around the words, and then leave out the words.
@@ -217,5 +219,7 @@ In Text-Fabric, we have various ways of encoding this model:
 * as Python datastructures in memory,
 * as compressed serializations of the same datastructures inside `.tfx` files in `.tf`  cache directories.
 
-[Previous](News)
+---
+[Top](#top) -
+[Previous](News) -
 [Next](File-formats)

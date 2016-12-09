@@ -1,6 +1,4 @@
-<a name="nav">
-[Previous](Optimizations) -
-[Next](Roadmap)
+<a name="top">
 
 **NB:**
 See the
@@ -534,3 +532,8 @@ You can indicate a level, which must be an integer.
 Subsequent `info()` and `error()` will display their messages with an indent.
 Timers at different levels are independent of each other. 
 If `reset`, the elapsed time to 0 at this level will be set to 0. 
+
+---
+[Top](#top) -
+[Previous](Optimizations) -
+[Next](Roadmap)

@@ -1,5 +1,9 @@
-[Previous](Home)
+<a name="top">
+
+[Top](#top) -
+[Previous](Home) -
 [Next](Data-Model)
+---
 
 **walk through the**
 [tutorial](/etcbc/text-fabric/blob/master/docs/tutorial.ipynb)
