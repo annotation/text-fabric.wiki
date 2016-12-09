@@ -2,18 +2,18 @@ Last updated: 2016-12-05
 
 # Text-Fabric API
 
-## [x] Text-API
+## Text-API
 
 Build the
 [T-Api of](http://laf-fabric.readthedocs.io/en/latest/texts/ETCBC-reference.html#texts)
 Laf-fabric into text-fabric.
 This API takes care of all matters that have to do with representing the actual text.
 
-[x] multilingual book names
-[x] sectioning: from passage indicators to nodes and back
-[x] definition of text formats in the `otext` config feature, plus compilation into working
-    text representation functions
-[x] apply text representations to arbitrary sets of words
+-[x] multilingual book names
+-[x] sectioning: from passage indicators to nodes and back
+-[x] definition of text formats in the `otext` config feature, plus compilation into working
+     text representation functions
+-[x] apply text representations to arbitrary sets of words
 
 ## [x] Feature construction
 
@@ -68,7 +68,8 @@ that create shebanq data to text-fabric, assuming that all source data comes fro
     So you can get the lexeme of a word occurrence at slot s by `L.u(s, 'lexeme')`, and by `L.d(l, 'word')`
     you get all the occurrences of a lexeme. This is new, and it will also show up in the MQL export,
     maybe it will give rise to interesting queries.
-[x] **SKIPPED** There is also paragraph information. I have not seen demand for this data. I skip it for now.
+[x] **SKIPPED** ~~There is also paragraph information.~~
+    I have not seen demand for this data. I skip it for now.
     If it is really important, it is better that the ETCBC delivers the data directly in TF format.
 [x] Phonetic representation. Here is the
     [phono notebook](https://rawgit.com/ETCBC/text-fabric/master/phono/phonoTf.html)
