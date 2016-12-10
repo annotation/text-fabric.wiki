@@ -53,7 +53,7 @@ A feature is a special aspect of the textual information, isolated as a kind of 
 It is a collection of values which can be hung onto the grid. 
 Or, using an other metaphor: features are strings that can be stitched unto the fabric.
 
-On of the more basic things to add to the grid is the text itself.
+One of the more basic things to add to the grid is the text itself.
 Ancient texts often have several text representations,
 like original (unicode) characters or transliterated characters,
 with or without the complete set of diacritical marks.
