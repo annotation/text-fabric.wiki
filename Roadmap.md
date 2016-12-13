@@ -31,7 +31,7 @@ where we used this to generate the Text-Fabric representation of the *etcbc4c* d
 
 - [x] Provide a MQL export function.
       So you can turn your Text-Fabric resource into a queryable MQL database.
-- [ ] Implement basic MQL queries natively in TF.
+- [ ] Make a native query system: tfQuery
 
 Especially in conjunction with [Feature construction](#feature-construction)
 the export function is a powerful feature.
@@ -48,24 +48,25 @@ Emdros from source. On the Mac, that means: installing Xcode.
 Then building Emdros requires making a lot of choices.
 
 See the
-[TFQL notebook](/etcbc/text-fabric/blob/master/tfql/tfql.ipynb)
+[TFQL notebook](/etcbc/text-fabric/blob/master/tfql/tfQuery.ipynb)
 for initial steps.
 
 ## Feature Documentation
 
-- [ ] Create a new feature documentation, analogous to
+- [x] Create a new feature documentation, analogous to
       [on SHEBANQ]()
       but now on the Wiki of the 
       [text-fabric-data github repo](/etcbc/text-fabric-data).
 
-In that way it becomes much easiers for others to contribute to the documentation, and the documentation is
+it has become much easier for others to contribute to the documentation, and the documentation is
 also closer to the data.
 
-I will not compile frequency lists any more, because it is now very easy to do that yourself in Text-Fabric
+I do not compile frequency lists any more, because it is now very easy to do that yourself in Text-Fabric
 with the new 
 [`freqList()`](Api#node-features)
 function.
-Basically it is a conversion from `.rst` to *gfm* (github-flavoured markdown).
+Basically it is a conversion from `.rst` to *gfm* (github-flavoured markdown) plus fitting them in
+in github pages and the [Jekyll engine](https://jekyllrb.com/docs/home/).
 
 # Data Preparation
 
