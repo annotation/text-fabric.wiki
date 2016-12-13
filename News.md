@@ -11,6 +11,12 @@
 
 It illustrates all implemented functions in a clear use case.
 
+## 1.2.5
+
+2016-12-13
+
+* **documentation update**
+
 ## 1.2.0
 
 2016-12-08
