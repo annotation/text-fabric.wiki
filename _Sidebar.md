@@ -11,6 +11,7 @@
     * [`TF=Fabric()`](Api#importing-and-calling-text-fabric)
     * [`api=TF.load()`](Api#loading-features)
     * [`TF.save()`](Api#saving-features)
+    * [`TF.clearCache()`](Api#clearing-the-cache)
     * [`makeAvailableIn()`](Api#after-loading)
     * [`ignored`](Api#loading-features)
     * [`loadLog()`](Api#loading-features)
