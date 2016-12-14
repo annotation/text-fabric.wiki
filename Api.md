@@ -117,6 +117,23 @@ The (meta)data will be written to the very last module in the list of locations 
 If that module does not exist, it will be created in the last `location`.
 If both `locations` and `modules` are empty, writing will take place in the current directory.
 
+# Clearing the cache
+
+```python
+TF.clearCache()
+```
+
+Text-Fabric precomputes data for you, so that it can be loaded faster.
+If the original data is updated, Text-Fabric detects it, and will recompute that data.
+
+But there are cases, when the algorithms of Text-Fabric have changed, without any changes in the data,
+where you might want to clear the cache of precomputed results.
+
+Calling this function just does it, and it is equivalent with manually removing all `.tfx` files inside
+the hidden `.tf` directory inside your dataset.
+
+It is not needed to execute a `TF.load()` first.
+
 # Export to MQL
 
 You can export a complete dataset into single MQL database:

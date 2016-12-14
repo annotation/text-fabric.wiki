@@ -11,6 +11,24 @@
 
 It illustrates all implemented functions in a clear use case.
 
+## 1.2.6
+
+2016-12-14
+
+* **bug fix**
+
+There was an error in computing the order of nodes.
+One of the consequences was that objects that occupy the same slots were not ordered properly.
+And that had as consequence that you could not go up from words in one-word phrases to their
+containing phrase.
+
+It has been remedied.
+
+##### Note:
+> Your computed data needs to be refreshed.
+This can be done by calling a new function [`TF.clearCache()`](Api#clearing-the-cache).
+When you use TF after this, you will see it working quite hard to recompute a bunch of data.
+
 ## 1.2.5
 
 2016-12-13
