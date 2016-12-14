@@ -11,11 +11,11 @@
 
 It illustrates all implemented functions in a clear use case.
 
-## 1.2.6
+# 1.2.6
 
 2016-12-14
 
-* **bug fix**
+## bug fix
 
 There was an error in computing the order of nodes.
 One of the consequences was that objects that occupy the same slots were not ordered properly.
@@ -29,24 +29,39 @@ It has been remedied.
 This can be done by calling a new function [`TF.clearCache()`](Api#clearing-the-cache).
 When you use TF after this, you will see it working quite hard to recompute a bunch of data.
 
-## 1.2.5
+# 1.2.5
 
 2016-12-13
 
-* **documentation update**
+Documentation update
 
-## 1.2.0
+# 1.2.0
 
 2016-12-08
 
-* **new**
-  [`F.feature.freqList()`](Api#node-features)
-  : get a sorted frequency list for any feature.
-  Handy as a first step in exploring a feature.
-* **new**
-  [`TF.exportMQL()`](Api#export-to-mql) : export a whole dataset as a MQL database.
-  Including all modules that you have loaded with it.
-* **changed** The slot numbers start at 0, no longer at 1. 
-  Personally I prefer the zero starting point, but Emdros insists on positive monads and objects ids.
-  Most important is that users do not have to add/subtract one from the numbers they see in TF if they
-  want to use it in MQL and vice versa.
+## NB: Data update needed
+
+## New
+
+### Frequency lists 
+
+[`F.feature.freqList()`](Api#node-features): get a sorted frequency list for any feature.
+Handy as a first step in exploring a feature.
+
+### Export to MQL
+
+[`TF.exportMQL()`](Api#export-to-mql): export a whole dataset as a MQL database.
+Including all modules that you have loaded with it.
+
+## Changed
+The slot numbers start at 0, no longer at 1. 
+Personally I prefer the zero starting point, but Emdros insists on positive monads and objects ids.
+Most important is that users do not have to add/subtract one from the numbers they see in TF if they
+want to use it in MQL and vice versa.
+
+Because of this you need to update your data too:
+
+```sh
+    cd ~/github/text-fabric-data
+    git pull origin master
+```
