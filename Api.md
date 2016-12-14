@@ -486,6 +486,9 @@ The result is a list of pairs `(value, frequency)`, ordered by `frequency`, high
 * `F.otype.maxSlot` is the largest slot number
 * `F.otype.maxNode` is the largest node number
 * `F.otype.all` is a list of all *otypes* from big to small (from books through clauses to words)
+* `F.otype.sInterval(otype)` is like `F.otype.s(otype)`, but instead of returning you a range to iterate over,
+  it will give you the starting and ending nodes of `otype`.
+  This makes use of the fact that the data is so organized that all node types have single ranges of nodes as members.
 
 # Edge features
 

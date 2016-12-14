@@ -11,6 +11,14 @@
 
 It illustrates all implemented functions in a clear use case.
 
+# 1.2.7
+
+2016-12-14
+
+## New
+
+[`F.otype.sInterval()`](Api#grid-feature-otype)
+
 # 1.2.6
 
 2016-12-14
