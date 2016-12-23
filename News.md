@@ -9,10 +9,7 @@
 [tutorial](/etcbc/text-fabric/blob/master/docs/tutorial.ipynb)
 **and**
 [searchTutorial](/etcbc/text-fabric/blob/master/docs/searchTutorial.ipynb)
-
 **after each major update**
-
-They illustrate all implemented functions in clear use cases.
 
 # 2.0.0
 
