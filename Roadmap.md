@@ -1,6 +1,6 @@
 <a name="top">
 
-Last updated: 2016-12-17
+Last updated: 2016-12-23
 
 # Text-Fabric API
 
@@ -29,7 +29,7 @@ where we used this to generate the Text-Fabric representation of the *etcbc4c* d
 
 ## Search
 
-- [ ] Make a native query system: Search
+- [x] Make a native query system: Search
 
 A native, declarative search system is a good thing to have in TF,
 because then you can combine various ways of data retrieval.
