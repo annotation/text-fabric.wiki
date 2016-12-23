@@ -43,7 +43,7 @@ you do not have to pass a location to Fabric.
 # Loading features
 
 ```python
-api = TF.load(features)
+api = TF.load(features, add=False)
 ```
 
 where `features` is a string containing space separated feature names, or an iterable of feature names.
@@ -60,6 +60,14 @@ Time consuming operations will always be announced, so that you know what Text-F
 
 If you want to know which features were found but ignored
 (because the feature is also present in another, later, location), use:
+
+If later on you want load more features, you can either:
+
+* add the features to the original `load()` statement and just run it again
+* make a new statement: `TF.load(newfeatures, add=True)`.
+  The new features will be added to the same api,
+  so you do not have to
+  to call `api.makeAvailableIn(globals())` again after this!
 
 ```python
 api.ignored
@@ -233,6 +241,22 @@ A generator that walks through all nodes in the
 
 **NB**: Later, under *Features* there is another convenient way to walk through nodes.
 
+## Sorting nodes
+
+```python
+sortNodes(nodeset)
+```
+
+delivers `nodeset` as a tuple sorted by the *canonical ordering*.
+Briefly, that means:
+
+* embedders come before embeddees,
+* earliers stuff comes before later stuff,
+* if a verse coincides with a sentence, the verse comes before the sentence, because verses generally
+  contain sentences and not the other way round
+* if two objects are intersecting, but none embeds the other, the one with the smallest slot that does not occur
+  in the other, comes before.
+  
 ## Layers
 
 Here are the methods by which you can navigate easily from a node to its embedders and embeddees.
@@ -259,6 +283,24 @@ So to get the node itself, you have to dereference the tuple:
 L.u(node)[0]
 ```
 
+### Layers and levels
+
+Here is something that is very important to be aware of when using `sortNodes`
+and the  `L.d(n)` and `L.u(n)` methods.
+
+When we order nodes and report on which nodes embed which other nodes,
+we do not only take into account the sets of slots the nodes occupy, but also their *level*.
+See [levels](#levels).
+
+Both the `L.d(n)` and `L.u(n)` work as follows:
+
+* `L.d(n)` returns only nodes with a higher level in this case (so closer to words)
+* `L.u(n)` returns only nodes with a lower level in this case (so closer to books)
+
+This has as a consequence that `n` is never in the result of `L.d(n)` or `L.u(n)`.
+And if a certain sentence contains an entire verse, even then that verse will
+not be in the `L.d()` of that sentence, and the sentence will not be in the `L.u()` of that verse!
+ 
 # Text
 
 Here are the functions that enable you to get the actual text in the dataset.
@@ -425,22 +467,153 @@ If the default format is not defined in the dataset, the slot numbers will be ou
 This function does not give error messages, because that could easily overwhelm
 the output stream, especially in a notebook.
 
-# Sorting nodes
+# Search
+
+## Prepare-for search
 
 ```python
-sortNodes(nodeset)
+S.study(searchTemplate, strategy=None)`
 ```
 
-delivers `nodeset` as a tuple sorted by the *canonical ordering*.
-Briefly, that means:
+Here you give your search template.
+It will be checked, studied, the search space will be narrowed down,
+and a plan for retrieving the results will be set up.
 
-* embedders come before embeddees,
-* earliers stuff comes before later stuff,
-* if a verse coincides with a sentence, the verse comes before the sentence, because verses generally
-  contain sentences and not the other way round
-* if two objects are intersecting, but none embeds the other, the one with the smallest slot that does not occur
-  in the other, comes before.
-  
+For the meaning of the `strategy` parameter, see [search strategies](#search-strategies).
+
+```python
+S.relationsLegend
+```
+
+This is your help about the basic relations that you can use in your search template.
+
+## Interpreting results
+
+````python
+S.showPlan(details=False)`
+```
+
+Results are tuples of nodes and the plan shows which part of the tuple
+corresponds to which part of the search template.
+
+If you say `details=True`, 
+you also get an overview of the search space and
+a description of how the results will be retrieved.
+
+This function is only meaningful after a `study()`.
+
+## Getting results
+
+```python
+S.count(progress=None, limit=None)
+```
+
+Counts the results, up to a given `limit`, default 1000.
+Every `progress` number of results, it shows a progress message, default every 100.
+
+Setting `limit` to 0 or a negative value means no limit: all results will be counted.
+
+Handy for exploring how fast the results are coming.
+
+##### Caution
+> `len(S.results())` does not work!
+
+```python
+S.fetch(amount=None)
+```
+
+Finally, you can retrieve the results.
+The result of `fetch()` is not a list of all results, but a *generator*.
+It will retrieve results as long as they are requested and their are still results.
+
+You typically fetch results by saying:
+
+```python
+i = 0
+for r in S.results():
+    do_something(r[0])
+    do_something_else(r[1])
+```
+
+Alternatively, you can set the `max` parameter, to ask for just so many results.
+They will be fetched, and when they are all collected, returned as a tuple.
+
+```python
+S.glean(r)
+```
+Now a result is just tuples of nodes that correspond to your template, as indicated by `showPlan()`.
+Chances are that you find these numbers not very informative.
+But you can do awesome things with it, because they are the signposts to all information that the dataset
+has about the objects they stand for.
+
+The `glean()` function is here to just give you a first impression quickly.  
+Pass it a raw result `r`, and you get a string indicating where it occurs, and what words are associated
+with the results.
+
+```python
+S.fetch(amount=10)
+```
+is a handy way to see the first bunch of results.
+
+## Search template reference
+
+### General
+We have these kinds of lines in a template:
+
+* white-space lines (everywhere allowed, will be always ignored)
+* relation lines: **name operator name**.
+  Indents and spacing are ignored, but there must be space around the operator.
+* atom lines: **indent otype features**. The indent is significant.
+  Indent is counted as the number of white space characters, where tabs count for just 1.
+  **Avoid tabs!**
+* feature lines: **features**. Indent is not significant. Only allowed after an atom line or after
+  a feature line. 
+  Feature lines are continuations of the features of an atom, handy in those cases where the
+  features occupy a lot of space.
+
+### Feature lines
+
+A white-space separated list of *key*=*values*.
+
+* there may be no space around the `=`.
+* *key* must be a feature name that exists in the dataset.
+  If it references a feature that is not yet loaded, the feature will be loaded automatically.
+* *values* must be a `|` separated list of feature values, no quotes.
+  No spaces around the `|`.
+  If you need a space or `|` or `\\` in a value, escape it by a `\\`.
+  Escape tabs and newlines as `\\t` and `\\n`.
+
+### Operator lines
+
+#### Node comparison
+* `=`: is equal (meaning the same node, a clause and a verse that occupy the same slots are still unequal)
+* `#`: is unequal (meaning a different node, a clause and a verse that occupy the same slots are still unequal)
+* `<` `>`: before and after (in the *canonical ordering*)
+
+#### Slot comparison
+* `==`: occupy the same slots (identical slot sets)
+* `&&`: overlap (the intersection of both slot sets is not empty)
+* `##`: occupy different slots (but they may overlap, the set of slots of the two are different as sets)
+* `||`: occupy disjoint slots (no slot occupied by the one is also occupied by the other)
+* `[[` `]]`: embeds and contains (slot set inclusion, in both directions)
+* `<<` `>>`: before and after (with respect to the slots occupied: left ends before right starts and vv)
+
+#### Edge features
+* `-`*name*`>` `<`*name*`-`: connected by the edge feature *name*, in both directions
+
+## Search strategies
+
+Search is very much an experimental feature.
+I expect experiments with different search strategies.
+The search strategy is an implementation detail, but we bring it nevertheless to the surface.
+
+To see the names of the available strategies, just call `S.study('', strategy='x') and you will
+get a list of options reported to choose from.
+
+```python
+S.strategies
+```
+
 # Node features
 
 ```python
@@ -509,6 +682,8 @@ ordering).
 The members of the result are just nodes, if `feature` describes edges without labels.
 Otherwise the members are pairs (tuples) of a node and a value.
 
+If there are no edges from `n`, the empty tuple is returned, rather than `None`.
+
 ```python
 E.feature.t(node)
 ```
@@ -552,6 +727,86 @@ You can indicate a level, which must be an integer.
 Subsequent `info()` and `error()` will display their messages with an indent.
 Timers at different levels are independent of each other. 
 If `reset`, the elapsed time to 0 at this level will be set to 0. 
+
+# Computed data
+
+In order to make the API work, Text-Fabric prepares some data and saves it in quick-load format.
+Most of this data are the features, but there is some extra data needed for the
+special functions of the GRID features and the L-API.
+
+Normally, you do not use this data, but since it is there, it might be valuable,
+so we have made it accessible in the `C`-api, which we document here.
+
+## Levels
+
+All object types have a level, defined by the average amount of slots object of that type usually
+occupy.
+The bigger the average object, the lower the levels. Books have the lowest level, words the highest level.
+
+`C.levels.data` is a sorted list of object types plus basic information about them.
+
+Each entry in the list has the shape
+
+```python
+    (otype, averageSlots, minNode, maxNode)
+```
+
+where `otype` is the name of the node type, `averageSlots` the average size of objects in this type,
+measured in slots (usually words).
+`minNode` is the first node of this type, `maxNode` the last, and the nodes of this
+node type are exactly the nodes between these two values (including).
+
+## Order
+
+Order all nodes in the [canonical ordering](#sorting-nodes) is quite a bit of work,
+and we need this ordering all the time. 
+
+`C.order.data` is an **array** of all nodes in the correct order.
+This is the order in which `N()` traverses all nodes.
+
+## Rank
+
+I we want to order a set of nodes in the canonical ordering, we need to know which position
+each node takes in the canonical order, in other words, at what index we find it in the
+[`C.order.data`](#order) array.
+
+`C.rank.data` is an **array** of all indices of all nodes in the canonical order array.
+It can be viewed as its inverse. 
+
+## Level Up and Down
+
+`C.levUp.data` and `C.levDown.data` feed the `L.d()` and `L.u()` functions.
+They consist of a fair amount of megabytes, so they are heavily optimized.
+It is not advisable to use them directly, it is far better to use the `L` functions.
+
+Only when every bit of performance waste has to be squeezed out, this raw data might be a deal.
+
+## Sections
+
+The `T`-api is good in mapping nodes unto sections, such as books, chapters, verses and back.
+It knows how many chapters each book has, and how many verses each chapter.
+
+The `T` api is meant to make your life easier when you have to find passage labels by nodes
+or vice versa. 
+That is why you probably never need to consult the underlying data.
+But you can!
+That data is stored in 
+
+`C.sections.data`
+
+Let us assume for the sake of clarity, that the node type of section level 1 is `book`,
+that of level 2 is `chapter`, and that of level 3 is `verse`.
+And suppose that we have features, named `bookHeading`, `chapterHeading`, and `verseHeading` that
+give the names or numbers of these.
+
+Then `C.section.data` is a tuple of two mappings , let us call them `chapters` and `verses`.
+
+`chapters` is a mapping, keyed by `book` **nodes**, and the values are mappings themselves,
+keyed by chapter **headings**, and valued by the corresponding chapter **node**.
+
+`verses` is a mapping, keyed by `book` **nodes**, and the values are mappings themselves,
+keyed by chapter **headings**, and valued by mappings, keyed by verse **headings** and
+valued by the corresponding verse **node**.
 
 ---
 [Previous](Optimizations) -

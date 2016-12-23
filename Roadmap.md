@@ -1,6 +1,6 @@
 <a name="top">
 
-Last updated: 2016-12-05
+Last updated: 2016-12-17
 
 # Text-Fabric API
 
@@ -66,6 +66,10 @@ Currently the status is
       but the result is still sufficient to base further work on
 - [ ] Documentation: in progress.
 
+See the
+[TFQL notebook](/etcbc/text-fabric/blob/master/tfql/tfQuery.ipynb)
+for work in progress.
+
 ## MQL functions
 
 - [x] Provide a MQL export function.
@@ -83,10 +87,6 @@ At the moment, Emdros does not talk Python3. Even if you want to talk in Python2
 Emdros from source. On the Mac, that means: installing Xcode.
 Then building Emdros requires making a lot of choices.
 
-See the
-[TFQL notebook](/etcbc/text-fabric/blob/master/tfql/tfQuery.ipynb)
-for initial steps.
-
 ## Feature Documentation
 
 - [x] Create a new feature documentation, analogous to
@@ -101,8 +101,9 @@ I do not compile frequency lists any more, because it is now very easy to do tha
 with the new 
 [`freqList()`](Api#node-features)
 function.
-Basically it is a conversion from `.rst` to *gfm* (github-flavoured markdown) plus fitting them in
-in github pages and the [Jekyll engine](https://jekyllrb.com/docs/home/).
+Basically it is has been a conversion from `.rst` to *gfm* (github-flavoured markdown)
+plus fitting them in in github pages and the
+[Jekyll static page generator](https://jekyllrb.com/docs/home/).
 
 # Data Preparation
 
@@ -123,9 +124,8 @@ that create shebanq data to text-fabric, assuming that all source data comes fro
       So you can get the lexeme of a word occurrence at slot s by `L.u(s, 'lexeme')`, and by `L.d(l, 'word')`
       you get all the occurrences of a lexeme. This is new, and it will also show up in the MQL export,
       maybe it will give rise to interesting queries.
-- [x] **SKIPPED** ~~There is also paragraph information.~~
-      I have not seen demand for this data. I skip it for now.
-      If it is really important, it is better that the ETCBC delivers the data directly in TF format.
+- [x] There is also paragraph information, with hierarchical numbers for clause atoms,
+      indicating a paragraph structure.
 - [x] Phonetic representation. Here is the
       [phono notebook](https://rawgit.com/ETCBC/text-fabric/master/phono/phonoTf.html)
       adapted to the subtle differences of the text features.
@@ -136,23 +136,26 @@ that create shebanq data to text-fabric, assuming that all source data comes fro
 - [ ] Especially the ones that are mentioned at the
       [tools pages](https://shebanq.ancient-data.org/tools)
       of SHEBANQ.
+- [ ] Parallels: I prefer to replace this by the new algorithm of Avi Shidman and Moshe Koppel.
+      Martijn has made an implementation already, which has to be polished a bit.
+- [ ] 2 Kings notebook: a case study of Martijn to the parallels of certain chapters in 2 Kings.
+- [ ] Valence. In order to continue the work with Janet on verbal valence in the SYNVAR project.
 
 # Pipeline from ETCBC to SHEBANQ
 
 - [ ] Maintain a current version of the ETCBC data in Text-Fabric format in a
       [Github repo](/etcbc/text-fabric-data).
+- [ ] Generate the SHEBANQ data from the 
+      [text-fabric-data](/etcbc/text-fabric-data)
+      fully automatically, preferably triggered by a commit.
 
 This dataset should conform to certain fixed conventions as to feature names.
 Ideally, these files should be derivable directly from the *qdf* source files of the ETCBC,
 without third-party software intervening.
 
-## Import the ETCBC4C dataset into SHEBANQ
-
-- [ ] Generate the SHEBANQ data from the 
-      [text-fabric-data](/etcbc/text-fabric-data)
-      fully automatically, preferably triggered by a commit.
-
 Then we can have a live, most recent version of the ETCBC data in SHEBANQ.
+
+Constantijn and I will start discussing details on this in January 2017. 
 
 # Other Corpora
 

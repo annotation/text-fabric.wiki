@@ -7,9 +7,38 @@
 
 **walk through the**
 [tutorial](/etcbc/text-fabric/blob/master/docs/tutorial.ipynb)
+
+and
+
+[searchTutorial](/etcbc/text-fabric/blob/master/docs/searchTutorial.ipynb)
+
 **after each major update**
 
-It illustrates all implemented functions in a clear use case.
+They illustrate all implemented functions in clear use cases.
+
+# 2.0.0
+
+2016-12-23
+
+## New: Search
+
+![warmXmas](Images/warmXmas.jpg)
+
+*Want to feel cosy with Christmas?
+Put your laptop on your lap, update Text-Fabric, and start playing with search.
+Your laptop will spin itself warm with your queries!*
+
+Text-Fabric just got a powerful search facility, based on (graph)-templates.
+
+It is still very fresh, and more experimentation will be needed.
+Feedback is welcome.
+
+Start with the [tutorial](/etcbc/text-fabric/blob/master/docs/searchTutorial.ipynb).
+
+The implementation of this search engine can be nicely explained with a textile metaphor:
+spinning wool into yarn and then stitching the yarns together.
+
+That will be explained further in a document that I'll love to write during Xmas.
 
 # 1.2.7
 
