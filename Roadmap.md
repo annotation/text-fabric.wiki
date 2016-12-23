@@ -56,19 +56,19 @@ I am implementing an MQL like system of queries, but with differences:
 Currently the status is
 
 - [x] Spinning works fast enough
-- [ ] Stitching: implementation plan ready, not yet seen it in action
-- [ ] Search language: definition is ready, implementation not yet done, should be straightforward
-- [ ] API interface: in progress, will be based on tfQuery notebook
+- [x] Stitching: implementation plan ready, it works
+- [x] Search language: definition is ready, implementation done, was straightforward
+- [x] API interface: implemented and documented
 - [x] Correctness proofs: certain parts of the algorithm are such that it needs to be proven that
       * it terminates
       * achieves the stated goal.
       This lead to some surprising consideration, made clear that some things are harder than expected,
       but the result is still sufficient to base further work on
-- [ ] Documentation: in progress.
+- [ ] Documentation: in progress. I will write a document to explain the idea of the implementation
 
 See the
-[TFQL notebook](/etcbc/text-fabric/blob/master/tfql/tfQuery.ipynb)
-for work in progress.
+[searchTurial](https://github.com/ETCBC/text-fabric/blob/master/docs/searchTutorial.ipynb)
+to see what works.
 
 ## MQL functions
 
