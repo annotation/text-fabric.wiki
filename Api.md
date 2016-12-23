@@ -469,6 +469,14 @@ the output stream, especially in a notebook.
 
 # Search
 
+You can query for graph like structures in your data set.
+The structure you are interested in has to be written as a *search template*,
+offered to the `S`-api function `study()`, after which you can get the results.
+
+To get a gentle introduction in everything about search, 
+consult the
+[searchTutorial](https://github.com/etcbc/text-fabric/blob/master/docs/searchTutorial.ipynb)
+
 ## Prepare-for search
 
 ```python
@@ -607,7 +615,7 @@ Search is very much an experimental feature.
 I expect experiments with different search strategies.
 The search strategy is an implementation detail, but we bring it nevertheless to the surface.
 
-To see the names of the available strategies, just call `S.study('', strategy='x') and you will
+To see the names of the available strategies, just call `S.study('', strategy='x')` and you will
 get a list of options reported to choose from.
 
 ```python

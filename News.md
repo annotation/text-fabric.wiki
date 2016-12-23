@@ -7,9 +7,7 @@
 
 **walk through the**
 [tutorial](/etcbc/text-fabric/blob/master/docs/tutorial.ipynb)
-
-and
-
+**and**
 [searchTutorial](/etcbc/text-fabric/blob/master/docs/searchTutorial.ipynb)
 
 **after each major update**
