@@ -24,6 +24,7 @@ Yet it remains a metaphor, and the fit is not exact.
 
 The basic pattern of search is this:
 
+textile | text | example
 ---|---|---
 take several fleeces | pick the nodes corresponding to a node type | `word`s, `phrase`s, `clause`s, `verse`s
 spin thick yarns from them | filter by feature conditions | `part-of-speech=verb` gender=`f` `book=Genesis`
