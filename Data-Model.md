@@ -221,4 +221,4 @@ In Text-Fabric, we have various ways of encoding this model:
 
 ---
 [Previous](News) -
-[Next](File-formats)
+[Next](Search-Design)

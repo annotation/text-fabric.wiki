@@ -5,6 +5,7 @@
 ### Text-Fabric design
 
 * [Data Model](Data-model)
+* [Search Design](Search-design)
 * [File Formats](File-formats)
   * [Optimizations](Optimizations)
 
