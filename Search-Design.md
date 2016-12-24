@@ -37,6 +37,71 @@ We will explain the stages of the fabrication process in detail.
 
 ![fleece](SearchDesign/SearchDesign.002.jpeg)
 
+A fleece corresponds with a very simple search template
+that asks for all objects of a given type:
+
+
+```
+word
+```
+
+or
+
+```
+clause
+```
+
+Fleeces are the raw material from which we fabricate our search results.
+
+Every node type, such as `word`, `sentence`, `book` corresponds to a fleece. 
+In Text-Fabric, every node has exactly one node type, so the whole space is neatly divided into
+a small set of fleeces.
+
+The most important characteristic of a fleece is it size: the number of nodes in a node type.
+
+# Spinning thick yarn
+
+![spin thick](SearchDesign/SearchDesign.003.jpeg)
+
+Consider search templates where we ask for specific members of a node type, by giving
+feature constraints:
+
+```
+word part-of-speech=verb
+```
+
+or
+
+```
+book name=Genesis
+```
+
+These search templates we call *atoms*: a node type plus a feature specification.
+
+The result of an atom is the set of all nodes in that node type that satisfy those feature conditions.
+
+Finding the results of an atom corresponds with first thing that we do with a fleece:
+*spin* a thick *yarn* from it.
+Yarns in general are obtained by spinning fleeces, i.e. by filtering node sets that correspond to
+a node type.
+
+A search template may contain multiple atoms.
+Text-Fabric collects all atoms of a template, grabs the corresponding fleeces,
+and spins thick yarns from them.
+For each atom it will spin a yarn, and if there are several atoms referring to the same node type,
+there will be several yarns spun from that fleece.
+
+This spinning of thick yarns out of fleeces happens in just one go.
+
+All fleeces together contain exactly all nodes, so Text-Fabric walks in one pass over all nodes,
+applies the feature conditions, and puts the nodes into the yarns depending on which conditions apply.
+
+By the way, for the Hebrew dataset, we have 1.4 million nodes, and a typical pass requires a fraction
+of a second.
+
+# Spinning thin yarns
+
+# Stitching
 
 ---
 [Previous](Data-Model) -
