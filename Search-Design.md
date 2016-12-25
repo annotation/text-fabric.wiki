@@ -209,9 +209,9 @@ Consider this piece of search template:
 8 w ]] l
 ```
 
-So our *qnodes* are `w` and `l`, and our *qedge* is `l ]] w`.
+So our *qnodes* are `w` and `l`, and our *qedge* is `w ]] l`.
 Note that a `lex` object is the set of all occurrences of a lexeme.
-So `l ]] w` says that `l` embeds `w`, in other words, `w` is a slot contained in the slots of `l`.
+So `w ]] l` says that `w` is embedded in `l`, in other words, `w` is a slot contained in the slots of `l`.
 It is nothing else than the word `w` is an instance of the lexeme `jc/`.
 
 We will now check the pairs of (lex, word)-nodes in the text, where the lex node
