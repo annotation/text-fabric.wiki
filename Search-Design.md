@@ -252,7 +252,7 @@ p [[ w
 ```
 
 We race along the yarn `w` of remaining words and check
-for each word if it is contained in the yarn of `p`, the determined phrases.
+for each word if it is contained in a phrase in the yarn of `p`, the determined phrases.
 If it is not, we throw the word out of the yarn of `w`.
 Similarly, we can throw out some phrases from the yarn of `p`, namely those phrases that do not contain
 words in the yarn of `w`.
