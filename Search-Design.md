@@ -193,7 +193,7 @@ in such a way that the *qedges* hold between the text edges.
 
 ## Spinning a qedge
 
-![spin thin](SearchDesign/SearchDesign.004.jpeg)
+![spin edge1](SearchDesign/SearchDesign.004.jpeg)
 
 So, where were we? We have spun thick threads based on the *qnodes* individually, but we have not done
 anything with the *qedges*.
@@ -202,56 +202,140 @@ That is going to change now.
 Consider this piece of search template:
 
 ```
-phrase determined=yes
-    w:word number=pl
+4            w:word number=pl
+5
+6 l:lex id=jc/
+7 
+8 w ]] l
+```
+
+So our *qnodes* are `w` and `l`, and our *qedge* is `l ]] w`.
+Note that a `lex` object is the set of all occurrences of a lexeme.
+So `l ]] w` says that `l` embeds `w`, in other words, `w` is a slot contained in the slots of `l`.
+It is nothing else than the word `w` is an instance of the lexeme `jc/`.
+
+We will now check the pairs of (lex, word)-nodes in the text, where the lex node
+is taken from the yarn of the qnode `l`, and the word from the yarn of the qnode `w`.
+
+We can throw away some words from the yarn of `w`, namely those words that do not lie in 
+a lexeme that is in the yarn of `l`.
+In other words: the words that are not instances of lexeme `jc/` are out!
+
+Conversely, if the lexeme `jc/` does not have occurrences in the plural, we must kick it out of the
+yarn of `l`, leaving no members in it.
+If a yarn gets empty, we have an early detection that the search yields no results, and the whole process stops.
+
+In our case, however, this is not so, and we continue.
+
+This pass over the yarns at both sides of a qedge is a *spin* action.
+We spin this qedge, and the result
+is that the two yarns become spun more thinly, hopefully.
+
+![spin edge2](SearchDesign/SearchDesign.005.jpeg)
+
+With the yarn of words severly spun out, we are going to the next qedge, the one between words and phrases.
+
+```
+3        phrase determined=yes
+4            w:word number=pl
 ```
 
 The indent is an implicit way of saying that the "embeds" relation `[[` holds between the `phrase` and the `word`.
 An equivalent formulation of the template is
 
+
 ```
 p:phrase determined=yes
 w:word number=pl
-p [[ w
 
+p [[ w
 ```
 
-So our *qnodes* are `p` and `w`, and our *qedge* is `p [[ w`.
-We will now check the pairs of (phrase, word)-nodes in the text, where the phrase node
-is taken from the yarn of the qnode `p`, and the word from the yarn of the qnode `w`.
-
-We can throw away some words from the yarn of `w`, namely those words that do not lie in 
-a phrase that is in the yarn of `p`.
-In other words: the words that are not contained in a determined phrase are out!
-
+We race along the yarn `w` of remaining words and check
+for each word if it is contained in the yarn of `p`, the determined phrases.
+If it is not, we throw the word out of the yarn of `w`.
 Similarly, we can throw out some phrases from the yarn of `p`, namely those phrases that do not contain
 words in the yarn of `w`.
 In other words: the phrases without plural words are also out.
 
-This pass over the yarns at both sides of a qedge is a spin action. We spin this qedge, and the result
-is that the two yarns become spun more thinly.
+![spin edge3](SearchDesign/SearchDesign.006.jpeg)
+
+We continue spinning, now between phrases and clauses.
+
+```
+2    clause type=rela
+3        phrase determined=yes
+```
+
+Here we loose the phrases that are not contained in a clause of `type=rela`, and we loose all clauses
+that do not embed one of the few phrases left. 
+
+![spin edge4](SearchDesign/SearchDesign.007.jpeg)
+
+The last spin action corresponds with
+
+```
+1 verse book=Genesis
+2    clause type=rela
+```
+
+So we throw away all our results if they are outside Genesis.
+
+We end up with a set of thin yarns, severly thinned out, even.
+This will be a good starting point for the last stage: picking members from each yarn to
+form results. We call this *stitching* and we'll get there in a moment.
+
+## The spread of a qedge
+
+A very important property of a qedge is its *spread*. A qedge links a every node *n* in its *from*-yarn
+to zero, one, or more nodes in its *to*-yarn.
+The number of nodes in the *to*-yarn is a key property.
+The average number of nodes *m* in the *to*-yarn per linked node *n* in the *from*-yarn is the
+*spread* of the edge.
+
+A few examples:
+
+* An edge that corresponds to `]]`, *n* embeds *m*. If this edge goes from books to words,
+  then every book node *n* is linked to every one of its words. So very *n* has hundreds or thousands
+  *m*s. The spread will roughly be 425,000 / 39 =~ 10,000
+* The opposite edge has a spread of exactly 1, because every word belongs to exactly one book.
+  Edges with spread 1 are very pleasant for our stitching algorithm later on.
+* An edge corresponding to `=`.  These qedges are super efficient,
+  because their relation `=` is a breeze to compute, and they have always a spread 1 in both directions. 
+* An edge corresponding to `#`, the node inequality relation. The relation `#` is still a breeze to compute,
+  but the result is heavy: the set of all nodes not equal to a given node. The spread is nearly 100% of the yarn
+  length, in both directions. These edges are not worth to spin, because if you have two yarns, no node
+  will be excluded: if you have an *n* in the *from*-yarn, you will always be able to find a different *n*
+  in the *to*-yarn (except when bot yarns are equal, and contain just one node).
+* An edge corresponding to `==`, the relation between nodes that are linked to the same set of slots.
+  The spread of this relation is not too big, but the cost of computing it adds up quickly when applied to many cases.
 
 ## Spinning all qedges
 
-If we have more than one qedge, we will spin all qedges. 
-After spinning a qedge, the yarns involved may have changed.
-If that is the case, it might make sense to re-spin other qedges that are involved in the changed yarns.
+Let us describe the spinning of yarns along edges in a bit more general way, and
+reflect on what it does for us.
+
+We spin all qedges of a template.
+But after spinning a qedge, the yarns involved may have changed.
+If that is the case, it makes sense to re-spin other qedges that are involved in the changed yarns.
 
 That is exactly what we do.
 We keep spinning, until the yarns have stabilized.
 
 A few key questions need to be addressed:
 
-* do the yarns stabilize?
-* if they stabilize, what have we got?
-* is this an efficient process?
+* Do the yarns stabilize?
+* If they stabilize, what have we got?
+* Is this an efficient process?
 
 ### Termination of spinning
 
 Yes, spinning qedges until nothing changes anymore terminates, provided you do not try to spin
 qedges that are up-to-date.
 If the yarns around an edge have not changed, it does not make sense to spin that qedge.
-I have a proof of this elsewhere.
+See
+[here](/etcbc/text-fabric/blob/master/docs/searchProofs.ipynb)
+for proof.
 
 ### What have we got?
 After spinning, it is guaranteed that we have not thrown away results.
@@ -262,7 +346,9 @@ Yes, that is possible.
 
 Only when the graph of qnodes and qedges does not have a cycle, we know that all members of all yarns
 occur at least once in a result.
-I have a proof of this elsewhere.
+See
+[here](/etcbc/text-fabric/blob/master/docs/searchProofs.ipynb)
+for proof.
 
 Quite a few interesting queries, however, have cycles in in their graphs.
 So, in those cases, spinning qedges will not cause the maximal narrowing down of the search space.
@@ -272,7 +358,12 @@ And that raises the question: how effective is the process of spinning qedges?
 
 The answer is: it depends. If your qnodes have strong conditions on them, so that the first yarn is already
 very thin, then every yarn that is connected to this one by a qedge has also the chance to get very thin
-after spinning.
+after spinning. In this case, the combined filtering effect of all edges can produce
+a rapid narrowing of the search space.
+
+Especially if we can implement edge spinning in an optimized way, this works like a charm.
+When we come to stitching results (which is potentially very expensive), we have already achieved a massive
+reduction of work.
 
 But if none of the yarns is thin at the outset, spinning qedges will not result in appreciable thinning of the
 yarns, while it might be an enormous amount of work, depending on the actual relations involved.
@@ -288,6 +379,8 @@ Also here there is complication: not every qedge is equally expensive when compu
 It might be better to compute a cheaper edge over a thicker yarn.
 
 # Stitching
+
+![stitch](SearchDesign/SearchDesign.008.jpeg)
 
 ---
 [Previous](Data-Model) -
