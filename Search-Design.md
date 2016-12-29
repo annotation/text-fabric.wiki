@@ -382,6 +382,128 @@ It might be better to compute a cheaper edge over a thicker yarn.
 
 ![stitch](SearchDesign/SearchDesign.008.jpeg)
 
+The last step is actually getting results. A result is a bunch of nodes, one from each yarn, in such a way
+that result nodes on yarns fulfill the relationships that the qedges of the search template dictate.
+If we can find such a set of nodes, we have stitched the yarns together. We call such a result a *stitch*.
+
+It is not completely trivial to find stitches, let alone to collect them efficiently.
+The general procedure is as follows:
+
+* choose a yarn to start with;
+* try a node in that yarn as starting point
+* pick a qedge from the qnode associated with the yarn (the source yarn),
+  to another qnode and consider that yarn (the target yarn),
+* find a node in the target yarn that is in the right relationship with the first node
+* and so on, until all qedges have been used,
+* if all has went well, deliver the nodes found as a result.
+
+Let us look to these step in a bit more detail.
+There is an element of choice, and it is very important to study how big this element of choice is
+in the various stages.
+
+First we select a yarn, and in that yarn a node. Usually we have many choices and at least one,
+because result seeking only makes sense if all yarns are non-empty.
+The third choice is the related node in the target yarn.
+Here we may encounter anything from zero, one or many choices.
+
+If there are zero choices, then we know that our provisional stitching of yarns so far cannot be completed
+into a full stitching of all yarns. If we have made choices to get this far,
+then some of these choices have not been lucky. We have to back-track and try other alternatives.
+
+If there is just one choice, it is easy: we pick the one and only possible node in the target yarn, without
+introducing new points of choice.
+
+If there are many choices, we have to try them all, one by one. Some might lead to a full stitch,
+others not.
+
+An important situation to be aware of, is when a qedge leads to stitching process to a yarn, out of which
+a node has already been choses by an earlier step.
+This is very well possible, since the search template might have cycles in the qedges, or multiple
+qedges arrive at the same qnode.
+
+When this happens, we do not have to select a target node, we only have to check whether the 
+target node stands in the right relationship to the current source node.
+If so, we can stitch on with other edges, without introducing choice points (very much like the one-choice
+above).
+If the relation fails to hold, this stitch is doomed, and we have to back-track (very much like the
+zero-choice above).
+
+## Strategy of stitching
+
+The steps involved in stitching as described above are clear, but less clear is what yarn we
+shall select to start with, and in which order we shall follow the edges.
+We need a strategy, and multiple strategies might lead to the same results, albeit with unequal efficiency.
+
+In Text-Fabric we are employing a strategy, where we opt to make the narrowest choices first.
+We call a choice narrow if there are few alternatives to choose from, and broad if there are many alternatives.
+
+By giving precedence to narrow choices, we prune larger parts of the search tree when we fail.
+If we are stitiching, the more nodes we have gathered in our stich, the greater the chance that a blocking
+relationship is encountered, i.e. a relationship that should hold between the nodes gathered so far, but which in
+fact does not hold.
+
+If our search tree is narrow branching near the root, and broad branching near the leaves, the top *n* levels of the
+tree contain relatively few nodes. So we have relatively few possibilities to stitch n nodes together,
+and most reasons to fail will happen while visiting these *n* levels.
+
+If on the other hand our search tree is broad branching near the root, and narrow branching near the leaves,
+the top *n* levels of the tree contain many nodes. We will visit many nodes and try many stitchings of length *n*,
+of which a lot will fail.
+
+I have also tried a different, more complicated strategy, which is still implemented, and which can be
+used by means of an optional argument to [`S.study()`](https://github.com/ETCBC/text-fabric/wiki/Api#prepare-for-search),
+but results of this strategy were not particularly good.
+
+## Small first strategy
+
+Here is the small-first strategy in a bit more detail.
+
+* we choose the smallest yarn to start with;
+* for every qedge we estimate its current *spread*, i.e. how many targets it has per source on average,
+  relative to the current source and target yarns;
+* at every step there are three kinds of qedges:
+  1. qedges that go between qnodes of which we have already stitched the yarns
+  2. qedges that go from a yarn that is already part of the stitch to a yarn outside the stitch 
+  3. qedges that do not start at a yarn in the current stitch
+* at every step, 
+  1. we first process all qedges of type 1, in arbitrary order;
+  2. we select one edge with minimal spread out of type 2 and process it;
+  3. we postpone all edges of type 3;
+  4. we redetermine which edges are in type 1, 2 and 3.
+
+It cannot happen that at the end we have not visited all qnodes and yarns, because we have assumed that
+our search template consists of one connected component.
+Every qnode can be reached from every other through a series of qedges.
+So, as we perform step after step, as long as there are qnodes in type 3, we can be sure that there
+are also qnodes in a path from the qnodes we have visited to the type 3 qnodes.
+At least one of the qnodes in that path will be a type 2 node.
+In the end there will no type 3 nodes be left.
+
+We have added a few more things to optimize the process.
+
+A relationship between a source yarn and a target yarn can also be considered in the opposite direction.
+If its spread in the opposite direction is less than its spread in the normal direction, we use the opposite
+direction.
+
+Secondly, before we start stitching, we can compute the order of qedges that we will use for every stitch.
+We then sort the qnodes according to the order by which they will be encountered when we work through the qedges.
+When we are stitching, in the midst of a partial stitch, it is always the case that we have stitched qnodes
+1 .. *n* for some *n*, and we still have to stitch all qnodes above *n*.
+That means that when we try to finish partial stitches of which an initial part has been fixed, the search process
+will not changes that initial part of the stitch.
+Only when the algoritm has exhausted all possibilities based on that initial part, it will change the last node
+of the initial part, replace it by other options, and start searching further.
+
+This means that we just can maintain our partial stitch in a single list. 
+We do not have to assemble many partial stitches as separate immutable tuples.
+
+We have implemented our deliver function as a generator, that walks over all stitch possibilities while maintaining
+just one current stitch. When the stitch has been completely filled in, a copy of it will be yielded, after which 
+back-tracking occurs, by which the current stitch will get partly undefined, only to be filled up again by searching.
+
+Read it all in the source code:
+[`def sttichOn(e)`](https://github.com/ETCBC/text-fabric/blob/master/tf/search.py#L1332).
+
 ---
 [Previous](Data-Model) -
 [Next](File-formats)
