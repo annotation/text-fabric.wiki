@@ -51,7 +51,7 @@ Enter the following text
 
 ```python
 from tf.fabric import Fabric
-TF = Fabric()
+TF = Fabric(modules=['hebrew/etcbc4c'])
 api = TF.load('sp lex')
 api.makeAvailableIn(globals())
 ```
