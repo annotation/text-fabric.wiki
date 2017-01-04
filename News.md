@@ -11,6 +11,12 @@
 [searchTutorial](/etcbc/text-fabric/blob/master/docs/searchTutorial.ipynb)
 **after each major update**
 
+# 2.1.3
+
+2017-01-04
+
+Various fixes.
+
 # 2.1.0
 
 2017-01-04
