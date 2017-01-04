@@ -11,6 +11,28 @@
 [searchTutorial](/etcbc/text-fabric/blob/master/docs/searchTutorial.ipynb)
 **after each major update**
 
+# 2.1.0
+
+2017-01-04
+
+## New: relations
+
+Some relations have been added to search templates:
+
+* `=:` and `:=` and `::`: *start at same slot*, *end at same slot*, *start at same slot and end at same slot*
+* `<:` and `:>`: *adjacent before* and *adjacent next*.
+
+The latter two can also be used through the `L`-api: `L.p()` and `L.n()`.
+
+The data that feeds them is precomputed and available as `C.boundary`.
+
+## New: enhanced search templates
+
+You can now easily make extra constraints in search templates without naming atoms.
+
+See the [searchTutorial](/etcbc/text-fabric/blob/master/docs/searchTutorial.ipynb)
+for an updated exposition on searching.
+
 # 2.0.0
 
 2016-12-23

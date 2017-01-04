@@ -257,9 +257,10 @@ Briefly, that means:
 * if two objects are intersecting, but none embeds the other, the one with the smallest slot that does not occur
   in the other, comes before.
   
-## Layers
+## Locality
 
-Here are the methods by which you can navigate easily from a node to its embedders and embeddees.
+Here are the methods by which you can navigate easily from a node to its neigbours:
+embedders and embeddees, previous and next nodes.
 
 ```python
 L.u(node, otype=nodetype)
@@ -273,7 +274,22 @@ L.d(node, otype=nodetype)
 
 Produces an ordered tuple of nodes **downward** from `node`, i.e. embedded nodes of `node`.
 
-In both the `.u` and `.d` methods, if the `otype` parameter is present, the result is filtered
+```python
+L.n(node, otype=nodetype)
+```
+
+Produces an ordered tuple of adjacent **next** nodes from `node`, i.e. nodes whose last slot
+just precedes the first slot of `node`.
+
+```python
+L.p(node, otype=nodetype)
+```
+
+Produces an ordered tuple of adjacent **previous** nodes from `node`, i.e. nodes whose first slot
+just follows the last slot of `node`.
+
+
+In all these, if the `otype` parameter is present, the result is filtered
 and only nodes with `otype=nodetype` are retained.
 
 **NB:** Even if these functions return a single node, it is packed in a *tuple*.
@@ -283,7 +299,7 @@ So to get the node itself, you have to dereference the tuple:
 L.u(node)[0]
 ```
 
-### Layers and levels
+### Locality and levels
 
 Here is something that is very important to be aware of when using `sortNodes`
 and the  `L.d(n)` and `L.u(n)` methods.
@@ -571,9 +587,14 @@ We have these kinds of lines in a template:
 * white-space lines (everywhere allowed, will be always ignored)
 * relation lines: **name operator name**.
   Indents and spacing are ignored, but there must be space around the operator.
-* atom lines: **indent otype features**. The indent is significant.
+* atom lines (simple): **indent otype features**. The indent is significant.
   Indent is counted as the number of white space characters, where tabs count for just 1.
   **Avoid tabs!**
+* atom lines (with relation operator): **indent op otype features**. The relation operator
+  specifies an extra constraint between a preceding atom and this atom.
+  The preceding atom may be the parent, provided we are at its first child, or it it the preceding sibling.
+  It is also allowed to leave out the otype and features. In that case,
+  the relation holds between this atom and its parent.
 * feature lines: **features**. Indent is not significant. Only allowed after an atom line or after
   a feature line. 
   Feature lines are continuations of the features of an atom, handy in those cases where the
@@ -605,6 +626,10 @@ A white-space separated list of *key*=*values*.
 * `||`: occupy disjoint slots (no slot occupied by the one is also occupied by the other)
 * `[[` `]]`: embeds and contains (slot set inclusion, in both directions)
 * `<<` `>>`: before and after (with respect to the slots occupied: left ends before right starts and vv)
+* `<:` `:>`: *adjacent* before and after (with respect to the slots occupied: left ends immediately before right starts and vv)
+* `=:` left and right start at the same slot
+* `:=` left and right end at the same slot
+* `::` left and right start and end at the same slot
 
 #### Edge features
 * `-`*name*`>` `<`*name*`-`: connected by the edge feature *name*, in both directions
@@ -788,6 +813,16 @@ They consist of a fair amount of megabytes, so they are heavily optimized.
 It is not advisable to use them directly, it is far better to use the `L` functions.
 
 Only when every bit of performance waste has to be squeezed out, this raw data might be a deal.
+
+## Boundary
+
+`C.boundary.data` feeds the `L.n()` and `L.p()` functions.
+It is a tuple consisting of `firstSlots` and `lastSlots`.
+They are indexes for the first slot and last slot of nodes.
+For each slot, `firstSlot` gives all nodes (except slots) that start at that slot, 
+and `lastSlot` gives all nodes (except slots) that end at that slot.
+Both `firstSlot` and `lastSlot` are tuples, and the information for node `n`
+can be found at position `n-MaxSlot-1`.
 
 ## Sections
 
