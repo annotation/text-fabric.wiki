@@ -19,7 +19,7 @@
 
 The API has a new member: [`sortKey`](Api#sorting-nodes)
 
-New relationships in templates: [`nearness`](Api#nearness).
+New relationships in templates: [`nearness`](Api#nearness-comparison).
 See for examples the end of the
 [searchTutorial](/etcbc/text-fabric/blob/master/docs/searchTutorial.ipynb).
 Thanks to James Cuénod for requesting nearness operators.
