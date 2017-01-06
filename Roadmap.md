@@ -64,7 +64,7 @@ Currently the status is
       * achieves the stated goal.
       This lead to some surprising consideration, made clear that some things are harder than expected,
       but the result is still sufficient to base further work on
-- [ ] Documentation: in progress. I will write a document to explain the idea of the implementation
+- [x] Documentation: in progress. I have written a document to explain the idea of the implementation.
 
 See the
 [searchTurial](https://github.com/ETCBC/text-fabric/blob/master/docs/searchTutorial.ipynb)
@@ -136,7 +136,7 @@ that create shebanq data to text-fabric, assuming that all source data comes fro
 - [ ] Especially the ones that are mentioned at the
       [tools pages](https://shebanq.ancient-data.org/tools)
       of SHEBANQ.
-- [ ] Parallels: I prefer to replace this by the new algorithm of Avi Shidman and Moshe Koppel.
+- [x] Parallels: Done. I prefer to replace this by the new algorithm of Avi Shidman and Moshe Koppel.
       Martijn has made an implementation already, which has to be polished a bit.
 - [ ] 2 Kings notebook: a case study of Martijn to the parallels of certain chapters in 2 Kings.
 - [ ] Valence. In order to continue the work with Janet on verbal valence in the SYNVAR project.
@@ -161,13 +161,14 @@ Constantijn and I will start discussing details on this in January 2017.
 
 ## Greek data
 
-- [ ] Convert the
+- [x] Convert the
       [SBLGNT treebank data](https://github.com/biblicalhumanities/greek-new-testament/tree/master/syntax-trees/sblgnt)
       [here](https://github.com/ETCBC/gnt2emdros)
       to a Text-Fabric data source. 
 
-Preparatory work already done by Cody Kingham.
+Preparatory work done by Cody Kingham.
 On Friday 2016-12-02 Cody and Dirk achieved a full conversion from SBLGNT to TF.
+On Tuesday 2017-01-03 Cody abd Dirk made a first TF export and put it on Github, with documentation.
 There are still a few rough edges.
 
 ## Greek manuscripts

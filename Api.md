@@ -257,6 +257,23 @@ Briefly, that means:
 * if two objects are intersecting, but none embeds the other, the one with the smallest slot that does not occur
   in the other, comes before.
   
+```python
+sortKey
+```
+
+A function that provides for each node the key to be used to sort nodes in the canonical ordering.
+That means that the following two pieces of code do the same thing:
+
+`sortNodes(nodeset)` and `sorted(nodeset, key=sortKey)`.
+
+Handy to sort things that are not nodes themselves, but datastructures with nodes in it, e.g. 
+search results: if `results` is a list of tuples of nodes, we could sort them in canonical order
+like this:
+
+```python
+sorted(nodeset, key=lambda r: sortKey(r[0]))
+```           
+
 ## Locality
 
 Here are the methods by which you can navigate easily from a node to its neigbours:
@@ -630,6 +647,18 @@ A white-space separated list of *key*=*values*.
 * `=:` left and right start at the same slot
 * `:=` left and right end at the same slot
 * `::` left and right start and end at the same slot
+
+#### Nearness comparison
+Some of the adjacency relations can actually be weakened.
+Instead of requiring that one slot is equal to an other slot, you can require that they are *k-near*,
+i.e. they are at most *k* apart.
+Here are the relationships where you can do that.
+Instead of typing the letter `k`, provide the actual number you want.
+
+* `<k:` `:k>`: `k`-*adjacent* before and after (with respect to the slots occupied: left ends `k`-near where right starts and vv)
+* `=k:` left and right start at `k`-near slots
+* `:k=` left and right end at `k`-near slots
+* `:k:` left and right start and end at `k`-near slots
 
 #### Edge features
 * `-`*name*`>` `<`*name*`-`: connected by the edge feature *name*, in both directions

@@ -11,6 +11,25 @@
 [searchTutorial](/etcbc/text-fabric/blob/master/docs/searchTutorial.ipynb)
 **after each major update**
 
+# 2.2.0
+
+2017-01-06
+
+## New: sortKey
+
+The API has a new member: [`sortKey`](Api#sorting-nodes)
+
+New relationships in templates: [`nearness`](Api#nearness).
+See for examples the end of the
+[searchTutorial](/etcbc/text-fabric/blob/master/docs/searchTutorial.ipynb).
+Thanks to James Cuénod for requesting nearness operators.
+
+## Fixes
+
+* in `S.glean()` word nodes were not printed;
+* the check whether the search graph consists of a single connected component did not handle the case
+  of one node without edges well;
+
 # 2.1.3
 
 2017-01-04
