@@ -22,6 +22,7 @@
   * [`for n in N():`](Api#sorting-nodes)
   * [`sortNodes()`](Api#sorting-nodes)
   * [`sortKey`](Api#sorting-nodes)
+* [Locality](Api#locality)
   * [`L.u()`](Api#locality)
   * [`L.d()`](Api#locality)
   * [`L.n()`](Api#locality)

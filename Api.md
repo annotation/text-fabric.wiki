@@ -141,7 +141,7 @@ like this:
 sorted(nodeset, key=lambda r: sortKey(r[0]))
 ```           
 
-## Locality
+# Locality
 
 Here are the methods by which you can navigate easily from a node to its neigbours:
 embedders and embeddees, previous and next nodes.
@@ -183,7 +183,7 @@ So to get the node itself, you have to dereference the tuple:
 L.u(node)[0]
 ```
 
-### Locality and levels
+## Locality and levels
 
 Here is something that is very important to be aware of when using `sortNodes`
 and the  `L.d(n)` and `L.u(n)` methods.
