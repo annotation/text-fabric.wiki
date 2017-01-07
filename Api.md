@@ -90,139 +90,6 @@ api.makeAvailableIn(globals())
 This will export every member of the API (such as `N`, `F`, `E`, `L`, `T`, `info`) to the global namespace.
 From now on, we will omit the `api.` in our documentation.
 
-# Saving features
-
-```python
-TF.save(nodeFeatures={}, edgeFeatures={}, metaData={}, module=None)
-```
-
-Saves all features specified in `nodeFeatures` and `edgeFeatures`.
-These parameters are dicts, mapping a feature name to its data.
-
-The data of a node feature is a dict with nodes as keys (integers!)
-and strings or numbers as (feature) values.
-
-The data of an edge feature is a dict with nodes as keys, and sets or dicts as values.
-These sets should be sets of nodes (integers!),
-and these dicts should have nodes as keys and strings or numbers as values.
-
-The type of the values should conform to `@valueType` (`int` or `str`),
-which must be stated in the metadata.
-
-Every feature will receive metadata from `metaData`, which is a dict mapping a feature name to its metadata.
-`metaData` may also contain fields under the empty name. 
-These fields will be added to all features in `nodeFeatures` and `edgeFeatures`.
-
-If you need to write *config* features, which are metadata-only features,
-just add the metadata under a name that is not a key in `nodeFeatures` nor in `edgeFeatures`.
-These fields will be written into a separate feature of that name, with no data associated. 
-
-It is this easy to export new data as features: build the (meta)data, feed it to `TF.save()` and there you go.
-
-## Save location
-The (meta)data will be written to the very last module in the list of locations that you specified when calling
-`Fabric()` or to what you passed as `module` in the same location.
-If that module does not exist, it will be created in the last `location`.
-If both `locations` and `modules` are empty, writing will take place in the current directory.
-
-# Clearing the cache
-
-```python
-TF.clearCache()
-```
-
-Text-Fabric precomputes data for you, so that it can be loaded faster.
-If the original data is updated, Text-Fabric detects it, and will recompute that data.
-
-But there are cases, when the algorithms of Text-Fabric have changed, without any changes in the data,
-where you might want to clear the cache of precomputed results.
-
-Calling this function just does it, and it is equivalent with manually removing all `.tfx` files inside
-the hidden `.tf` directory inside your dataset.
-
-It is not needed to execute a `TF.load()` first.
-
-# Export to MQL
-
-You can export a complete dataset into single MQL database:
-
-```python
-TF.export(dbName, dirName)
-```
-
-The export is a so-called MQL dump. It is like an SQL dump:
-it contains the instructions to create and fill a complete database.
-
-The resulting MQL database has the following properties with respect to the Text-Fabric dataset it comes from:
-
-* the TF *slots* correspond exactly with the MQL *monads* and have the same numbers
-* the TF *nodes* correspond exactly with the MQL *objects* and have the same numbers
-
-MQL names for databases, object types and features must be valid C identifiers (yes, the computer language C).
-The requirements are:
-
-* start with a letter (ASCII, uppercase or lowercase)
-* follow by any sequence of ASCII upper/lowercase letters or digits or underscores (`_`)
-* avoid being a reserved word in the C language
-
-So, we have to change names coming from TF if they are invalid in MQL.
-We do that by replacing illegal characters by `_`, and, if the result does not start with a letter,
-we prepend an `x`.
-We do not check whether the name is a reserved C word.
-
-With these provisos:
-
-* the given `dbName` correspond to the MQL *database name*
-* the TF *otypes* correspond to the MQL *objects*
-* the TF *features* correspond to the MQL *features*
-
-### Node features in MQL
-The values of TF features are of two types, `int` and `str`, and they translate to corresponding MQL types
-`integer` and `string`.
-The actual values do not undergo any transformation.
-We do not use *enumeration types*.
-
-That means that in queries, you *always* uses quotes if the feature is a string feature.
-Only if the feature is a number feature, you may omit the quotes:
-
-```
-[word sp='verb']
-[verse chapter=1 and verse=1]
-```
-
-### Edge features in MQL
-**NB: We ignore the values on edge features.**
-There is no place for them in Emdros.
-There is only one concept of feature in MQL: object features, so node features.
-But TF edges without values can be seen as node features: nodes are mapped onto sets of nodes to which the edges go.
-And that notion is supported by Emdros.
-
-So, TF edge features are translated into MQL features of type `LIST OF id_d`, i.e. lists of object identifiers.
-
-## Export location
-The exported file will be written to `dirName/dbName.mql`.
-If `dirName` starts with `~`, the `~` will be expanded to your home directory.
-Likewise, `..` will be expanded to the parent of the current directory, and `.` to the current directory, 
-both only at the start of `dirName`.
-
-**NB:** The MQL export is usually quite massive (500 MB for the etcbc4c).
-It can be compressed greatly, especially by the program `bzip2`.
-
-If you try to import an MQL file in Emdros, and there exists already a file or directory with the same
-name as the MQL database, your import will fail spectacularly. 
-So do not do that.
-A good way to prevent it is:
-
-* export the MQL to outside your `text-fabric-data` directory, e.g. to `~/Downloads`;
-* before importing the MQL file, delete the previous copy;
-
-So:
-
-```sh
-cd ~/Downloads
-rm etcbc4c ; mql -b 3 < etcbc4c.mql
-```
-
 # Navigating nodes
 
 Most processing boils down to walking through the nodes by visiting node sets in a suitable order.
@@ -789,6 +656,140 @@ You can indicate a level, which must be an integer.
 Subsequent `info()` and `error()` will display their messages with an indent.
 Timers at different levels are independent of each other. 
 If `reset`, the elapsed time to 0 at this level will be set to 0. 
+
+# Saving features
+
+```python
+TF.save(nodeFeatures={}, edgeFeatures={}, metaData={}, module=None)
+```
+
+Saves all features specified in `nodeFeatures` and `edgeFeatures`.
+These parameters are dicts, mapping a feature name to its data.
+
+The data of a node feature is a dict with nodes as keys (integers!)
+and strings or numbers as (feature) values.
+
+The data of an edge feature is a dict with nodes as keys, and sets or dicts as values.
+These sets should be sets of nodes (integers!),
+and these dicts should have nodes as keys and strings or numbers as values.
+
+The type of the values should conform to `@valueType` (`int` or `str`),
+which must be stated in the metadata.
+
+Every feature will receive metadata from `metaData`, which is a dict mapping a feature name to its metadata.
+`metaData` may also contain fields under the empty name. 
+These fields will be added to all features in `nodeFeatures` and `edgeFeatures`.
+
+If you need to write *config* features, which are metadata-only features,
+just add the metadata under a name that is not a key in `nodeFeatures` nor in `edgeFeatures`.
+These fields will be written into a separate feature of that name, with no data associated. 
+
+It is this easy to export new data as features: build the (meta)data, feed it to `TF.save()` and there you go.
+
+## Save location
+
+The (meta)data will be written to the very last module in the list of locations that you specified when calling
+`Fabric()` or to what you passed as `module` in the same location.
+If that module does not exist, it will be created in the last `location`.
+If both `locations` and `modules` are empty, writing will take place in the current directory.
+
+## Clearing the cache
+
+```python
+TF.clearCache()
+```
+
+Text-Fabric precomputes data for you, so that it can be loaded faster.
+If the original data is updated, Text-Fabric detects it, and will recompute that data.
+
+But there are cases, when the algorithms of Text-Fabric have changed, without any changes in the data,
+where you might want to clear the cache of precomputed results.
+
+Calling this function just does it, and it is equivalent with manually removing all `.tfx` files inside
+the hidden `.tf` directory inside your dataset.
+
+It is not needed to execute a `TF.load()` first.
+
+# Export to MQL
+
+You can export a complete dataset into single MQL database:
+
+```python
+TF.export(dbName, dirName)
+```
+
+The export is a so-called MQL dump. It is like an SQL dump:
+it contains the instructions to create and fill a complete database.
+
+The resulting MQL database has the following properties with respect to the Text-Fabric dataset it comes from:
+
+* the TF *slots* correspond exactly with the MQL *monads* and have the same numbers
+* the TF *nodes* correspond exactly with the MQL *objects* and have the same numbers
+
+MQL names for databases, object types and features must be valid C identifiers (yes, the computer language C).
+The requirements are:
+
+* start with a letter (ASCII, uppercase or lowercase)
+* follow by any sequence of ASCII upper/lowercase letters or digits or underscores (`_`)
+* avoid being a reserved word in the C language
+
+So, we have to change names coming from TF if they are invalid in MQL.
+We do that by replacing illegal characters by `_`, and, if the result does not start with a letter,
+we prepend an `x`.
+We do not check whether the name is a reserved C word.
+
+With these provisos:
+
+* the given `dbName` correspond to the MQL *database name*
+* the TF *otypes* correspond to the MQL *objects*
+* the TF *features* correspond to the MQL *features*
+
+## Node features in MQL
+The values of TF features are of two types, `int` and `str`, and they translate to corresponding MQL types
+`integer` and `string`.
+The actual values do not undergo any transformation.
+We do not use *enumeration types*.
+
+That means that in queries, you *always* uses quotes if the feature is a string feature.
+Only if the feature is a number feature, you may omit the quotes:
+
+```
+[word sp='verb']
+[verse chapter=1 and verse=1]
+```
+
+## Edge features in MQL
+**NB: We ignore the values on edge features.**
+There is no place for them in Emdros.
+There is only one concept of feature in MQL: object features, so node features.
+But TF edges without values can be seen as node features: nodes are mapped onto sets of nodes to which the edges go.
+And that notion is supported by Emdros.
+
+So, TF edge features are translated into MQL features of type `LIST OF id_d`, i.e. lists of object identifiers.
+
+## Export location
+The exported file will be written to `dirName/dbName.mql`.
+If `dirName` starts with `~`, the `~` will be expanded to your home directory.
+Likewise, `..` will be expanded to the parent of the current directory, and `.` to the current directory, 
+both only at the start of `dirName`.
+
+**NB:** The MQL export is usually quite massive (500 MB for the etcbc4c).
+It can be compressed greatly, especially by the program `bzip2`.
+
+If you try to import an MQL file in Emdros, and there exists already a file or directory with the same
+name as the MQL database, your import will fail spectacularly. 
+So do not do that.
+A good way to prevent it is:
+
+* export the MQL to outside your `text-fabric-data` directory, e.g. to `~/Downloads`;
+* before importing the MQL file, delete the previous copy;
+
+So:
+
+```sh
+cd ~/Downloads
+rm etcbc4c ; mql -b 3 < etcbc4c.mql
+```
 
 # Computed data
 
