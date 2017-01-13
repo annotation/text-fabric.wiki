@@ -138,7 +138,7 @@ that create shebanq data to text-fabric, assuming that all source data comes fro
       of SHEBANQ.
 - [x] Parallels: Done. I prefer to replace this by the new algorithm of Avi Shidman and Moshe Koppel.
       Martijn has made an implementation already, which has to be polished a bit.
-- [ ] 2 Kings notebook: a case study of Martijn to the parallels of certain chapters in 2 Kings.
+- [x] 2 Kings notebook: a case study of Martijn to the parallels of certain chapters in 2 Kings.
 - [ ] Valence. In order to continue the work with Janet on verbal valence in the SYNVAR project.
 
 # Pipeline from ETCBC to SHEBANQ
@@ -189,9 +189,8 @@ There are large corpora in Syrica (Peshitta, ...).
 ## Hebrew Strong numbers
 Stephen Ku has contributed Strong numbers linked to the etcbc4 version as in SHEBANQ.
 
-- [ ] Stitch this data unto a Text-Fabric dataset of the newest etcbc4c version.
-
-The challenge is to construct a *slot mapping* from etcbc4c to etcbc4b (and etcbc4).
+- [x] Stitch this data unto a Text-Fabric dataset of the newest etcbc4c version.
+- [x] The challenge is to construct a *slot mapping* from etcbc4c to etcbc4b (and etcbc4).
 
 ## Hebrew accents
 David van Acker has accent data for Hebrew.
@@ -212,7 +211,7 @@ to the slots of the other text.
 
 ## Archiving at Github/Zenodo
 
-- [ ] Collect significant data sources on github, preferably in 
+- [x] Collect significant data sources on github, preferably in 
       [text-fabric-data](https://github.com/ETCBC/text-fabric-data)
       Whenever a data set is has crystallized out, archive a snapshot at
       [Zenodo](https://zenodo.org).
