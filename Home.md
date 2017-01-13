@@ -39,6 +39,7 @@ Get (Hebrew) data:
 ```sh
 cd ~/github
 git clone https://github.com/ETCBC/text-fabric-data
+```
 
 Start programming: write a python script or code in the Jupyter notebook
 
