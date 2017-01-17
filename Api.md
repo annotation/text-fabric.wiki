@@ -527,7 +527,7 @@ Instead of typing the letter `k`, provide the actual number you want.
 * `:k=` left and right end at `k`-near slots
 * `:k:` left and right start and end at `k`-near slots
 
-#### Edge features
+#### Based on edge features
 * `-`*name*`>` `<`*name*`-`: connected by the edge feature *name*, in both directions
 
 ## Search strategies

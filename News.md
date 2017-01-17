@@ -11,6 +11,12 @@
 [searchTutorial](/etcbc/text-fabric/blob/master/docs/searchTutorial.ipynb)
 **after each major update**
 
+# 2.3
+
+2017-01-13
+
+We start archiving releases of Text-Fabric at [Zenodo](https://zenodo.org).
+
 # 2.2.1
 
 2017-01-09
