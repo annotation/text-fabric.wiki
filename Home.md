@@ -62,7 +62,7 @@ If you cloned the data into `~/github`, Text-Fabric can find it.
 Otherwise you have to say something like:
 
 ```python
-TF = Fabric(locations='mydirectory/text-fabric-data/hebrew/etcbc4c')
+TF = Fabric(locations='mydirectory/text-fabric-data', modules='hebrew/etcbc4c')
 ```
 
 As a test, perform a simple counting task (top 10 frequent verbs):
