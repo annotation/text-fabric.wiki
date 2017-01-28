@@ -11,6 +11,13 @@
 [searchTutorial](/etcbc/text-fabric/blob/master/docs/searchTutorial.ipynb)
 **after each major update**
 
+# 2.3.1
+
+2017-01-23
+
+Bug fix: when searching simple queries with only one query node, the result nodes were
+delivered as integers, instead of 1-tuples of integers.
+
 # 2.3
 
 2017-01-13
