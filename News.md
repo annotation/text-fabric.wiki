@@ -11,6 +11,13 @@
 [searchTutorial](/etcbc/text-fabric/blob/master/docs/searchTutorial.ipynb)
 **after each major update**
 
+# 2.3.2
+
+2017-02-03
+
+Bug fix: the results of `F.feature.s()`, `E.feature.f()`, and `E.features.t()` are now all tuples.
+They were a mixture of tuples and lists.
+
 # 2.3.1
 
 2017-01-23
