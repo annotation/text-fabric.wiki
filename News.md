@@ -11,6 +11,18 @@
 [searchTutorial](/etcbc/text-fabric/blob/master/docs/searchTutorial.ipynb)
 **after each major update**
 
+# 2.3.3
+
+2017-02-11
+
+Improvements:
+
+* you can load features more silently. See [`TF.load()`](Api#loading-features);
+* you can search more silently. See [`S.study()`](Api#prepare-for-search);
+* you can search more concisely. See the new [`S.search()`](Api#search-command);
+* when fetching results, the `amount` parameter of [`S.fetch()`](Api#getting-results) has been renamed to `limit`;
+* the tutorial notebooks (see links on top) have been updated.
+
 # 2.3.2
 
 2017-02-03

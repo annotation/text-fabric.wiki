@@ -43,13 +43,16 @@ you do not have to pass a location to Fabric.
 # Loading features
 
 ```python
-api = TF.load(features, add=False)
+api = TF.load(features, add=False, silent=False)
 ```
 
 where `features` is a string containing space separated feature names, or an iterable of feature names.
 The feature names are just the file names without directory information and without extension.
 
 The features will be loaded rather silently, most messages will be suppressed.
+If `silent=True` is passed, all informational messages will be suppressed.
+This is handy I you want to load data as part of other methods,  on-the-fly.
+
 After loading you can view all messages by saying:
 
 ```python
@@ -377,10 +380,30 @@ To get a gentle introduction in everything about search,
 consult the
 [searchTutorial](https://github.com/etcbc/text-fabric/blob/master/docs/searchTutorial.ipynb)
 
-## Prepare-for search
+## Search command
 
 ```python
-S.study(searchTemplate, strategy=None)`
+S.search(searchTemplate, limit=None)
+```
+
+Searches for combinations of nodes that together match the `searchTemplate`. 
+If `limit` is a number, it will fetch only that many results.
+
+This method returns a *generator* which yields the results one by one.
+A result is a tuple of nodes, where each node corresponds to an *atom*-line in your
+[search template](#search-template-reference).
+
+Searching is complex. The search template must be parsed, interpreted, and translated into a search plan.
+The following methods expose parts of the search process, and may provide you
+with useful information in case the search does not deliver what you expect.
+
+Hint: the method `S.showPlan()` below shows you at a glance the correspondence between
+the nodes in each result tuple and your search template.
+
+## Prepare for search
+
+```python
+S.study(searchTemplate, strategy=None, silent=False)
 ```
 
 Here you give your search template.
@@ -388,6 +411,8 @@ It will be checked, studied, the search space will be narrowed down,
 and a plan for retrieving the results will be set up.
 
 For the meaning of the `strategy` parameter, see [search strategies](#search-strategies).
+
+If you want to surpress most of the output, say `silent=True`.
 
 ```python
 S.relationsLegend
@@ -412,6 +437,10 @@ This function is only meaningful after a `study()`.
 
 ## Getting results
 
+The methods `S.count()` and `S.fetch()` below must be called after a previous `S.search()` or `S.study()`.
+
+In contrast, the method `S.glean(r)` can be called for arbitrary tuples of nodes.
+
 ```python
 S.count(progress=None, limit=None)
 ```
@@ -427,7 +456,7 @@ Handy for exploring how fast the results are coming.
 > `len(S.results())` does not work!
 
 ```python
-S.fetch(amount=None)
+S.fetch(limit=None)
 ```
 
 Finally, you can retrieve the results.
@@ -459,7 +488,7 @@ Pass it a raw result `r`, and you get a string indicating where it occurs, and w
 with the results.
 
 ```python
-S.fetch(amount=10)
+S.fetch(limit=10)
 ```
 is a handy way to see the first bunch of results.
 

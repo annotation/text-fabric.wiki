@@ -37,6 +37,7 @@
   * [`T.text()`](Api#text-representation)
 * [Search](Api#search)
   * [search templates](Api#search-template-reference)
+  * [`S.search()`](Api#search-command)
   * [`S.study()`](Api#prepare-for-search)
   * [`S.relationLegend`](Api#prepare-for-search)
   * [`S.showPlan()`](Api#interpreting-results)
