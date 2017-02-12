@@ -9,7 +9,7 @@ for examples of how to use the Text-Fabric API.
 
 ```python
 from tf.fabric import Fabric
-TF = Fabric(locations=directories, modules=subdirectories)
+TF = Fabric(locations=directories, modules=subdirectories, silent=False)
 ```
 
 Here `directories` and `subdirectories` are strings with directory names separated by newlines,
@@ -39,6 +39,8 @@ The `locations` list defaults to
 in that order. 
 So if you have stored your main LAF-Fabric dataset in `text-fabric-data` in your `~/github`  or `~` directory,
 you do not have to pass a location to Fabric.
+
+If `silent=True` is passed, banners and normal progress messages are suppressed.
 
 # Loading features
 

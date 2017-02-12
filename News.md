@@ -11,6 +11,12 @@
 [searchTutorial](/etcbc/text-fabric/blob/master/docs/searchTutorial.ipynb)
 **after each major update**
 
+# 2.3.4
+
+2017-02-12
+
+Also the `Fabric()` call can be made siltent now.
+
 # 2.3.3
 
 2017-02-11
