@@ -173,15 +173,15 @@ Produces an ordered tuple of nodes **downward** from `node`, i.e. embedded nodes
 L.n(node, otype=nodetype)
 ```
 
-Produces an ordered tuple of adjacent **next** nodes from `node`, i.e. nodes whose last slot
-just precedes the first slot of `node`.
+Produces an ordered tuple of adjacent **next** nodes from `node`, i.e. nodes whose first slot
+just follows the last slot of `node`.
 
 ```python
 L.p(node, otype=nodetype)
 ```
 
-Produces an ordered tuple of adjacent **previous** nodes from `node`, i.e. nodes whose first slot
-just follows the last slot of `node`.
+Produces an ordered tuple of adjacent **previous** nodes from `node`, i.e. nodes whose last slot
+just precedes the first slot of `node`.
 
 
 In all these, if the `otype` parameter is present, the result is filtered
