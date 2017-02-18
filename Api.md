@@ -37,7 +37,7 @@ The `locations` list defaults to
 ```
 
 in that order. 
-So if you have stored your main LAF-Fabric dataset in `text-fabric-data` in your `~/github`  or `~` directory,
+So if you have stored your main Text-Fabric dataset in `text-fabric-data` in your `~/github`  or `~` directory,
 you do not have to pass a location to Fabric.
 
 If `silent=True` is passed, banners and normal progress messages are suppressed.
@@ -52,6 +52,7 @@ where `features` is a string containing space separated feature names, or an ite
 The feature names are just the file names without directory information and without extension.
 
 The features will be loaded rather silently, most messages will be suppressed.
+Time consuming operations will always be announced, so that you know what Text-Fabric is doing.
 If `silent=True` is passed, all informational messages will be suppressed.
 This is handy I you want to load data as part of other methods,  on-the-fly.
 
@@ -61,10 +62,8 @@ After loading you can view all messages by saying:
 api.loadlog()
 ```
 
-Time consuming operations will always be announced, so that you know what Text-Fabric is doing.
-
-If you want to know which features were found but ignored
-(because the feature is also present in another, later, location), use:
+Use this method alos if you want to know which features were found but ignored
+(because the feature is also present in another, later, location).
 
 If later on you want load more features, you can either:
 
