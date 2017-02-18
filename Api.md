@@ -62,8 +62,12 @@ After loading you can view all messages by saying:
 api.loadlog()
 ```
 
-Use this method alos if you want to know which features were found but ignored
-(because the feature is also present in another, later, location).
+If you want to know which features were found but ignored
+(because the feature is also present in another, later, location), use:
+
+```python
+api.ignored
+```
 
 If later on you want load more features, you can either:
 
