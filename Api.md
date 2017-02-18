@@ -83,7 +83,7 @@ After having loaded the features by `api = TF.load(...)`, the `api` harbors your
 You can access node feature `mydata` by `api.F.mydata.v(node)`,
 edge feature `mylink` by `api.E.mylink.v(node)`, and so on.
 
-If you are working a single data source in your program, it is a bit tedious
+If you are working with a single data source in your program, it is a bit tedious
 to write the initial `api.` all the time. It is easy to get rid of it.
 Just say, at the start of your program, but after the `api = load()` command:
 
@@ -109,6 +109,13 @@ for n in N():
 
 A generator that walks through all nodes in the
 [canonical order](#sorting-nodes).
+That means, roughly, that you start with a book node (Genesis), then a chapter node (Genesis 1), then a verse node,
+Genesis 1:1, then a sentence node, then a clause node, a phrase node, and the the first word node. 
+Then follow all word nodes in the first phrase, then the phrase node of the second phrase, followed
+by the word nodes in that phrase. When ever you enter a higher structure, you will first get the node corresponding to
+that structure, and after that the nodes corresponding to the building blocks of that structure.
+
+So, `N()` delivers you all words and structural elements of the Hebrew Bible in a very natural order.
 
 **NB**: Later, under *Features* there is another convenient way to walk through nodes.
 
