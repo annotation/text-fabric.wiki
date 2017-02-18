@@ -77,10 +77,6 @@ If later on you want load more features, you can either:
   so you do not have to
   to call `api.makeAvailableIn(globals())` again after this!
 
-```python
-api.ignored
-```
-
 # After loading
 
 After having loaded the features by `api = TF.load(...)`, the `api` harbors your API.
