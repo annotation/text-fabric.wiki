@@ -369,7 +369,7 @@ T.text(slots, fmt=None)
 
 Gives the text that corresponds to the slots, which can be an arbitrary iterable of slots.
 No attempt will be made to sort the slots, if you need order, it is better to order
-the slots between you feed them to `text()`.
+the slots before you feed them to `text()`.
 
 The format is given with `fmt`, with default `text-orig-full`.
 If the `fmt` cannot be found, the default is taken.
@@ -480,7 +480,7 @@ for r in S.results():
     do_something_else(r[1])
 ```
 
-Alternatively, you can set the `max` parameter, to ask for just so many results.
+Alternatively, you can set the `limit` parameter, to ask for just so many results.
 They will be fetched, and when they are all collected, returned as a tuple.
 
 ```python
