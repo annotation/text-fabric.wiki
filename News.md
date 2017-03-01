@@ -11,6 +11,13 @@
 [searchTutorial](/etcbc/text-fabric/blob/master/docs/searchTutorial.ipynb)
 **after each major update**
 
+# 2.3.5
+
+2017-03-01
+
+Bugfix in Search. Spotted by Cody Kingham.
+Relational operators between atoms in the template got discarded after an outdent.
+
 # 2.3.4
 
 2017-02-12
