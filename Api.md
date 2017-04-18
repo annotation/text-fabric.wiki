@@ -431,7 +431,7 @@ This is your help about the basic relations that you can use in your search temp
 ## Interpreting results
 
 ````python
-S.showPlan(details=False)`
+S.showPlan(details=False)
 ```
 
 Results are tuples of nodes and the plan shows which part of the tuple
@@ -666,10 +666,10 @@ It has less capabilities, and you will rarely need it.
 It does not have `.f` and `.t` methods, but an `.s` method instead.
 
 ```python
-E.monads.s(node)
+E.oslots.s(node)
 ```
 
-Gives the sorted list of slot numbers linked to `node`.
+Gives the sorted list of slot numbers linked to `node`, or put otherwise: the slots that *support* node.
 
 # Messaging
 
