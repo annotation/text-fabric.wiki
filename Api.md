@@ -430,7 +430,7 @@ This is your help about the basic relations that you can use in your search temp
 
 ## Interpreting results
 
-````python
+```python
 S.showPlan(details=False)
 ```
 
