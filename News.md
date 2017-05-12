@@ -11,6 +11,13 @@
 [searchTutorial](/etcbc/text-fabric/blob/master/docs/searchTutorial.ipynb)
 **after each major update**
 
+# 2.3.6
+
+2017-05-12
+
+Fixes. Added an extra default location for looking for text-fabric-data sources, for the benefit
+of running text-fabric within a shared notebook service.
+
 # 2.3.5
 
 2017-03-01
