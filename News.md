@@ -11,6 +11,13 @@
 [searchTutorial](/etcbc/text-fabric/blob/master/docs/searchTutorial.ipynb)
 **after each major update**
 
+# 2.3.9
+
+2017-07-24
+
+TF has a list of default locations to look for data sources: `~/Downloads`, `~/github`, etc.
+Now `~/Dropbox` has been added to that list.
+
 # 2.3.8
 
 2017-07-24
