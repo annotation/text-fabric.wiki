@@ -11,14 +11,24 @@
 [searchTutorial](/etcbc/text-fabric/blob/master/docs/searchTutorial.ipynb)
 **after each major update**
 
-# 2.3.6
+# 2.3.8
+
+2017-07-24
+
+The section levels (book, chapter, verse) were supposed to be customizable through the
+[otext](Data-Model#otext-config-feature-optional) feature.
+But in fact, up till version 2.3.7 this did not work.
+From now on the names of the section types and the features that name/number them, are given in the `otext` feature.
+It is still the case that exactly three levels must be specified, otherwise it does not work.
+
+# 2.3.7
 
 2017-05-12
 
 Fixes. Added an extra default location for looking for text-fabric-data sources, for the benefit
 of running text-fabric within a shared notebook service.
 
-# 2.3.5
+# 2.3.5, 2.3.6
 
 2017-03-01
 
