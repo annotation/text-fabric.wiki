@@ -364,19 +364,29 @@ The default format is `text-orig-full`, we assume that every TF dataset defines 
 Now we can define the functions that use these formats.
 
 ```python
-T.text(slots, fmt=None)
+T.text(nodes, fmt=None)
 ```
 
-Gives the text that corresponds to the slots, which can be an arbitrary iterable of slots.
-No attempt will be made to sort the slots, if you need order, it is better to order
-the slots before you feed them to `text()`.
+Gives the text that corresponds to the nodes, which can be an arbitrary iterable of nodes.
+No attempt will be made to sort the nodes, if you need order, it is better to order
+the nodes before you feed them to `text()`.
 
 The format is given with `fmt`, with default `text-orig-full`.
 If the `fmt` cannot be found, the default is taken.
-If the default format is not defined in the dataset, the slot numbers will be output instead.
+If the default format is not defined in the dataset, the node numbers will be output instead.
 
 This function does not give error messages, because that could easily overwhelm
 the output stream, especially in a notebook.
+
+In most cases, the nodes fed to `T.text` are slots, and the formats are templates that use features
+that are defined for slots.
+
+But nothing prevents you to define a format for non-slot nodes, and use features defined for a non-slot nodetype.
+
+If, for example, your slot type is *glyph*, and you want a format that renders lexemes, which are not defined
+for glyphs but for words, you can just define a format in terms of word features.
+
+It is your responsibility to take care to use the formats for node types for which they make sense.
 
 # Search
 
