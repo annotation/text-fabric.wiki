@@ -349,14 +349,14 @@ Remember that the formats are defined in the `otext` grid config feature of your
 not by Text-Fabric.
 
 keyword    | value   | meaning
------------|---------|-------------------------------------------------------------------------------------
+-----------|---------|--------------------------------------------------------------------------------------
 *what*     | `text`  | words as they belong to the text
-           | `lex`   | lexemes of the words
+*what*     | `lex`   | lexemes of the words
 *how*      | `orig`  | in the original script (Hebrew, Greek, Syriac) (all unicode)
-           | `trans` | in (latin) transliteration
-           | `phono` | in phonetic/phonological transcription
+*how*      | `trans` | in (latin) transliteration
+*how*      | `phono` | in phonetic/phonological transcription
 *fullness* | `full`  | complete with accents and all diacritical marks
-           | `plain` | with accents and diacritical marks stripped, in Hebrew only the consonants are left
+*fullness* | `plain` | with accents and diacritical marks stripped, in Hebrew only the consonants are left
 *modifier* | `ketiv` | (Hebrew): where there is ketiv/qere, follow ketiv instead of qere (default);
  
 The default format is `text-orig-full`, we assume that every TF dataset defines this format.
