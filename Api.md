@@ -388,6 +388,8 @@ for glyphs but for words, you can just define a format in terms of word features
 
 It is your responsibility to take care to use the formats for node types for which they make sense.
 
+When defining formats in `otext.tf`, if you need a newline or tab in the format, specify it as `\n` and `\t`.
+
 # Search
 
 You can query for graph like structures in your data set.
