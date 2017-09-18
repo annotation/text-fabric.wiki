@@ -520,14 +520,15 @@ We have these kinds of lines in a template:
 * white-space lines (everywhere allowed, will be always ignored)
 * relation lines: **name operator name**.
   Indents and spacing are ignored, but there must be space around the operator.
-* atom lines (simple): **indent otype features**. The indent is significant.
+* atom lines (simple): **indent name:otype features**. The indent is significant.
   Indent is counted as the number of white space characters, where tabs count for just 1.
-  **Avoid tabs!**
-* atom lines (with relation operator): **indent op otype features**. The relation operator
+  **Avoid tabs!**. The **name:** part is optional.
+* atom lines (with relation operator): **indent op name:otype features**. The relation operator
   specifies an extra constraint between a preceding atom and this atom.
   The preceding atom may be the parent, provided we are at its first child, or it it the preceding sibling.
-  It is also allowed to leave out the otype and features. In that case,
-  the relation holds between this atom and its parent.
+  You can leave out the name, otype and features.
+  In that case, the relation holds between the preceding atom and its parent.
+  The **name:** part is optional.
 * feature lines: **features**. Indent is not significant. Only allowed after an atom line or after
   a feature line. 
   Feature lines are continuations of the features of an atom, handy in those cases where the
@@ -557,7 +558,7 @@ A white-space separated list of *key*=*values*.
 * `&&`: overlap (the intersection of both slot sets is not empty)
 * `##`: occupy different slots (but they may overlap, the set of slots of the two are different as sets)
 * `||`: occupy disjoint slots (no slot occupied by the one is also occupied by the other)
-* `[[` `]]`: embeds and contains (slot set inclusion, in both directions)
+* `\[\[` `]]`: embeds and contains (slot set inclusion, in both directions)
 * `<<` `>>`: before and after (with respect to the slots occupied: left ends before right starts and vv)
 * `<:` `:>`: *adjacent* before and after (with respect to the slots occupied: left ends immediately before right starts and vv)
 * `=:` left and right start at the same slot
