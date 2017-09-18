@@ -11,6 +11,25 @@
 [searchTutorial](/etcbc/text-fabric/blob/master/docs/searchTutorial.ipynb)
 **after each major update**
 
+# 2.3.11
+
+2017-09-18
+
+* Small fix in Search: the implementation of the relation operator `||` (disjoint slot sets) was faulty.
+Repaired.
+* The [search tutorial]((/etcbc/text-fabric/blob/master/docs/searchTutorial.ipynb) got an extra example: 
+how to look for gaps.
+Gaps are not a primitive in the TF search language.
+Yet the language turns out to be powerful enough to look for gaps.
+This answers a question by Cody Kingham.
+
+# 2.3.10
+
+2017-08-24
+
+When defining text formats in the `otext.tf` feature, you can now include newlines and tabs in the formats.
+Enter them as `\n` and `\t`.
+
 # 2.3.9
 
 2017-07-24
