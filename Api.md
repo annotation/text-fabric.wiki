@@ -558,7 +558,7 @@ A white-space separated list of *key*=*values*.
 * `&&`: overlap (the intersection of both slot sets is not empty)
 * `##`: occupy different slots (but they may overlap, the set of slots of the two are different as sets)
 * `||`: occupy disjoint slots (no slot occupied by the one is also occupied by the other)
-* `[[ ]]`: embeds and contains (slot set inclusion, in both directions)
+* `[[ ` ` ]]`: embeds and contains (slot set inclusion, in both directions)
 * `<<` `>>`: before and after (with respect to the slots occupied: left ends before right starts and vv)
 * `<:` `:>`: *adjacent* before and after (with respect to the slots occupied: left ends immediately before right starts and vv)
 * `=:` left and right start at the same slot
