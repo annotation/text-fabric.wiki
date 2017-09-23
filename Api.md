@@ -42,6 +42,15 @@ you do not have to pass a location to Fabric.
 
 If `silent=True` is passed, banners and normal progress messages are suppressed.
 
+# Exploring features
+
+```python
+TF.explore(silent=False, show=True)
+```
+
+This will give you a dictionary of all available features by kind.
+The kinds are: *nodes*, *edges*, *configs*, *computeds*.
+
 # Loading features
 
 ```python

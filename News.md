@@ -11,17 +11,29 @@
 [searchTutorial](/etcbc/text-fabric/blob/master/docs/searchTutorial.ipynb)
 **after each major update**
 
+# 2.3.12
+
+2017-09-18
+
+* Small fix in [TF.save()](https://github.com/ETCBC/text-fabric/wiki/Api#saving-features).
+  The spec says that the metaData under the empty key will be inserted into all features, but in fact
+  this did not happen.
+  Instead it was used as a default when some feature did not have metaData specified.
+
+  From now on, that metaData will spread through all features.
+* New API function [explore](Api#exploring-features), to get a list of all known features in a dataset.
+
 # 2.3.11
 
 2017-09-18
 
 * Small fix in Search: the implementation of the relation operator `||` (disjoint slot sets) was faulty.
-Repaired.
+  Repaired.
 * The [search tutorial]((/etcbc/text-fabric/blob/master/docs/searchTutorial.ipynb) got an extra example: 
-how to look for gaps.
-Gaps are not a primitive in the TF search language.
-Yet the language turns out to be powerful enough to look for gaps.
-This answers a question by Cody Kingham.
+  how to look for gaps.
+  Gaps are not a primitive in the TF search language.
+  Yet the language turns out to be powerful enough to look for gaps.
+  This answers a question by Cody Kingham.
 
 # 2.3.10
 
