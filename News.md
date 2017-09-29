@@ -11,6 +11,49 @@
 [searchTutorial](/etcbc/text-fabric/blob/master/docs/searchTutorial.ipynb)
 **after each major update**
 
+# 2.3.15
+
+2017-09-29
+
+Completion: TF defines the concept of
+[edges](https://github.com/ETCBC/text-fabric/wiki/Api#edge-features)
+that carry a value.
+But so far we have not used them.
+It turned out that it was impossible to let TF know that an edge carries values,
+when
+[saving](https://github.com/ETCBC/text-fabric/wiki/Api#saving-features)
+data as a new feature.
+Now it is possible.
+
+# 2.3.14
+
+2017-09-29
+
+Bugfix: it was not possible to get
+`T.nodeFromSection(('2_Chronicles', 36, 23))`, the last verse in the Bible.
+
+This is the consequence of a bug in precomputing the sections
+[sections](https://github.com/ETCBC/text-fabric/wiki/Api#sections).
+The preparation step used 
+
+```python
+range(firstVerse, lastVerse)
+```
+
+somewhere, which should of course have been
+
+
+```python
+range(firstVerse, lastVerse + 1)
+```
+
+# 2.3.13
+
+2017-09-28
+
+Loading TF was not completely silent if `silent=True` was passed.
+Better now.
+
 # 2.3.12
 
 2017-09-18

@@ -90,7 +90,7 @@ If later on you want load more features, you can either:
 
 After having loaded the features by `api = TF.load(...)`, the `api` harbors your API.
 You can access node feature `mydata` by `api.F.mydata.v(node)`,
-edge feature `mylink` by `api.E.mylink.v(node)`, and so on.
+edge feature `mylink` by `api.E.mylink.f(node)`, and so on.
 
 If you are working with a single data source in your program, it is a bit tedious
 to write the initial `api.` all the time. It is easy to get rid of it.
@@ -667,7 +667,7 @@ Get the nodes reached by edges **from** `node`.
 The result is an order tuple (again, in the
 [canonical order](#sorting-nodes)
 ordering).
-The members of the result are just nodes, if `feature` describes edges without labels.
+The members of the result are just nodes, if `feature` describes edges without values.
 Otherwise the members are pairs (tuples) of a node and a value.
 
 If there are no edges from `n`, the empty tuple is returned, rather than `None`.
@@ -734,6 +734,9 @@ and these dicts should have nodes as keys and strings or numbers as values.
 
 The type of the values should conform to `@valueType` (`int` or `str`),
 which must be stated in the metadata.
+
+If you save an edge feature, and there are values in that edge feature, you have to say so,
+by specifying `edgeValues = True` in the metadata for that feature.
 
 Every feature will receive metadata from `metaData`, which is a dict mapping a feature name to its metadata.
 `metaData` may also contain fields under the empty name. 

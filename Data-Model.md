@@ -110,8 +110,8 @@ The correspondence is
 * information associated with text objects  => node features
 * labels on links between text objects => edge features
 * **NB:** since every link is specified by an edge feature, every link is implicitly
-  labeled by the name of the edge feature. If the edge feature assigns labels to edges,
-  those labels come on top of the implicit label. 
+  labeled by the name of the edge feature. If the edge feature assigns values to edges,
+  those values come on top of the implicit label. 
 * types of text objects => a special node feature called `otype` (read: object type)
 * extent of text objects in terms of slots => a special edge feature called `oslots` (read: object slots)
 * optional specifications for sectioning and representing text => a special config feature called `otext` (read: object text)
@@ -124,14 +124,14 @@ We represent the elements that make up such a graph as follows:
 * nodes are integers, starting with 1, without gaps;
 * the first `maxSlot` nodes correspond exactly with the slots, in the same order, where `maxSlot` is the number of slots;
 * nodes greater than `maxSlot` correspond to general text objects;
-* edges are ordered pairs of integers; labeled edges are ordered tuples of two nodes and a label;
-* values (for nodes and for edges) are strings (Unicode, utf8) or numbers;
 * node features are mappings of integers to values;
 * edge features are mappings of pairs of integers to values;
+  i.e. edges are ordered pairs of integers; labeled edges are ordered tuples of two nodes and a value;
+* values (for nodes and for edges) are strings (Unicode, utf8) or numbers;
 * the `otype` feature maps
   * the integers `1..maxSlot` (including) to the *slot type*, where `maxSlot` is the last *slot*,
   * the integers `maxSlot+1..maxNode` (including) to the relevant text object types;
-* the `oslots` feature is an unlabeled edge feature, mapping all non-slot nodes to sets of slots;
+* the `oslots` feature is an valueless edge feature, mapping all non-slot nodes to sets of slots;
   so there is an `oslots` edge between each non-slot node and each slot *contained* by that node;
 * a Text-Fabric dataset is a collection of node features and edge features containing at least the
   *grid* features `otype`, `oslots`, and, optionally `otext`.

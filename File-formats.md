@@ -28,7 +28,7 @@ This tells Text-Fabric whether the data in the feature file is a *node* feature 
 The value `@config` means that the file will be used as configuration info.
 It will only have metadata.
 
-There must also be a type declaration:
+There **must** also be a type declaration:
 
     @valueType=type
 
@@ -37,6 +37,13 @@ where type is `str` or `int`.
 If it is anything other than `str` (=*string*), Text-Fabric will convert it to that type when it reads 
 the data from the file.
 Currently, the only other supported type is `int` for integers.
+
+In edge features, there **may** also be a declaration
+
+    @edgeValues
+
+indicating that the edge feature carries values.
+The default is that an edge does not carry values.
 
 The rest of the metadata is optional for now, but it is recommended to put a date stamp in it like this
 
