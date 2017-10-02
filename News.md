@@ -11,6 +11,12 @@
 [searchTutorial](/etcbc/text-fabric/blob/master/docs/searchTutorial.ipynb)
 **after each major update**
 
+# 3.0.1
+
+2017-10-02
+
+Bugfix in reading edge features with values.
+
 # 3.0.0
 
 2017-10-02

@@ -62,8 +62,11 @@ This optimization will cause a conceptual ambiguity if there is only one field p
 or if there are only two fields in an edge feature. 
 It could mean that the (first) node spec has been left out, or that the value has been left out.
 
-In those cases we will assume that the node spec has been left out for node features,
-and that the value has been left out for edge features.
+In those cases we will assume that the node spec has been left out for node features.
+
+For edge features, it depends on whether the edge is declared to have values (with `@edgeValues`).
+If the edge has values, then, as in the case of node features, we assume that the first node  spec has been left out.
+But if the edge has no values, then we assume that both fields are node specs.
 
 So, in a node feature a line like this
 
@@ -71,19 +74,30 @@ So, in a node feature a line like this
 
 means that the implicit node gets value `42`, and not that node `42` gets the empty value.
 
-Likewise, an edge feature line like this
+Likewise, a line in an edge feature (without values) like this
 
     42 43
  
 means that there is an edge from `42` to `43` with empty value,
 and not that there is an edge from the implicit node to `42` with value 43.
 
-An an edge feature line like this
+And, in the same edge, a line like this
 
     42
 
-means that there is an edge from the implicit node to `42` with the empty value,
-and not that there is an edge from the implicit node to itself with the value `42`.
+means that there is an edge from the implicit node to `42` with the empty value.
+
+But, in an edge with values, the same lines are interpreted thus:
+
+    42 43
+
+means that there is an edge from the implicit node to node `42` with value `43`.
+
+And
+
+    42
+
+means that there is an edge from the implicit node to node `42` with empty value.
 
 The reason for these conventions is practical: edge features usually have empty labels, and there are many edges.
 In case of the ETCBC database, there are 1.5 million edges, so every extra character that is needed on a data line
