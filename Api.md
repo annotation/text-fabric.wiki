@@ -772,16 +772,18 @@ the hidden `.tf` directory inside your dataset.
 
 It is not needed to execute a `TF.load()` first.
 
-# Export to MQL
+# MQL
+You can interchange with MQL data.
+Text-Fabric can read and write MQL dumps.
+An MQL dump is a text file, like an SQL dump.
+It contains the instructions to create and fill a complete database.
 
+## MQL export
 You can export a complete dataset into single MQL database:
 
 ```python
-TF.export(dbName, dirName)
+TF.exportMQL(dbName, dirName)
 ```
-
-The export is a so-called MQL dump. It is like an SQL dump:
-it contains the instructions to create and fill a complete database.
 
 The resulting MQL database has the following properties with respect to the Text-Fabric dataset it comes from:
 
@@ -851,6 +853,43 @@ So:
 ```sh
 cd ~/Downloads
 rm etcbc4c ; mql -b 3 < etcbc4c.mql
+```
+
+## MQL import
+You can convert an MQL database dump to a text-fabric dataset.
+
+```python
+TF.importMQL(mqlFile, slotType=None, otext=None, meta=None)
+```
+
+It is recommended to call this `importMQL` on a TF instance called with `locations=`targetDir` and
+`modules=['']`. 
+Then the resulting features will be written in the `targetDir`.
+
+In fact, the rules are exactly the same as for `TF.save()`, see [Saving features](#Saving features).
+
+You have to tell which object type in the MQL file acts as the slot type, because TF cannot see that on its
+own.
+
+You can pass the information about sections and text formats as the parameter `otext`.
+This info will end up in the `otext.tf` feature. Pass it as a dictionary of keys and values, like so:
+
+```python
+otext = {
+    'fmt:text-trans-plain': '{glyphs}{trailer}',
+    'sectionFeatures': 'book,chapter,verse',
+}
+```
+
+Likewise, you can add a dictionary of keys and values that will added to the metadata of all features.
+Handy to add provenance data here:
+
+```python
+meta = dict(
+    dataset='DLC',
+    datasetName='Digital Language Corpus',
+    author="That 's me",
+)
 ```
 
 # Computed data

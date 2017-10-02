@@ -11,6 +11,19 @@
 [searchTutorial](/etcbc/text-fabric/blob/master/docs/searchTutorial.ipynb)
 **after each major update**
 
+# 3.0.0
+
+2017-10-02
+
+MQL! You can now convert MQL data into a TF dataset: [importMQL()](Api#mql-import).
+We had already [exportMQL()](Api#mql-export).
+
+The consequence is that we can operate with much agility between the worlds of MQL and TF.
+
+We can start with source data in MQL, convert it to TF, combine it with other TF
+data sources, compute additional stuff and add it, and then finally export it 
+as enriched MQL, so that the enriched data can be queried by MQL.
+
 # 2.3.15
 
 2017-09-29
