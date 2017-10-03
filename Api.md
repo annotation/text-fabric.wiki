@@ -2,7 +2,7 @@
 
 **NB:**
 See the
-[tutorial](/ETCBC/text-fabric/blob/master/docs/tutorial.ipynb)
+[tutorial](/Dans-labs/text-fabric/blob/master/docs/tutorial.ipynb)
 for examples of how to use the Text-Fabric API.
 
 # Importing and calling Text-Fabric
@@ -284,7 +284,6 @@ The `lang` parameter is a two letter language code. The default is `en` (English
 
 If there is no feature data for the language chosen,
 the value of the ordinary `book` feature of the dataset will be returned.
-For the etcbc4c data those are Latin names.
 
 **NB:** `n` may or may not be a book node. If not, `bookName()` retrieves the embedding book node first.
 
@@ -407,7 +406,7 @@ offered to the `S`-api function `study()`, after which you can get the results.
 
 To get a gentle introduction in everything about search, 
 consult the
-[searchTutorial](https://github.com/etcbc/text-fabric/blob/master/docs/searchTutorial.ipynb)
+[searchTutorial](https://github.com/Dans-labs/text-fabric/blob/master/docs/searchTutorial.ipynb)
 
 ## Search command
 
@@ -837,7 +836,7 @@ If `dirName` starts with `~`, the `~` will be expanded to your home directory.
 Likewise, `..` will be expanded to the parent of the current directory, and `.` to the current directory, 
 both only at the start of `dirName`.
 
-**NB:** The MQL export is usually quite massive (500 MB for the etcbc4c).
+**NB:** The MQL export is usually quite massive (500 MB for the Hebrew Bible).
 It can be compressed greatly, especially by the program `bzip2`.
 
 If you try to import an MQL file in Emdros, and there exists already a file or directory with the same
@@ -852,7 +851,7 @@ So:
 
 ```sh
 cd ~/Downloads
-rm etcbc4c ; mql -b 3 < etcbc4c.mql
+rm dataset ; mql -b 3 < dataset.mql
 ```
 
 ## MQL import

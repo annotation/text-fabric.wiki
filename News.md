@@ -6,10 +6,20 @@
 ---
 
 **walk through the**
-[tutorial](/etcbc/text-fabric/blob/master/docs/tutorial.ipynb)
+[tutorial](/Dans-labs/text-fabric/blob/master/docs/tutorial.ipynb)
 **and**
-[searchTutorial](/etcbc/text-fabric/blob/master/docs/searchTutorial.ipynb)
+[searchTutorial](/Dans-labs/text-fabric/blob/master/docs/searchTutorial.ipynb)
 **after each major update**
+
+# 3.0.2
+
+2017-10-03
+
+No changes, only an update of the package metadata, to reflect that
+Text-Fabric has moved from
+[ETCBC](https://github.com/ETCBC)
+to
+[Dans-labs](https://github.com/Dans-labs).
 
 # 3.0.1
 
@@ -35,12 +45,12 @@ as enriched MQL, so that the enriched data can be queried by MQL.
 2017-09-29
 
 Completion: TF defines the concept of
-[edges](https://github.com/ETCBC/text-fabric/wiki/Api#edge-features)
+[edges](https://github.com/Dans-labs/text-fabric/wiki/Api#edge-features)
 that carry a value.
 But so far we have not used them.
 It turned out that it was impossible to let TF know that an edge carries values,
 when
-[saving](https://github.com/ETCBC/text-fabric/wiki/Api#saving-features)
+[saving](https://github.com/Dans-labs/text-fabric/wiki/Api#saving-features)
 data as a new feature.
 Now it is possible.
 
@@ -52,7 +62,7 @@ Bugfix: it was not possible to get
 `T.nodeFromSection(('2_Chronicles', 36, 23))`, the last verse in the Bible.
 
 This is the consequence of a bug in precomputing the sections
-[sections](https://github.com/ETCBC/text-fabric/wiki/Api#sections).
+[sections](https://github.com/Dans-labs/text-fabric/wiki/Api#sections).
 The preparation step used 
 
 ```python
@@ -77,7 +87,7 @@ Better now.
 
 2017-09-18
 
-* Small fix in [TF.save()](https://github.com/ETCBC/text-fabric/wiki/Api#saving-features).
+* Small fix in [TF.save()](https://github.com/Dans-labs/text-fabric/wiki/Api#saving-features).
   The spec says that the metaData under the empty key will be inserted into all features, but in fact
   this did not happen.
   Instead it was used as a default when some feature did not have metaData specified.
@@ -91,7 +101,7 @@ Better now.
 
 * Small fix in Search: the implementation of the relation operator `||` (disjoint slot sets) was faulty.
   Repaired.
-* The [search tutorial]((/etcbc/text-fabric/blob/master/docs/searchTutorial.ipynb) got an extra example: 
+* The [search tutorial]((/Dans-labs/text-fabric/blob/master/docs/searchTutorial.ipynb) got an extra example: 
   how to look for gaps.
   Gaps are not a primitive in the TF search language.
   Yet the language turns out to be powerful enough to look for gaps.
@@ -189,7 +199,7 @@ The API has a new member: [`sortKey`](Api#sorting-nodes)
 
 New relationships in templates: [`nearness`](Api#nearness-comparison).
 See for examples the end of the
-[searchTutorial](/etcbc/text-fabric/blob/master/docs/searchTutorial.ipynb).
+[searchTutorial](/Dans-labs/text-fabric/blob/master/docs/searchTutorial.ipynb).
 Thanks to James Cuénod for requesting nearness operators.
 
 ## Fixes
@@ -223,7 +233,7 @@ The data that feeds them is precomputed and available as `C.boundary`.
 
 You can now easily make extra constraints in search templates without naming atoms.
 
-See the [searchTutorial](/etcbc/text-fabric/blob/master/docs/searchTutorial.ipynb)
+See the [searchTutorial](/Dans-labs/text-fabric/blob/master/docs/searchTutorial.ipynb)
 for an updated exposition on searching.
 
 # 2.0.0
@@ -243,7 +253,7 @@ Text-Fabric just got a powerful search facility, based on (graph)-templates.
 It is still very fresh, and more experimentation will be needed.
 Feedback is welcome.
 
-Start with the [tutorial](/etcbc/text-fabric/blob/master/docs/searchTutorial.ipynb).
+Start with the [tutorial](/Dans-labs/text-fabric/blob/master/docs/searchTutorial.ipynb).
 
 The implementation of this search engine can be nicely explained with a textile metaphor:
 spinning wool into yarn and then stitching the yarns together.

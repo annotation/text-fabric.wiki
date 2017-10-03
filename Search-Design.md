@@ -334,7 +334,7 @@ Yes, spinning qedges until nothing changes anymore terminates, provided you do n
 qedges that are up-to-date.
 If the yarns around an edge have not changed, it does not make sense to spin that qedge.
 See
-[here](/etcbc/text-fabric/blob/master/docs/searchProofs.ipynb)
+[here](/Dans-labs/text-fabric/blob/master/docs/searchProofs.ipynb)
 for proof.
 
 ### What have we got?
@@ -347,7 +347,7 @@ Yes, that is possible.
 Only when the graph of qnodes and qedges does not have a cycle, we know that all members of all yarns
 occur at least once in a result.
 See
-[here](/etcbc/text-fabric/blob/master/docs/searchProofs.ipynb)
+[here](/Dans-labs/text-fabric/blob/master/docs/searchProofs.ipynb)
 for proof.
 
 Quite a few interesting queries, however, have cycles in in their graphs.
@@ -455,7 +455,7 @@ the top *n* levels of the tree contain many nodes. We will visit many nodes and 
 of which a lot will fail.
 
 I have also tried a different, more complicated strategy, which is still implemented, and which can be
-used by means of an optional argument to [`S.study()`](https://github.com/ETCBC/text-fabric/wiki/Api#prepare-for-search),
+used by means of an optional argument to [`S.study()`](https://github.com/Dans-labs/text-fabric/wiki/Api#prepare-for-search),
 but results of this strategy were not particularly good.
 
 ## Small-first strategy
@@ -507,7 +507,7 @@ back-tracking occurs, by which the current stitch will get partly undefined, onl
 further searching.
 
 Read it all in the source code:
-[`def stichOn(e)`](https://github.com/ETCBC/text-fabric/blob/master/tf/search.py#L1332).
+[`def stichOn(e)`](https://github.com/Dans-labs/text-fabric/blob/master/tf/search.py#L1332).
 
 ---
 [Previous](Data-Model) -

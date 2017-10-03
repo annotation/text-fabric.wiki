@@ -100,7 +100,7 @@ And
 means that there is an edge from the implicit node to node `42` with empty value.
 
 The reason for these conventions is practical: edge features usually have empty labels, and there are many edges.
-In case of the ETCBC database, there are 1.5 million edges, so every extra character that is needed on a data line
+In case of the Hebrew Text database, there are 1.5 million edges, so every extra character that is needed on a data line
 means that the filesize increases with 1.5 MB.
 
 Nodes on the other hand, usually do not have empty values,

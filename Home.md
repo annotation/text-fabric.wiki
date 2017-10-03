@@ -1,6 +1,6 @@
 <a name="top">
 
-![logo](https://raw.github.com/ETCBC/text-fabric/master/docs/tf.png)
+![logo](https://raw.github.com/Dans-labs/text-fabric/master/docs/tf.png)
 
 Text-Fabric is a Python3 package for Text plus Annotations.
 
@@ -38,7 +38,7 @@ Get (Hebrew) data:
 
 ```sh
 cd ~/github
-git clone https://github.com/ETCBC/text-fabric-data
+git clone https://github.com/Dans-labs/text-fabric-data
 ```
 
 Start programming: write a python script or code in the Jupyter notebook
@@ -52,7 +52,7 @@ Enter the following text
 
 ```python
 from tf.fabric import Fabric
-TF = Fabric(modules=['hebrew/etcbc4c'])
+TF = Fabric(modules=['my/dataset'])
 api = TF.load('sp lex')
 api.makeAvailableIn(globals())
 ```
@@ -62,55 +62,24 @@ If you cloned the data into `~/github`, Text-Fabric can find it.
 Otherwise you have to say something like:
 
 ```python
-TF = Fabric(locations='mydirectory/text-fabric-data', modules='hebrew/etcbc4c')
-```
-
-As a test, perform a simple counting task (top 10 frequent verbs):
-
-```python
-import collections
-
-verbs = collections.Counter()
-for w in F.otype.s('word'):
-    if F.sp.v(w) != 'verb': continue
-    verbs[F.lex.v(w)] +=1
-print(''.join(
-    '{}: {}\n'.format(verb, cnt) for (verb, cnt) in sorted(
-        verbs.items() , key=lambda x: (-x[1], x[0]))[0:10],
-    )
-)
-```
-
-which should yield:
-
-```
->MR[: 5378
-HJH[: 3561
-<FH[: 2629
-BW>[: 2570
-NTN[: 2017
-HLK[: 1554
-R>H[: 1298
-CM<[: 1168
-DBR[: 1138
-JCB[: 1082
+TF = Fabric(locations='mydirectory/text-fabric-data', modules='my/dataset')
 ```
 
 You might want to consult the
-[tutorial](/etcbc/text-fabric/blob/master/docs/tutorial.ipynb)
+[tutorial](/Dans-labs/text-fabric/blob/master/docs/tutorial.ipynb)
 in this repo.
 It contains a lot of test cases and elementary examples of what Text-Fabric can do.
 
 # About
 
 Most ideas derive from an earlier project, 
-[LAF-Fabric](https://github.com/ETCBC/laf-fabric).
+[LAF-Fabric](https://github.com/Dans-labs/laf-fabric).
 We have taken out everything that makes LAF-Fabric complicated and is not essential for the
 kind of data processing we have in mind.
 
 [Motivation](http://www.slideshare.net/dirkroorda/text-fabric)
 
-[Data](https://github.com/ETCBC/text-fabric-data)
+[Data](https://github.com/Dans-labs/text-fabric-data)
 
 ---
 [Previous](Roadmap) -
