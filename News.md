@@ -11,7 +11,14 @@
 [searchTutorial](/Dans-labs/text-fabric/blob/master/docs/searchTutorial.ipynb)
 **after each major update**
 
-# 3.0.2
+# 3.0.4
+
+2017-10-04
+
+Little tweak in the [importMQL()](Api#mql-import) function so that it can handle
+more patterns in the MQL dump file.
+
+# 3.0.2, 3.0.3
 
 2017-10-03
 
