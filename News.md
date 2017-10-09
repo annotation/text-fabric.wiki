@@ -11,6 +11,12 @@
 [searchTutorial](/Dans-labs/text-fabric/blob/master/docs/searchTutorial.ipynb)
 **after each major update**
 
+# 3.0.8
+
+2017-10-07
+
+When reading edges with values, also the edges without a value are taken in.
+
 # 3.0.7
 
 2017-10-07
