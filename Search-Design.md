@@ -233,7 +233,7 @@ is that the two yarns become spun more thinly, hopefully.
 
 ![spin edge2](SearchDesign/SearchDesign.005.jpeg)
 
-With the yarn of words severly spun out, we are going to the next qedge, the one between words and phrases.
+With the yarn of words severely spun out, we are going to the next qedge, the one between words and phrases.
 
 ```
 3        phrase determined=yes
@@ -281,7 +281,7 @@ The last spin action corresponds with
 
 So we throw away all our results if they are outside Genesis.
 
-We end up with a set of thin yarns, severly thinned out, even.
+We end up with a set of thin yarns, severely thinned out, even.
 This will be a good starting point for the last stage: picking members from each yarn to
 form results. We call this *stitching* and we'll get there in a moment.
 
@@ -330,7 +330,7 @@ A few key questions need to be addressed:
 
 ### Termination of spinning
 
-Yes, spinning qedges until nothing changes anymore terminates, provided you do not try to spin
+Yes, spinning qedges until nothing changes any more, terminates, provided you do not try to spin
 qedges that are up-to-date.
 If the yarns around an edge have not changed, it does not make sense to spin that qedge.
 See
@@ -383,7 +383,7 @@ It might be better to compute a cheaper edge over a thicker yarn.
 ![stitch](SearchDesign/SearchDesign.008.jpeg)
 
 The last step is actually getting results. A result is a bunch of nodes, one from each yarn, in such a way
-that result nodes on yarns fulfill the relationships that the qedges of the search template dictate.
+that result nodes on yarns fulfil the relationships that the qedges of the search template dictate.
 If we can find such a set of nodes, we have stitched the yarns together. We call such a result a *stitch*.
 A stitch is a tuple of text nodes, each corresponding to exactly one qnode.
 
@@ -436,11 +436,11 @@ The steps involved in stitching as described above are clear, but less clear is 
 shall select to start with, and in which order we shall follow the edges.
 We need a strategy, and multiple strategies might lead to the same results, albeit with varying efficiency.
 
-In Text-Fabric we employa strategy, that makes the *narrowest* choices first.
+In Text-Fabric we employ a strategy, that makes the *narrowest* choices first.
 We call a choice narrow if there are few alternatives to choose from, and broad if there are many alternatives.
 
 By giving precedence to narrow choices, we prune larger parts of the search tree when we fail.
-If we are stitiching, the more nodes we have gathered in our stich, the greater the chance that a blocking
+If we are stitching, the more nodes we have gathered in our stitch, the greater the chance that a blocking
 relationship is encountered, i.e. a relationship that should hold between the nodes gathered so far, but which in
 fact does not hold.
 
@@ -495,7 +495,7 @@ When we are stitching, in the midst of a partial stitch, it is always the case t
 1 .. *n* for some *n*, and we still have to stitch all qnodes above *n*.
 That means that when we try to finish partial stitches of which an initial part has been fixed, the search process
 will not change that initial part of the stitch.
-Only when the algoritm has exhausted all possibilities based on that initial part, it will change the last node
+Only when the algorithm has exhausted all possibilities based on that initial part, it will change the last node
 of the initial part, replace it by other options, and start searching further.
 
 This means that we just can maintain our partial stitch in a single list. 

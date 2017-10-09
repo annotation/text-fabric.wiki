@@ -18,7 +18,7 @@ or iterables of directories.
 The directories specified in `locations` will be searched for `modules`,
 which are paths that will be appended to the paths in `locations`.
 
-All `.tf` files (non-recursively) in any `module` will be added to the featureset to be loaded in this session.
+All `.tf` files (non-recursively) in any `module` will be added to the feature set to be loaded in this session.
 The order in `modules` is important, because if a feature occurs in multiple modules,
 the last one will be chosen.
 In this way you can easily override certain features in one module
@@ -88,7 +88,7 @@ If later on you want load more features, you can either:
 
 # After loading
 
-After having loaded the features by `api = TF.load(...)`, the `api` harbors your API.
+After having loaded the features by `api = TF.load(...)`, the `api` harbours your API.
 You can access node feature `mydata` by `api.F.mydata.v(node)`,
 edge feature `mylink` by `api.E.mylink.f(node)`, and so on.
 
@@ -119,7 +119,7 @@ for n in N():
 A generator that walks through all nodes in the
 [canonical order](#sorting-nodes).
 That means, roughly, that you start with a book node (Genesis), then a chapter node (Genesis 1), then a verse node,
-Genesis 1:1, then a sentence node, then a clause node, a phrase node, and the the first word node. 
+Genesis 1:1, then a sentence node, then a clause node, a phrase node, and the first word node. 
 Then follow all word nodes in the first phrase, then the phrase node of the second phrase, followed
 by the word nodes in that phrase. When ever you enter a higher structure, you will first get the node corresponding to
 that structure, and after that the nodes corresponding to the building blocks of that structure.
@@ -138,7 +138,7 @@ delivers `nodeset` as a tuple sorted by the *canonical ordering*.
 Briefly, that means:
 
 * embedders come before embeddees,
-* earliers stuff comes before later stuff,
+* earlier stuff comes before later stuff,
 * if a verse coincides with a sentence, the verse comes before the sentence, because verses generally
   contain sentences and not the other way round
 * if two objects are intersecting, but none embeds the other, the one with the smallest slot that does not occur
@@ -153,7 +153,7 @@ That means that the following two pieces of code do the same thing:
 
 `sortNodes(nodeset)` and `sorted(nodeset, key=sortKey)`.
 
-Handy to sort things that are not nodes themselves, but datastructures with nodes in it, e.g. 
+Handy to sort things that are not nodes themselves, but data structures with nodes in it, e.g. 
 search results: if `results` is a list of tuples of nodes, we could sort them in canonical order
 like this:
 
@@ -163,7 +163,7 @@ sorted(nodeset, key=lambda r: sortKey(r[0]))
 
 # Locality
 
-Here are the methods by which you can navigate easily from a node to its neigbours:
+Here are the methods by which you can navigate easily from a node to its neighbours:
 embedders and embeddees, previous and next nodes.
 
 ```python
@@ -247,7 +247,7 @@ correspond with which section level.
 Text-Fabric assumes that the first section level may have multilingual headings,
 but that section levels two and three have single language headings (numbers of some kind).
 
-Ok, let us switch back to the words *book*, *chapter* and *verse* for the purpose
+OK, let us switch back to the words *book*, *chapter* and *verse* for the purpose
 of this documentation.
 
 **NB** Chapter and verse numbers will still be considered to be strings or integers,
@@ -316,7 +316,7 @@ the chapter number, and the verse number.
 **NB** Chapter and verse numbers will be considered to be strings or integers,
 depending on whether your dataset has declared the corresponding feature type as
 `str` or as `int`.
-Conceivably, other works might have chapter and verse numbers like `XIV`, '3A', '4.5'.
+Conceivably, other works might have chapter and verse numbers like `XIV`, '3A', '4.5',
 and in those cases these numbers are obviously not `int`s.
 
 **NB:** Sometimes a sentence or clause in a verse continue into the next verse.
@@ -346,7 +346,7 @@ A format name is a string of keywords separated by `-`:
 
 *what*`-`*how*`-`*fullness*`-`*modifier*
 
-Currently, the following are defined (and most combinations of them supported as wel).
+Currently, the following are defined (and most combinations of them supported as well).
 In order to see what formats exist for your data set, use
 
 ```python
@@ -360,7 +360,7 @@ keyword    | value   | meaning
 -----------|---------|--------------------------------------------------------------------------------------
 *what*     | `text`  | words as they belong to the text
 *what*     | `lex`   | lexemes of the words
-*how*      | `orig`  | in the original script (Hebrew, Greek, Syriac) (all unicode)
+*how*      | `orig`  | in the original script (Hebrew, Greek, Syriac) (all Unicode)
 *how*      | `trans` | in (latin) transliteration
 *how*      | `phono` | in phonetic/phonological transcription
 *fullness* | `full`  | complete with accents and all diacritical marks
@@ -389,7 +389,7 @@ the output stream, especially in a notebook.
 In most cases, the nodes fed to `T.text` are slots, and the formats are templates that use features
 that are defined for slots.
 
-But nothing prevents you to define a format for non-slot nodes, and use features defined for a non-slot nodetype.
+But nothing prevents you to define a format for non-slot nodes, and use features defined for a non-slot node type.
 
 If, for example, your slot type is *glyph*, and you want a format that renders lexemes, which are not defined
 for glyphs but for words, you can just define a format in terms of word features.
@@ -440,7 +440,7 @@ and a plan for retrieving the results will be set up.
 
 For the meaning of the `strategy` parameter, see [search strategies](#search-strategies).
 
-If you want to surpress most of the output, say `silent=True`.
+If you want to suppress most of the output, say `silent=True`.
 
 ```python
 S.relationsLegend
@@ -567,8 +567,8 @@ A white-space separated list of *key*=*values*.
 * `##`: occupy different slots (but they may overlap, the set of slots of the two are different as sets)
 * `||`: occupy disjoint slots (no slot occupied by the one is also occupied by the other)
 * `[[ ]]`: embeds and contains (slot set inclusion, in both directions)
-* `<<` `>>`: before and after (with respect to the slots occupied: left ends before right starts and vv)
-* `<:` `:>`: *adjacent* before and after (with respect to the slots occupied: left ends immediately before right starts and vv)
+* `<<` `>>`: before and after (with respect to the slots occupied: left ends before right starts and vice versa)
+* `<:` `:>`: *adjacent* before and after (with respect to the slots occupied: left ends immediately before right starts and vice versa)
 * `=:` left and right start at the same slot
 * `:=` left and right end at the same slot
 * `::` left and right start and end at the same slot
@@ -580,7 +580,7 @@ i.e. they are at most *k* apart.
 Here are the relationships where you can do that.
 Instead of typing the letter `k`, provide the actual number you want.
 
-* `<k:` `:k>`: `k`-*adjacent* before and after (with respect to the slots occupied: left ends `k`-near where right starts and vv)
+* `<k:` `:k>`: `k`-*adjacent* before and after (with respect to the slots occupied: left ends `k`-near where right starts and vice versa)
 * `=k:` left and right start at `k`-near slots
 * `:k=` left and right end at `k`-near slots
 * `:k:` left and right start and end at `k`-near slots
@@ -703,7 +703,7 @@ indent(level=None, reset=False)
 ```
 
 `info()` sends the message to standard output, `error()` to standard error.
-In a Jupyter notebook, the standard error is displayed with a reddish background color.
+In a Jupyter notebook, the standard error is displayed with a reddish background colour.
 
 If you want to suppress the time info, say `tm=False`.
 
@@ -722,14 +722,14 @@ TF.save(nodeFeatures={}, edgeFeatures={}, metaData={}, module=None)
 ```
 
 Saves all features specified in `nodeFeatures` and `edgeFeatures`.
-These parameters are dicts, mapping a feature name to its data.
+These parameters are dictionaries, mapping a feature name to its data.
 
-The data of a node feature is a dict with nodes as keys (integers!)
+The data of a node feature is a dictionary with nodes as keys (integers!)
 and strings or numbers as (feature) values.
 
-The data of an edge feature is a dict with nodes as keys, and sets or dicts as values.
+The data of an edge feature is a dictionary with nodes as keys, and sets or dictionaries as values.
 These sets should be sets of nodes (integers!),
-and these dicts should have nodes as keys and strings or numbers as values.
+and these dictionaries should have nodes as keys and strings or numbers as values.
 
 The type of the values should conform to `@valueType` (`int` or `str`),
 which must be stated in the metadata.
@@ -737,7 +737,7 @@ which must be stated in the metadata.
 If you save an edge feature, and there are values in that edge feature, you have to say so,
 by specifying `edgeValues = True` in the metadata for that feature.
 
-Every feature will receive metadata from `metaData`, which is a dict mapping a feature name to its metadata.
+Every feature will receive metadata from `metaData`, which is a dictionary mapping a feature name to its metadata.
 `metaData` may also contain fields under the empty name. 
 These fields will be added to all features in `nodeFeatures` and `edgeFeatures`.
 
@@ -792,8 +792,8 @@ The resulting MQL database has the following properties with respect to the Text
 MQL names for databases, object types and features must be valid C identifiers (yes, the computer language C).
 The requirements are:
 
-* start with a letter (ASCII, uppercase or lowercase)
-* follow by any sequence of ASCII upper/lowercase letters or digits or underscores (`_`)
+* start with a letter (ASCII, upper-case or lower-case)
+* follow by any sequence of ASCII upper/lower-case letters or digits or underscores (`_`)
 * avoid being a reserved word in the C language
 
 So, we have to change names coming from TF if they are invalid in MQL.

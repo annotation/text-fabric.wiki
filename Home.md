@@ -25,13 +25,13 @@ Have [Python3](https://www.python.org/downloads/) on your system.
 Optionally install [Jupyter](http://jupyter.org) as well:
 
 ```sh
-(sudo) pip(3) install jupyter
+(sudo -H) pip(3) install jupyter
 ```
 
 Install Text-Fabric:
 
 ```sh
-(sudo) pip(3) install text-fabric
+(sudo -H) pip(3) install text-fabric
 ```
 
 Get (Hebrew) data:
@@ -58,16 +58,22 @@ api.makeAvailableIn(globals())
 ```
 
 Maybe you have to tell Text-Fabric exactly where your data is.
-If you cloned the data into `~/github`, Text-Fabric can find it.
-Otherwise you have to say something like:
+If you have the data in a directory `text-fabric-data`
+under your home directory  or under `~/github`, Text-Fabric can find it.
+In your `modules` argument you then specify one or more subdirectories of
+`text-fabric-data`.
+
+Note to "Hebrew" users: the Hebrew dataset is no longer in the `text-fabric-data` repository.
+That repository is meant for examples and tutorials for various corpora.
+The Hebrew data is now in the [bhsa](https://github.com/ETCBC/bhsa) repository on GitHub
+and here is how you can load it, assuming you have cloned it into `~/github/etcbc'.
 
 ```python
-TF = Fabric(locations='mydirectory/text-fabric-data', modules='my/dataset')
+TF = Fabric(locations='~/github/etcbc', modules=['bhsa/tf/2017', 'parallels/tf/2017'])
 ```
 
 You might want to consult the
-[tutorial](/Dans-labs/text-fabric/blob/master/docs/tutorial.ipynb)
-in this repo.
+[tutorial](/Dans-labs/text-fabric/blob/master/docs/tutorial.ipynb).
 It contains a lot of test cases and elementary examples of what Text-Fabric can do.
 
 # About

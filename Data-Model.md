@@ -55,7 +55,7 @@ Or, using an other metaphor: features are strings that can be stitched unto the 
 
 One of the more basic things to add to the grid is the text itself.
 Ancient texts often have several text representations,
-like original (unicode) characters or transliterated characters,
+like original (Unicode) characters or transliterated characters,
 with or without the complete set of diacritical marks.
 In Text-Fabric we do not have to choose between them: we can package each representation into 
 a feature, and add it to the fabric.
@@ -95,9 +95,9 @@ Text objects:
 * carry a *type* (just a label); all *slots* carry the same type, the *slot type*;
   e.g. *word* or *character*;
 * can be annotated by *features* (key-value pairs)
-* can be connected by directed, labeled links to other text objects.
+* can be connected by directed, labelled links to other text objects.
 
-The model knows wich feature assigned values to nodes and edges.
+The model knows which feature assigned values to nodes and edges.
 If two different features assign a value to an edge or node, both values can be read off later;
 one through the one feature, and one through the other.
 
@@ -110,7 +110,7 @@ The correspondence is
 * information associated with text objects  => node features
 * labels on links between text objects => edge features
 * **NB:** since every link is specified by an edge feature, every link is implicitly
-  labeled by the name of the edge feature. If the edge feature assigns values to edges,
+  labelled by the name of the edge feature. If the edge feature assigns values to edges,
   those values come on top of the implicit label. 
 * types of text objects => a special node feature called `otype` (read: object type)
 * extent of text objects in terms of slots => a special edge feature called `oslots` (read: object slots)
@@ -126,7 +126,7 @@ We represent the elements that make up such a graph as follows:
 * nodes greater than `maxSlot` correspond to general text objects;
 * node features are mappings of integers to values;
 * edge features are mappings of pairs of integers to values;
-  i.e. edges are ordered pairs of integers; labeled edges are ordered tuples of two nodes and a value;
+  i.e. edges are ordered pairs of integers; labelled edges are ordered tuples of two nodes and a value;
 * values (for nodes and for edges) are strings (Unicode, utf8) or numbers;
 * the `otype` feature maps
   * the integers `1..maxSlot` (including) to the *slot type*, where `maxSlot` is the last *slot*,
@@ -216,8 +216,8 @@ To that end, Text-Fabric
 In Text-Fabric, we have various ways of encoding this model:
 
 * as plain text in `.tf` feature files,
-* as Python datastructures in memory,
-* as compressed serializations of the same datastructures inside `.tfx` files in `.tf`  cache directories.
+* as Python data structures in memory,
+* as compressed serializations of the same data structures inside `.tfx` files in `.tf`  cache directories.
 
 ---
 [Previous](News) -

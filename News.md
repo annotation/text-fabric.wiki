@@ -11,12 +11,45 @@
 [searchTutorial](/Dans-labs/text-fabric/blob/master/docs/searchTutorial.ipynb)
 **after each major update**
 
+# 3.0.7
+
+2017-10-07
+
+Edges with edge values did not allow for the absence of values.
+Now they do.
+
+# 3.0.6
+
+2017-10-05
+
+A major tweak in the [importMQL()](Api#mql-import) function so that it can handle
+gaps in the monad sequence.
+The issue arose when converting MQL for
+version 3 of the
+[BHSA](https://github.com/ETCBC/bhsa).
+In that version there are somewhat arbitrary gaps in the monad sequence between the books
+of the Hebrew Bible.
+I transform a gapped sequence of monads into a continuous sequence of slots.
+
+# 3.0.5
+
+2017-10-05
+
+Another little tweak in the [importMQL()](Api#mql-import) function so that it can handle
+more patterns in the MQL dump file.
+The issue arose when converting MQL for
+version 3 of the
+[BHSA](https://github.com/ETCBC/bhsa).
+
 # 3.0.4
 
 2017-10-04
 
 Little tweak in the [importMQL()](Api#mql-import) function so that it can handle
 more patterns in the MQL dump file.
+The issue arose when converting MQL for
+[extrabiblical](https://github.com/ETCBC/extrabiblical)
+material.
 
 # 3.0.2, 3.0.3
 
@@ -32,7 +65,7 @@ to
 
 2017-10-02
 
-Bugfix in reading edge features with values.
+Bug fix in reading edge features with values.
 
 # 3.0.0
 
@@ -65,7 +98,7 @@ Now it is possible.
 
 2017-09-29
 
-Bugfix: it was not possible to get
+Bug fix: it was not possible to get
 `T.nodeFromSection(('2_Chronicles', 36, 23))`, the last verse in the Bible.
 
 This is the consequence of a bug in precomputing the sections
@@ -95,11 +128,11 @@ Better now.
 2017-09-18
 
 * Small fix in [TF.save()](https://github.com/Dans-labs/text-fabric/wiki/Api#saving-features).
-  The spec says that the metaData under the empty key will be inserted into all features, but in fact
+  The spec says that the metadata under the empty key will be inserted into all features, but in fact
   this did not happen.
-  Instead it was used as a default when some feature did not have metaData specified.
+  Instead it was used as a default when some feature did not have metadata specified.
 
-  From now on, that metaData will spread through all features.
+  From now on, that metadata will spread through all features.
 * New API function [explore](Api#exploring-features), to get a list of all known features in a dataset.
 
 # 2.3.11
@@ -149,14 +182,14 @@ of running text-fabric within a shared notebook service.
 
 2017-03-01
 
-Bugfix in Search. Spotted by Cody Kingham.
+Bug fix in Search. Spotted by Cody Kingham.
 Relational operators between atoms in the template got discarded after an outdent.
 
 # 2.3.4
 
 2017-02-12
 
-Also the `Fabric()` call can be made siltent now.
+Also the `Fabric()` call can be made silent now.
 
 # 2.3.3
 
