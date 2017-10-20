@@ -11,6 +11,15 @@
 [searchTutorial](/Dans-labs/text-fabric/blob/master/docs/searchTutorial.ipynb)
 **after each major update**
 
+# 3.1
+
+2017-10-20
+
+The `exportMQL()` function now generates enumeration types for features,
+if certain conditions are fulfilled.
+That makes it possible to query those features with the `IN` relationship of MQL,
+like `[chapter book IN (Genesis, Exodus)]`.
+
 # 3.0.8
 
 2017-10-07

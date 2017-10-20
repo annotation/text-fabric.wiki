@@ -786,7 +786,10 @@ TF.exportMQL(dbName, dirName)
 
 The resulting MQL database has the following properties with respect to the Text-Fabric dataset it comes from:
 
-* the TF *slots* correspond exactly with the MQL *monads* and have the same numbers
+* the TF *slots* correspond exactly with the MQL *monads* and have the same numbers;
+  provided the monad numbers in the MQL dump are consecutive.
+  In MQL this is not obligatory. Even if there gaps in the monads sequence, we will 
+  fill the holes during conversion, so the slots are tightly consecutive;
 * the TF *nodes* correspond exactly with the MQL *objects* and have the same numbers
 
 MQL names for databases, object types and features must be valid C identifiers (yes, the computer language C).
@@ -811,15 +814,35 @@ With these provisos:
 The values of TF features are of two types, `int` and `str`, and they translate to corresponding MQL types
 `integer` and `string`.
 The actual values do not undergo any transformation.
-We do not use *enumeration types*.
 
-That means that in queries, you *always* uses quotes if the feature is a string feature.
+That means that in queries, you use quotes if the feature is a string feature.
 Only if the feature is a number feature, you may omit the quotes:
 
 ```
 [word sp='verb']
 [verse chapter=1 and verse=1]
 ```
+
+### Enumeration types
+It is attractive to use eumeration types for the values of a feature, where ever possible,
+because then you can query those features in MQL with `IN` and without quotes:
+
+```
+[chapter book IN (Genesis, Exodus)]
+```
+We will generate enumerations for eligible features.
+
+Integer values can already be queried like this, even if they are not part of an enumeration.
+So we restrict ourselves to node features with string values.
+We put the following extra restrictions:
+* the number of distinct values is less than 1000
+* all values must be legal C names, in practice: starting with a letter,
+  followed by letters, digits, or `_`. The letters can only be plain ASCII letters,
+  uppercase and lowercase.
+
+Features that comply with these restrictions will get an enumeration type.
+
+Currently, we provide no ways to configure this in more detail.
 
 ## Edge features in MQL
 **NB: We ignore the values on edge features.**
