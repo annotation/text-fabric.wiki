@@ -11,6 +11,15 @@
 [searchTutorial](/Dans-labs/text-fabric/blob/master/docs/searchTutorial.ipynb)
 **after each major update**
 
+# 3.1.1
+
+2017-10-20
+
+The `exportMQL()` function now generates one single enumeration type
+that serves for all enum features.
+That makes it possible to compare values of different enum features with
+each other, such as `ps` and `prs_ps`.
+
 # 3.1
 
 2017-10-20
