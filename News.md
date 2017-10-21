@@ -13,7 +13,7 @@
 
 # 3.1.1
 
-2017-10-20
+2017-10-21
 
 The `exportMQL()` function now generates one single enumeration type
 that serves for all enum features.
