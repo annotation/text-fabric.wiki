@@ -170,8 +170,12 @@ This order is a modification of the one as described in (Doedens 1994, 3.6.3).
 > Doedens, Crist-Jan (1994), *Text Databases. One Database Model and Several
 > Retrieval Languages*, number 14 in Language and Computers, Editions Rodopi,
 > Amsterdam, Netherlands and Atlanta, USA. ISBN: 90-5183-729-1,
-> <http://books.google.nl/books?id=9ggOBRz1dO4C>. The order as defined by Doedens
-> corresponds to walking trees in post-order.
+> <http://books.google.nl/books?id=9ggOBRz1dO4C>. The order as defined by
+> Doedens corresponds to walking trees in post-order.
+
+For a lot of processing, it is handy to have a the stack of embedding elements
+available when working with an element. That is the advantage of pre-order over
+post-order. It is very much like SAX parsing in the XML world.
 
 ```python
 sortKey
