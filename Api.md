@@ -1,69 +1,73 @@
 <a name="top">
 
-**NB:**
-See the
-[tutorial](/Dans-labs/text-fabric/blob/master/docs/tutorial.ipynb)
-for examples of how to use the Text-Fabric API.
+**NB:** See the
+[tutorial](/Dans-labs/text-fabric/blob/master/docs/tutorial.ipynb) for examples
+of how to use the Text-Fabric API.
 
-# Importing and calling Text-Fabric
+Importing and calling Text-Fabric
+=================================
 
 ```python
 from tf.fabric import Fabric
 TF = Fabric(locations=directories, modules=subdirectories, silent=False)
 ```
 
-Here `directories` and `subdirectories` are strings with directory names separated by newlines,
-or iterables of directories.
+Here `directories` and `subdirectories` are strings with directory names
+separated by newlines, or iterables of directories.
 
-The directories specified in `locations` will be searched for `modules`,
-which are paths that will be appended to the paths in `locations`.
+The directories specified in `locations` will be searched for `modules`, which
+are paths that will be appended to the paths in `locations`.
 
-All `.tf` files (non-recursively) in any `module` will be added to the feature set to be loaded in this session.
-The order in `modules` is important, because if a feature occurs in multiple modules,
-the last one will be chosen.
-In this way you can easily override certain features in one module
-by features in an other module of your choice.
+All `.tf` files (non-recursively) in any `module` will be added to the feature
+set to be loaded in this session. The order in `modules` is important, because
+if a feature occurs in multiple modules, the last one will be chosen. In this
+way you can easily override certain features in one module by features in an
+other module of your choice.
 
-If modules contain features with a name starting with `otext@`, then the format definitions in these features
-will be added to the format definitions in the regular `otext` feature (which is a GRID feature).
-In this way, modules that define new features for text representation, also can add new formats to the Text-API.
+If modules contain features with a name starting with `otext@`, then the format
+definitions in these features will be added to the format definitions in the
+regular `otext` feature (which is a GRID feature). In this way, modules that
+define new features for text representation, also can add new formats to the
+Text-API.
 
 The `locations` list defaults to
 
-```
-~/Downloads/text-fabric-data
-~/text-fabric-data
-~/github/text-fabric-data
-```
+    ~/Downloads/text-fabric-data
+    ~/text-fabric-data
+    ~/github/text-fabric-data
 
-in that order. 
-So if you have stored your main Text-Fabric dataset in `text-fabric-data` in your `~/github`  or `~` directory,
-you do not have to pass a location to Fabric.
+in that order. So if you have stored your main Text-Fabric dataset in
+`text-fabric-data` in your `~/github` or `~` directory, you do not have to pass
+a location to Fabric.
 
 If `silent=True` is passed, banners and normal progress messages are suppressed.
 
-# Exploring features
+Exploring features
+==================
 
 ```python
 TF.explore(silent=False, show=True)
 ```
 
-This will give you a dictionary of all available features by kind.
-The kinds are: *nodes*, *edges*, *configs*, *computeds*.
+This will give you a dictionary of all available features by kind. The kinds
+are: *nodes*, *edges*, *configs*, *computeds*.
 
-# Loading features
+Loading features
+================
 
 ```python
 api = TF.load(features, add=False, silent=False)
 ```
 
-where `features` is a string containing space separated feature names, or an iterable of feature names.
-The feature names are just the file names without directory information and without extension.
+where `features` is a string containing space separated feature names, or an
+iterable of feature names. The feature names are just the file names without
+directory information and without extension.
 
 The features will be loaded rather silently, most messages will be suppressed.
-Time consuming operations will always be announced, so that you know what Text-Fabric is doing.
-If `silent=True` is passed, all informational messages will be suppressed.
-This is handy I you want to load data as part of other methods,  on-the-fly.
+Time consuming operations will always be announced, so that you know what
+Text-Fabric is doing. If `silent=True` is passed, all informational messages
+will be suppressed. This is handy I you want to load data as part of other
+methods, on-the-fly.
 
 After loading you can view all messages by saying:
 
@@ -71,8 +75,8 @@ After loading you can view all messages by saying:
 api.loadlog()
 ```
 
-If you want to know which features were found but ignored
-(because the feature is also present in another, later, location), use:
+If you want to know which features were found but ignored (because the feature
+is also present in another, later, location), use:
 
 ```python
 api.ignored
@@ -80,36 +84,39 @@ api.ignored
 
 If later on you want load more features, you can either:
 
-* add the features to the original `load()` statement and just run it again
-* make a new statement: `TF.load(newfeatures, add=True)`.
-  The new features will be added to the same api,
-  so you do not have to
-  to call `api.makeAvailableIn(globals())` again after this!
+*   add the features to the original `load()` statement and just run it again
+*   make a new statement: `TF.load(newfeatures, add=True)`. The new features will
+    be added to the same api, so you do not have to to call
+    `api.makeAvailableIn(globals())` again after this!
 
-# After loading
+After loading
+=============
 
-After having loaded the features by `api = TF.load(...)`, the `api` harbours your API.
-You can access node feature `mydata` by `api.F.mydata.v(node)`,
-edge feature `mylink` by `api.E.mylink.f(node)`, and so on.
+After having loaded the features by `api = TF.load(...)`, the `api` harbours
+your API. You can access node feature `mydata` by `api.F.mydata.v(node)`, edge
+feature `mylink` by `api.E.mylink.f(node)`, and so on.
 
-If you are working with a single data source in your program, it is a bit tedious
-to write the initial `api.` all the time. It is easy to get rid of it.
+If you are working with a single data source in your program, it is a bit
+tedious to write the initial `api.` all the time. It is easy to get rid of it.
 Just say, at the start of your program, but after the `api = load()` command:
 
 ```python
-api.makeAvailableIn(globals())    
+api.makeAvailableIn(globals())
 ```
 
-This will export every member of the API (such as `N`, `F`, `E`, `L`, `T`, `info`) to the global namespace.
-From now on, we will omit the `api.` in our documentation.
+This will export every member of the API (such as `N`, `F`, `E`, `L`, `T`,
+`info`) to the global namespace. From now on, we will omit the `api.` in our
+documentation.
 
-# Navigating nodes
+Navigating nodes
+================
 
-Most processing boils down to walking through the nodes by visiting node sets in a suitable order.
-Occasionally, during the walk you might want to visit embedding or embedded nodes to glean
-some feature information from them.
+Most processing boils down to walking through the nodes by visiting node sets in
+a suitable order. Occasionally, during the walk you might want to visit
+embedding or embedded nodes to glean some feature information from them.
 
-## Walking through nodes
+Walking through nodes
+---------------------
 
 ```python
 for n in N():
@@ -117,84 +124,109 @@ for n in N():
 ```
 
 A generator that walks through all nodes in the
-[canonical order](#sorting-nodes).
-That means, roughly, that you start with a book node (Genesis), then a chapter node (Genesis 1), then a verse node,
-Genesis 1:1, then a sentence node, then a clause node, a phrase node, and the first word node. 
-Then follow all word nodes in the first phrase, then the phrase node of the second phrase, followed
-by the word nodes in that phrase. When ever you enter a higher structure, you will first get the node corresponding to
-that structure, and after that the nodes corresponding to the building blocks of that structure.
+[canonical order](#sorting-nodes). That means, roughly, that you start with a
+book node (Genesis), then a chapter node (Genesis 1), then a verse node, Genesis
+1:1, then a sentence node, then a clause node, a phrase node, and the first word
+node. Then follow all word nodes in the first phrase, then the phrase node of
+the second phrase, followed by the word nodes in that phrase. When ever you
+enter a higher structure, you will first get the node corresponding to that
+structure, and after that the nodes corresponding to the building blocks of that
+structure.
 
-So, `N()` delivers you all words and structural elements of the Hebrew Bible in a very natural order.
+So, `N()` delivers you all words and structural elements of the Hebrew Bible in
+a very natural order.
 
-**NB**: Later, under *Features* there is another convenient way to walk through nodes.
+**NB**: Later, under *Features* there is another convenient way to walk through
+nodes.
 
-## Sorting nodes
+Sorting nodes
+-------------
 
 ```python
 sortNodes(nodeset)
 ```
 
-delivers `nodeset` as a tuple sorted by the *canonical ordering*.
-Briefly, that means:
+delivers `nodeset` as a tuple sorted by the *canonical ordering*. Briefly, that
+means:
 
-* embedders come before embeddees,
-* earlier stuff comes before later stuff,
-* if a verse coincides with a sentence, the verse comes before the sentence, because verses generally
-  contain sentences and not the other way round
-* if two objects are intersecting, but none embeds the other, the one with the smallest slot that does not occur
-  in the other, comes before.
-  
+*   embedders come before embeddees,
+*   earlier stuff comes before later stuff,
+*   if a verse coincides with a sentence, the verse comes before the sentence,
+    because verses generally contain sentences and not the other way round
+*   if two objects are intersecting, but none embeds the other, the one with the
+    smallest slot that does not occur in the other, comes before.
+
+In more detail:
+
+This concept follows the intuition that slot sets with smaller elements come
+before slot set with bigger elements, and embedding slot sets come before
+embedded slot sets. Hence, if you enumerate a set of nodes that happens to
+constitute a tree hierarchy based on slot set embedding, and you enumerate those
+nodes in the slot set order, you will walk the tree in pre-order.
+
+This order is a modification of the one as described in (Doedens 1994, 3.6.3).
+![fabric](Images/DoedensLO.png)
+
+> Doedens, Crist-Jan (1994), *Text Databases. One Database Model and Several
+> Retrieval Languages*, number 14 in Language and Computers, Editions Rodopi,
+> Amsterdam, Netherlands and Atlanta, USA. ISBN: 90-5183-729-1,
+> <http://books.google.nl/books?id=9ggOBRz1dO4C>. The order as defined by Doedens
+> corresponds to walking trees in post-order.
+
 ```python
 sortKey
 ```
 
-A function that provides for each node the key to be used to sort nodes in the canonical ordering.
-That means that the following two pieces of code do the same thing:
+A function that provides for each node the key to be used to sort nodes in the
+canonical ordering. That means that the following two pieces of code do the same
+thing:
 
 `sortNodes(nodeset)` and `sorted(nodeset, key=sortKey)`.
 
-Handy to sort things that are not nodes themselves, but data structures with nodes in it, e.g. 
-search results: if `results` is a list of tuples of nodes, we could sort them in canonical order
-like this:
+Handy to sort things that are not nodes themselves, but data structures with
+nodes in it, e.g. search results: if `results` is a list of tuples of nodes, we
+could sort them in canonical order like this:
 
 ```python
 sorted(nodeset, key=lambda r: sortKey(r[0]))
-```           
+```
 
-# Locality
+Locality
+========
 
-Here are the methods by which you can navigate easily from a node to its neighbours:
-embedders and embeddees, previous and next nodes.
+Here are the methods by which you can navigate easily from a node to its
+neighbours: embedders and embeddees, previous and next nodes.
 
 ```python
 L.u(node, otype=nodetype)
 ```
 
-Produces an ordered tuple of nodes **upward** from `node`, i.e. embedder nodes of `node`.
+Produces an ordered tuple of nodes **upward** from `node`, i.e. embedder nodes
+of `node`.
 
 ```python
 L.d(node, otype=nodetype)
 ```
 
-Produces an ordered tuple of nodes **downward** from `node`, i.e. embedded nodes of `node`.
+Produces an ordered tuple of nodes **downward** from `node`, i.e. embedded nodes
+of `node`.
 
 ```python
 L.n(node, otype=nodetype)
 ```
 
-Produces an ordered tuple of adjacent **next** nodes from `node`, i.e. nodes whose first slot
-just follows the last slot of `node`.
+Produces an ordered tuple of adjacent **next** nodes from `node`, i.e. nodes
+whose first slot just follows the last slot of `node`.
 
 ```python
 L.p(node, otype=nodetype)
 ```
 
-Produces an ordered tuple of adjacent **previous** nodes from `node`, i.e. nodes whose last slot
-just precedes the first slot of `node`.
+Produces an ordered tuple of adjacent **previous** nodes from `node`, i.e. nodes
+whose last slot just precedes the first slot of `node`.
 
-
-In all these, if the `otype` parameter is present, the result is filtered
-and only nodes with `otype=nodetype` are retained.
+In all these, if the `otype` parameter is present, the result is filtered and
+only nodes with `otype=nodetype` are retained.
 
 **NB:** Even if these functions return a single node, it is packed in a *tuple*.
 So to get the node itself, you have to dereference the tuple:
@@ -203,70 +235,74 @@ So to get the node itself, you have to dereference the tuple:
 L.u(node)[0]
 ```
 
-## Locality and levels
+Locality and levels
+-------------------
 
 Here is something that is very important to be aware of when using `sortNodes`
-and the  `L.d(n)` and `L.u(n)` methods.
+and the `L.d(n)` and `L.u(n)` methods.
 
-When we order nodes and report on which nodes embed which other nodes,
-we do not only take into account the sets of slots the nodes occupy, but also their *level*.
-See [levels](#levels).
+When we order nodes and report on which nodes embed which other nodes, we do not
+only take into account the sets of slots the nodes occupy, but also their
+*level*. See [levels](#levels).
 
 Both the `L.d(n)` and `L.u(n)` work as follows:
 
-* `L.d(n)` returns only nodes with a higher level in this case (so closer to words)
-* `L.u(n)` returns only nodes with a lower level in this case (so closer to books)
+*   `L.d(n)` returns only nodes with a higher level in this case (so closer to
+    words)
+*   `L.u(n)` returns only nodes with a lower level in this case (so closer to
+    books)
 
-This has as a consequence that `n` is never in the result of `L.d(n)` or `L.u(n)`.
-And if a certain sentence contains an entire verse, even then that verse will
-not be in the `L.d()` of that sentence, and the sentence will not be in the `L.u()` of that verse!
- 
-# Text
+This has as a consequence that `n` is never in the result of `L.d(n)` or
+`L.u(n)`. And if a certain sentence contains an entire verse, even then that
+verse will not be in the `L.d()` of that sentence, and the sentence will not be
+in the `L.u()` of that verse!
+
+Text
+====
 
 Here are the functions that enable you to get the actual text in the dataset.
 There are several things to accomplish here, such as
 
-* getting text given book, chapter, and verse;
-* given a node, produce the book, chapter and verse indicators in which the node is contained;
-* handle multilingual book names;
-* switch between various text representations.
+*   getting text given book, chapter, and verse;
+*   given a node, produce the book, chapter and verse indicators in which the node
+    is contained;
+*   handle multilingual book names;
+*   switch between various text representations.
 
-The details of the Text API are dependent on the *grid* feature `otext`, which is a config feature.
-It defines the main section levels (usually `book`, `chapter`, `verse`).
-It loads the features it needs
-(so you do not have to specify those features, unless you want to use them via `F`).
-And finally, it makes some functions available by which you can make handy use of that information.
+The details of the Text API are dependent on the *grid* feature `otext`, which
+is a config feature. It defines the main section levels (usually `book`,
+`chapter`, `verse`). It loads the features it needs (so you do not have to
+specify those features, unless you want to use them via `F`). And finally, it
+makes some functions available by which you can make handy use of that
+information.
 
-In this documentation, we call the
-main section level `book`, the second level `chapter`, and the third level `verse`.
-Text-Fabric, however, is completely agnostic about how these levels are called.
-It is prepared to distinguish three section levels, but how they are called, must be configured
-in the dataset.
-The task of the `otext` feature is to declare which node type and feature
-correspond with which section level.
-Text-Fabric assumes that the first section level may have multilingual headings,
-but that section levels two and three have single language headings (numbers of some kind).
+In this documentation, we call the main section level `book`, the second level
+`chapter`, and the third level `verse`. Text-Fabric, however, is completely
+agnostic about how these levels are called. It is prepared to distinguish three
+section levels, but how they are called, must be configured in the dataset. The
+task of the `otext` feature is to declare which node type and feature correspond
+with which section level. Text-Fabric assumes that the first section level may
+have multilingual headings, but that section levels two and three have single
+language headings (numbers of some kind).
 
-OK, let us switch back to the words *book*, *chapter* and *verse* for the purpose
-of this documentation.
+OK, let us switch back to the words *book*, *chapter* and *verse* for the
+purpose of this documentation.
 
-**NB** Chapter and verse numbers will still be considered to be strings or integers,
-depending on whether your dataset has declared the corresponding feature *valueType* as
-`str` or as `int`.
+**NB** Chapter and verse numbers will still be considered to be strings or
+integers, depending on whether your dataset has declared the corresponding
+feature *valueType* as `str` or as `int`.
 
-**NB**
-If `otext` is missing, the Text API will not be build.
-If it exists, but does not specify sections, that part of the Text API will not be built.
-Likewise for text representations. 
+**NB** If `otext` is missing, the Text API will not be build. If it exists, but
+does not specify sections, that part of the Text API will not be built. Likewise
+for text representations.
 
-## Book names
+Book names
+----------
 
-The names of the books may be available in multiple languages.
-The book names are stored in node features with names of the form `book@`*la*,
-where *la* is the
-[ISO 639](https://nl.wikipedia.org/wiki/ISO_639)
-two-letter code for that language.
-Text-Fabric will always load these features.
+The names of the books may be available in multiple languages. The book names
+are stored in node features with names of the form `book@`*la*, where *la* is
+the [ISO 639](https://nl.wikipedia.org/wiki/ISO_639) two-letter code for that
+language. Text-Fabric will always load these features.
 
 ```python
 T.languages
@@ -280,12 +316,14 @@ T.bookName(n, lang='en')
 
 gives the name of the book in which node `n` occurs.
 
-The `lang` parameter is a two letter language code. The default is `en` (English).
+The `lang` parameter is a two letter language code. The default is `en`
+(English).
 
-If there is no feature data for the language chosen,
-the value of the ordinary `book` feature of the dataset will be returned.
+If there is no feature data for the language chosen, the value of the ordinary
+`book` feature of the dataset will be returned.
 
-**NB:** `n` may or may not be a book node. If not, `bookName()` retrieves the embedding book node first.
+**NB:** `n` may or may not be a book node. If not, `bookName()` retrieves the
+embedding book node first.
 
 ```python
 T.bookNode(name, lang='en')
@@ -293,81 +331,81 @@ T.bookNode(name, lang='en')
 
 gives the node of the book identified by `name` in language `lang`.
 
-If `lang` can not be found, 
-the value of the ordinary `book` feature of the dataset will be used.
+If `lang` can not be found, the value of the ordinary `book` feature of the
+dataset will be used.
 
 If `name` cannot be found in the specified language, `None` will be returned.
 
-**NB:** If your dataset has configured section level one under an other name, say `volume`, 
-then these two methods follow that name. Instead of `T.bookName()` and `T.bookNode()` 
-we have then `T.volumeName()` and `T.volumeNode()`.
+**NB:** If your dataset has configured section level one under an other name,
+say `volume`, then these two methods follow that name. Instead of `T.bookName()`
+and `T.bookNode()` we have then `T.volumeName()` and `T.volumeNode()`.
 
-## Sectioning
+Sectioning
+----------
 
 ```python
 T.sectionFromNode(n, lastSlot=False, lang='en')
 ```
 
-Returns the book/chapter/verse indications that correspond to the reference node,
-which is the first or last slot belonging `n`, dependent on `lastSlot`.
-The result is a tuple, consisting of the book name (in language `lang`),
-the chapter number, and the verse number.
+Returns the book/chapter/verse indications that correspond to the reference
+node, which is the first or last slot belonging `n`, dependent on `lastSlot`.
+The result is a tuple, consisting of the book name (in language `lang`), the
+chapter number, and the verse number.
 
 **NB** Chapter and verse numbers will be considered to be strings or integers,
 depending on whether your dataset has declared the corresponding feature type as
-`str` or as `int`.
-Conceivably, other works might have chapter and verse numbers like `XIV`, '3A', '4.5',
-and in those cases these numbers are obviously not `int`s.
+`str` or as `int`. Conceivably, other works might have chapter and verse numbers
+like `XIV`, '3A', '4.5', and in those cases these numbers are obviously not
+`int`s.
 
 **NB:** Sometimes a sentence or clause in a verse continue into the next verse.
 In those cases, this function will return a different results for
-`lastSlot=False`
-and
-`lastSlot=True`.
+`lastSlot=False` and `lastSlot=True`.
 
 ```python
 T.nodeFromSection(section, lang='en')
 ```
 
-Given a `section` specification, return the node of it.
-`section` is a tuple, consisting of a book name (in language `lang`), and
-a chapter number and a verse number (both as strings or number depending on the value type of
-the corresponding feature).
-The verse number may be left out, the result is then a chapter node.
-Both verse and chapter numbers may be left out, the result is then a book node.
-If all three are present, de result is a verse node.
+Given a `section` specification, return the node of it. `section` is a tuple,
+consisting of a book name (in language `lang`), and a chapter number and a verse
+number (both as strings or number depending on the value type of the
+corresponding feature). The verse number may be left out, the result is then a
+chapter node. Both verse and chapter numbers may be left out, the result is then
+a book node. If all three are present, de result is a verse node.
 
-## Text representation
+Text representation
+-------------------
 
-Text can be represented in multiple ways.
-We provide a number of formats with structured names.
+Text can be represented in multiple ways. We provide a number of formats with
+structured names.
 
 A format name is a string of keywords separated by `-`:
 
 *what*`-`*how*`-`*fullness*`-`*modifier*
 
-Currently, the following are defined (and most combinations of them supported as well).
-In order to see what formats exist for your data set, use
+Currently, the following are defined (and most combinations of them supported as
+well). In order to see what formats exist for your data set, use
 
 ```python
 T.formats
 ```
 
-Remember that the formats are defined in the `otext` grid config feature of your set,
-not by Text-Fabric.
+Remember that the formats are defined in the `otext` grid config feature of your
+set, not by Text-Fabric.
 
-keyword    | value   | meaning
------------|---------|--------------------------------------------------------------------------------------
-*what*     | `text`  | words as they belong to the text
-*what*     | `lex`   | lexemes of the words
-*how*      | `orig`  | in the original script (Hebrew, Greek, Syriac) (all Unicode)
-*how*      | `trans` | in (latin) transliteration
-*how*      | `phono` | in phonetic/phonological transcription
-*fullness* | `full`  | complete with accents and all diacritical marks
+keyword | value | meaning
+------- | ----- | -------
+*what* | `text` | words as they belong to the text
+*what* | `lex` | lexemes of the words
+*how* | `orig` | in the original script (Hebrew, Greek, Syriac) (all Unicode)
+*how* | `trans` | in (latin) transliteration
+*how* | `phono` | in phonetic/phonological transcription
+*fullness* | `full` | complete with accents and all diacritical marks
 *fullness* | `plain` | with accents and diacritical marks stripped, in Hebrew only the consonants are left
 *modifier* | `ketiv` | (Hebrew): where there is ketiv/qere, follow ketiv instead of qere (default);
- 
-The default format is `text-orig-full`, we assume that every TF dataset defines this format.
+
+The default format is `text-orig-full`, we assume that every TF dataset defines
+this format.
 
 Now we can define the functions that use these formats.
 
@@ -375,70 +413,78 @@ Now we can define the functions that use these formats.
 T.text(nodes, fmt=None)
 ```
 
-Gives the text that corresponds to the nodes, which can be an arbitrary iterable of nodes.
-No attempt will be made to sort the nodes, if you need order, it is better to order
-the nodes before you feed them to `text()`.
+Gives the text that corresponds to the nodes, which can be an arbitrary iterable
+of nodes. No attempt will be made to sort the nodes, if you need order, it is
+better to order the nodes before you feed them to `text()`.
 
-The format is given with `fmt`, with default `text-orig-full`.
-If the `fmt` cannot be found, the default is taken.
-If the default format is not defined in the dataset, the node numbers will be output instead.
+The format is given with `fmt`, with default `text-orig-full`. If the `fmt`
+cannot be found, the default is taken. If the default format is not defined in
+the dataset, the node numbers will be output instead.
 
 This function does not give error messages, because that could easily overwhelm
 the output stream, especially in a notebook.
 
-In most cases, the nodes fed to `T.text` are slots, and the formats are templates that use features
-that are defined for slots.
+In most cases, the nodes fed to `T.text` are slots, and the formats are
+templates that use features that are defined for slots.
 
-But nothing prevents you to define a format for non-slot nodes, and use features defined for a non-slot node type.
+But nothing prevents you to define a format for non-slot nodes, and use features
+defined for a non-slot node type.
 
-If, for example, your slot type is *glyph*, and you want a format that renders lexemes, which are not defined
-for glyphs but for words, you can just define a format in terms of word features.
+If, for example, your slot type is *glyph*, and you want a format that renders
+lexemes, which are not defined for glyphs but for words, you can just define a
+format in terms of word features.
 
-It is your responsibility to take care to use the formats for node types for which they make sense.
+It is your responsibility to take care to use the formats for node types for
+which they make sense.
 
-When defining formats in `otext.tf`, if you need a newline or tab in the format, specify it as `\n` and `\t`.
+When defining formats in `otext.tf`, if you need a newline or tab in the format,
+specify it as `\n` and `\t`.
 
-# Search
+Search
+======
 
-You can query for graph like structures in your data set.
-The structure you are interested in has to be written as a *search template*,
-offered to the `S`-api function `study()`, after which you can get the results.
+You can query for graph like structures in your data set. The structure you are
+interested in has to be written as a *search template*, offered to the `S`-api
+function `study()`, after which you can get the results.
 
-To get a gentle introduction in everything about search, 
-consult the
+To get a gentle introduction in everything about search, consult the
 [searchTutorial](https://github.com/Dans-labs/text-fabric/blob/master/docs/searchTutorial.ipynb)
 
-## Search command
+Search command
+--------------
 
 ```python
 S.search(searchTemplate, limit=None)
 ```
 
-Searches for combinations of nodes that together match the `searchTemplate`. 
-If `limit` is a number, it will fetch only that many results.
+Searches for combinations of nodes that together match the `searchTemplate`. If
+`limit` is a number, it will fetch only that many results.
 
-This method returns a *generator* which yields the results one by one.
-A result is a tuple of nodes, where each node corresponds to an *atom*-line in your
+This method returns a *generator* which yields the results one by one. A result
+is a tuple of nodes, where each node corresponds to an *atom*-line in your
 [search template](#search-template-reference).
 
-Searching is complex. The search template must be parsed, interpreted, and translated into a search plan.
-The following methods expose parts of the search process, and may provide you
-with useful information in case the search does not deliver what you expect.
+Searching is complex. The search template must be parsed, interpreted, and
+translated into a search plan. The following methods expose parts of the search
+process, and may provide you with useful information in case the search does not
+deliver what you expect.
 
-Hint: the method `S.showPlan()` below shows you at a glance the correspondence between
-the nodes in each result tuple and your search template.
+Hint: the method `S.showPlan()` below shows you at a glance the correspondence
+between the nodes in each result tuple and your search template.
 
-## Prepare for search
+Prepare for search
+------------------
 
 ```python
 S.study(searchTemplate, strategy=None, silent=False)
 ```
 
-Here you give your search template.
-It will be checked, studied, the search space will be narrowed down,
-and a plan for retrieving the results will be set up.
+Here you give your search template. It will be checked, studied, the search
+space will be narrowed down, and a plan for retrieving the results will be set
+up.
 
-For the meaning of the `strategy` parameter, see [search strategies](#search-strategies).
+For the meaning of the `strategy` parameter, see
+[search strategies](#search-strategies).
 
 If you want to suppress most of the output, say `silent=True`.
 
@@ -446,9 +492,11 @@ If you want to suppress most of the output, say `silent=True`.
 S.relationsLegend
 ```
 
-This is your help about the basic relations that you can use in your search template.
+This is your help about the basic relations that you can use in your search
+template.
 
-## Interpreting results
+Interpreting results
+--------------------
 
 ```python
 S.showPlan(details=False)
@@ -457,39 +505,43 @@ S.showPlan(details=False)
 Results are tuples of nodes and the plan shows which part of the tuple
 corresponds to which part of the search template.
 
-If you say `details=True`, 
-you also get an overview of the search space and
-a description of how the results will be retrieved.
+If you say `details=True`, you also get an overview of the search space and a
+description of how the results will be retrieved.
 
 This function is only meaningful after a `study()`.
 
-## Getting results
+Getting results
+---------------
 
-The methods `S.count()` and `S.fetch()` below must be called after a previous `S.search()` or `S.study()`.
+The methods `S.count()` and `S.fetch()` below must be called after a previous
+`S.search()` or `S.study()`.
 
-In contrast, the method `S.glean(r)` can be called for arbitrary tuples of nodes.
+In contrast, the method `S.glean(r)` can be called for arbitrary tuples of
+nodes.
 
 ```python
 S.count(progress=None, limit=None)
 ```
 
-Counts the results, up to a given `limit`, default 1000.
-Every `progress` number of results, it shows a progress message, default every 100.
+Counts the results, up to a given `limit`, default 1000. Every `progress` number
+of results, it shows a progress message, default every 100.
 
-Setting `limit` to 0 or a negative value means no limit: all results will be counted.
+Setting `limit` to 0 or a negative value means no limit: all results will be
+counted.
 
 Handy for exploring how fast the results are coming.
 
-##### Caution
+##### Caution #####
+
 > `len(S.results())` does not work!
 
 ```python
 S.fetch(limit=None)
 ```
 
-Finally, you can retrieve the results.
-The result of `fetch()` is not a list of all results, but a *generator*.
-It will retrieve results as long as they are requested and their are still results.
+Finally, you can retrieve the results. The result of `fetch()` is not a list of
+all results, but a *generator*. It will retrieve results as long as they are
+requested and their are still results.
 
 You typically fetch results by saying:
 
@@ -500,108 +552,127 @@ for r in S.results():
     do_something_else(r[1])
 ```
 
-Alternatively, you can set the `limit` parameter, to ask for just so many results.
-They will be fetched, and when they are all collected, returned as a tuple.
+Alternatively, you can set the `limit` parameter, to ask for just so many
+results. They will be fetched, and when they are all collected, returned as a
+tuple.
 
 ```python
 S.glean(r)
 ```
-Now a result is just tuples of nodes that correspond to your template, as indicated by `showPlan()`.
-Chances are that you find these numbers not very informative.
-But you can do awesome things with it, because they are the signposts to all information that the dataset
-has about the objects they stand for.
+
+Now a result is just tuples of nodes that correspond to your template, as
+indicated by `showPlan()`. Chances are that you find these numbers not very
+informative. But you can do awesome things with it, because they are the
+signposts to all information that the dataset has about the objects they stand
+for.
 
 The `glean()` function is here to just give you a first impression quickly.  
-Pass it a raw result `r`, and you get a string indicating where it occurs, and what words are associated
-with the results.
+Pass it a raw result `r`, and you get a string indicating where it occurs, and what
+words are associated with the results.
 
 ```python
 S.fetch(limit=10)
 ```
+
 is a handy way to see the first bunch of results.
 
-## Search template reference
+Search template reference
+-------------------------
 
-### General
+### General ###
+
 We have these kinds of lines in a template:
 
-* white-space lines (everywhere allowed, will be always ignored)
-* relation lines: **name operator name**.
-  Indents and spacing are ignored, but there must be space around the operator.
-* atom lines (simple): **indent name:otype features**. The indent is significant.
-  Indent is counted as the number of white space characters, where tabs count for just 1.
-  **Avoid tabs!**. The **name:** part is optional.
-* atom lines (with relation operator): **indent op name:otype features**. The relation operator
-  specifies an extra constraint between a preceding atom and this atom.
-  The preceding atom may be the parent, provided we are at its first child, or it it the preceding sibling.
-  You can leave out the name, otype and features.
-  In that case, the relation holds between the preceding atom and its parent.
-  The **name:** part is optional.
-* feature lines: **features**. Indent is not significant. Only allowed after an atom line or after
-  a feature line. 
-  Feature lines are continuations of the features of an atom, handy in those cases where the
-  features occupy a lot of space.
+*   white-space lines (everywhere allowed, will be always ignored)
+*   relation lines: **name operator name**. Indents and spacing are ignored, but
+    there must be space around the operator.
+*   atom lines (simple): **indent name:otype features**. The indent is
+    significant. Indent is counted as the number of white space characters, where
+    tabs count for just 1. **Avoid tabs!**. The **name:** part is optional.
+*   atom lines (with relation operator): **indent op name:otype features**. The
+    relation operator specifies an extra constraint between a preceding atom and
+    this atom. The preceding atom may be the parent, provided we are at its first
+    child, or it it the preceding sibling. You can leave out the name, otype and
+    features. In that case, the relation holds between the preceding atom and its
+    parent. The **name:** part is optional.
+*   feature lines: **features**. Indent is not significant. Only allowed after an
+    atom line or after a feature line. Feature lines are continuations of the
+    features of an atom, handy in those cases where the features occupy a lot of
+    space.
 
-### Feature lines
+### Feature lines ###
 
 A white-space separated list of *key*=*values*.
 
-* there may be no space around the `=`.
-* *key* must be a feature name that exists in the dataset.
-  If it references a feature that is not yet loaded, the feature will be loaded automatically.
-* *values* must be a `|` separated list of feature values, no quotes.
-  No spaces around the `|`.
-  If you need a space or `|` or `\\` in a value, escape it by a `\\`.
-  Escape tabs and newlines as `\\t` and `\\n`.
+*   there may be no space around the `=`.
+*   *key* must be a feature name that exists in the dataset. If it references a
+    feature that is not yet loaded, the feature will be loaded automatically.
+*   *values* must be a `|` separated list of feature values, no quotes. No spaces
+    around the `|`. If you need a space or `|` or `\\` in a value, escape it by a
+    `\\`. Escape tabs and newlines as `\\t` and `\\n`.
 
-### Operator lines
+### Operator lines ###
 
-#### Node comparison
-* `=`: is equal (meaning the same node, a clause and a verse that occupy the same slots are still unequal)
-* `#`: is unequal (meaning a different node, a clause and a verse that occupy the same slots are still unequal)
-* `<` `>`: before and after (in the *canonical ordering*)
+#### Node comparison ####
 
-#### Slot comparison
-* `==`: occupy the same slots (identical slot sets)
-* `&&`: overlap (the intersection of both slot sets is not empty)
-* `##`: occupy different slots (but they may overlap, the set of slots of the two are different as sets)
-* `||`: occupy disjoint slots (no slot occupied by the one is also occupied by the other)
-* `[[ ]]`: embeds and contains (slot set inclusion, in both directions)
-* `<<` `>>`: before and after (with respect to the slots occupied: left ends before right starts and vice versa)
-* `<:` `:>`: *adjacent* before and after (with respect to the slots occupied: left ends immediately before right starts and vice versa)
-* `=:` left and right start at the same slot
-* `:=` left and right end at the same slot
-* `::` left and right start and end at the same slot
+*   `=`: is equal (meaning the same node, a clause and a verse that occupy the
+    same slots are still unequal)
+*   `#`: is unequal (meaning a different node, a clause and a verse that occupy
+    the same slots are still unequal)
+*   `<` `>`: before and after (in the *canonical ordering*)
 
-#### Nearness comparison
-Some of the adjacency relations can actually be weakened.
-Instead of requiring that one slot is equal to an other slot, you can require that they are *k-near*,
-i.e. they are at most *k* apart.
-Here are the relationships where you can do that.
-Instead of typing the letter `k`, provide the actual number you want.
+#### Slot comparison ####
 
-* `<k:` `:k>`: `k`-*adjacent* before and after (with respect to the slots occupied: left ends `k`-near where right starts and vice versa)
-* `=k:` left and right start at `k`-near slots
-* `:k=` left and right end at `k`-near slots
-* `:k:` left and right start and end at `k`-near slots
+*   `==`: occupy the same slots (identical slot sets)
+*   `&&`: overlap (the intersection of both slot sets is not empty)
+*   `##`: occupy different slots (but they may overlap, the set of slots of the
+    two are different as sets)
+*   `||`: occupy disjoint slots (no slot occupied by the one is also occupied by
+    the other)
+*   `[[ ]]`: embeds and contains (slot set inclusion, in both directions)
+*   `<<` `>>`: before and after (with respect to the slots occupied: left ends
+    before right starts and vice versa)
+*   `<:` `:>`: *adjacent* before and after (with respect to the slots occupied:
+    left ends immediately before right starts and vice versa)
+*   `=:` left and right start at the same slot
+*   `:=` left and right end at the same slot
+*   `::` left and right start and end at the same slot
 
-#### Based on edge features
-* `-`*name*`>` `<`*name*`-`: connected by the edge feature *name*, in both directions
+#### Nearness comparison ####
 
-## Search strategies
+Some of the adjacency relations can actually be weakened. Instead of requiring
+that one slot is equal to an other slot, you can require that they are *k-near*,
+i.e. they are at most *k* apart. Here are the relationships where you can do
+that. Instead of typing the letter `k`, provide the actual number you want.
 
-Search is very much an experimental feature.
-I expect experiments with different search strategies.
-The search strategy is an implementation detail, but we bring it nevertheless to the surface.
+*   `<k:` `:k>`: `k`-*adjacent* before and after (with respect to the slots
+    occupied: left ends `k`-near where right starts and vice versa)
+*   `=k:` left and right start at `k`-near slots
+*   `:k=` left and right end at `k`-near slots
+*   `:k:` left and right start and end at `k`-near slots
 
-To see the names of the available strategies, just call `S.study('', strategy='x')` and you will
-get a list of options reported to choose from.
+#### Based on edge features ####
+
+*   `-`*name*`>` `<`*name*`-`: connected by the edge feature *name*, in both
+    directions
+
+Search strategies
+-----------------
+
+Search is very much an experimental feature. I expect experiments with different
+search strategies. The search strategy is an implementation detail, but we bring
+it nevertheless to the surface.
+
+To see the names of the available strategies, just call
+`S.study('', strategy='x')` and you will get a list of options reported to
+choose from.
 
 ```python
 S.strategies
 ```
 
-# Node features
+Node features
+=============
 
 ```python
 Fall()
@@ -613,9 +684,8 @@ Returns a sorted list of all usable, loaded feature names.
 F.feature.v(node)
 ```
 
-Get the value of a `feature` for `node`.
-The feature name can be used unquoted if it is a valid python identifier.
-If not, you should say:
+Get the value of a `feature` for `node`. The feature name can be used unquoted
+if it is a valid python identifier. If not, you should say:
 
 ```python
 Fs('feature').v(node)
@@ -627,30 +697,35 @@ This works for all feature names, so you can call features programmatically.
 F.feature.s(value)
 ```
 
-This is the other way to walk through nodes: it returns a generator of all nodes in the
-[canonical order](#sorting-nodes)
-that have the value `value` for the feature `feature`.
+This is the other way to walk through nodes: it returns a generator of all nodes
+in the [canonical order](#sorting-nodes) that have the value `value` for the
+feature `feature`.
 
 ```python
 F.feature.freqList()
 ```
 
-Inspect the values of `feature` and see how often they occur.
-The result is a list of pairs `(value, frequency)`, ordered by `frequency`, highest frequencies first.
+Inspect the values of `feature` and see how often they occur. The result is a
+list of pairs `(value, frequency)`, ordered by `frequency`, highest frequencies
+first.
 
-## Grid feature otype
+Grid feature otype
+------------------
 
 `otype` is a special node feature and has additional capabilities.
 
-* `F.otype.slotType` is the node type that can fill the slots (usually: `word`)
-* `F.otype.maxSlot` is the largest slot number
-* `F.otype.maxNode` is the largest node number
-* `F.otype.all` is a list of all *otypes* from big to small (from books through clauses to words)
-* `F.otype.sInterval(otype)` is like `F.otype.s(otype)`, but instead of returning you a range to iterate over,
-  it will give you the starting and ending nodes of `otype`.
-  This makes use of the fact that the data is so organized that all node types have single ranges of nodes as members.
+*   `F.otype.slotType` is the node type that can fill the slots (usually: `word`)
+*   `F.otype.maxSlot` is the largest slot number
+*   `F.otype.maxNode` is the largest node number
+*   `F.otype.all` is a list of all *otypes* from big to small (from books through
+    clauses to words)
+*   `F.otype.sInterval(otype)` is like `F.otype.s(otype)`, but instead of
+    returning you a range to iterate over, it will give you the starting and
+    ending nodes of `otype`. This makes use of the fact that the data is so
+    organized that all node types have single ranges of nodes as members.
 
-# Edge features
+Edge features
+=============
 
 ```python
 Eall()
@@ -662,12 +737,10 @@ Returns a sorted list of all usable, loaded edge names.
 E.feature.f(node)
 ```
 
-Get the nodes reached by edges **from** `node`.
-The result is an order tuple (again, in the
-[canonical order](#sorting-nodes)
-ordering).
-The members of the result are just nodes, if `feature` describes edges without values.
-Otherwise the members are pairs (tuples) of a node and a value.
+Get the nodes reached by edges **from** `node`. The result is an order tuple
+(again, in the [canonical order](#sorting-nodes) ordering). The members of the
+result are just nodes, if `feature` describes edges without values. Otherwise
+the members are pairs (tuples) of a node and a value.
 
 If there are no edges from `n`, the empty tuple is returned, rather than `None`.
 
@@ -677,22 +750,25 @@ E.feature.t(node)
 
 Same as `.f`, but now you get the nodes that are **to** `node`.
 
-Again, `Es('feature')` is the same as `E.feature`, but works also if `feature` is not a valid python
-identifier.
+Again, `Es('feature')` is the same as `E.feature`, but works also if `feature`
+is not a valid python identifier.
 
-## Grid feature oslots
+Grid feature oslots
+-------------------
 
-`oslots` is a special edge feature and is mainly used to construct other parts of the API.
-It has less capabilities, and you will rarely need it.
-It does not have `.f` and `.t` methods, but an `.s` method instead.
+`oslots` is a special edge feature and is mainly used to construct other parts
+of the API. It has less capabilities, and you will rarely need it. It does not
+have `.f` and `.t` methods, but an `.s` method instead.
 
 ```python
 E.oslots.s(node)
 ```
 
-Gives the sorted list of slot numbers linked to `node`, or put otherwise: the slots that *support* node.
+Gives the sorted list of slot numbers linked to `node`, or put otherwise: the
+slots that *support* node.
 
-# Messaging
+Messaging
+=========
 
 Error and informational messages can be issued, with a time indication.
 
@@ -702,173 +778,194 @@ error(msg, tm=True, nl=True)
 indent(level=None, reset=False)
 ```
 
-`info()` sends the message to standard output, `error()` to standard error.
-In a Jupyter notebook, the standard error is displayed with a reddish background colour.
+`info()` sends the message to standard output, `error()` to standard error. In a
+Jupyter notebook, the standard error is displayed with a reddish background
+colour.
 
 If you want to suppress the time info, say `tm=False`.
 
 If you want to suppress the newline at the end, say `nl=False`.
 
-`indent()`
-You can indicate a level, which must be an integer.
-Subsequent `info()` and `error()` will display their messages with an indent.
-Timers at different levels are independent of each other. 
-If `reset`, the elapsed time to 0 at this level will be set to 0. 
+`indent()` You can indicate a level, which must be an integer. Subsequent
+`info()` and `error()` will display their messages with an indent. Timers at
+different levels are independent of each other. If `reset`, the elapsed time to
+0 at this level will be set to 0.
 
-# Saving features
+Saving features
+===============
 
 ```python
 TF.save(nodeFeatures={}, edgeFeatures={}, metaData={}, module=None)
 ```
 
-Saves all features specified in `nodeFeatures` and `edgeFeatures`.
-These parameters are dictionaries, mapping a feature name to its data.
+Saves all features specified in `nodeFeatures` and `edgeFeatures`. These
+parameters are dictionaries, mapping a feature name to its data.
 
-The data of a node feature is a dictionary with nodes as keys (integers!)
-and strings or numbers as (feature) values.
+The data of a node feature is a dictionary with nodes as keys (integers!) and
+strings or numbers as (feature) values.
 
-The data of an edge feature is a dictionary with nodes as keys, and sets or dictionaries as values.
-These sets should be sets of nodes (integers!),
-and these dictionaries should have nodes as keys and strings or numbers as values.
+The data of an edge feature is a dictionary with nodes as keys, and sets or
+dictionaries as values. These sets should be sets of nodes (integers!), and
+these dictionaries should have nodes as keys and strings or numbers as values.
 
-The type of the values should conform to `@valueType` (`int` or `str`),
-which must be stated in the metadata.
+The type of the values should conform to `@valueType` (`int` or `str`), which
+must be stated in the metadata.
 
-If you save an edge feature, and there are values in that edge feature, you have to say so,
-by specifying `edgeValues = True` in the metadata for that feature.
+If you save an edge feature, and there are values in that edge feature, you have
+to say so, by specifying `edgeValues = True` in the metadata for that feature.
 
-Every feature will receive metadata from `metaData`, which is a dictionary mapping a feature name to its metadata.
-`metaData` may also contain fields under the empty name. 
-These fields will be added to all features in `nodeFeatures` and `edgeFeatures`.
+Every feature will receive metadata from `metaData`, which is a dictionary
+mapping a feature name to its metadata. `metaData` may also contain fields under
+the empty name. These fields will be added to all features in `nodeFeatures` and
+`edgeFeatures`.
 
-If you need to write *config* features, which are metadata-only features,
-just add the metadata under a name that is not a key in `nodeFeatures` nor in `edgeFeatures`.
-These fields will be written into a separate feature of that name, with no data associated. 
+If you need to write *config* features, which are metadata-only features, just
+add the metadata under a name that is not a key in `nodeFeatures` nor in
+`edgeFeatures`. These fields will be written into a separate feature of that
+name, with no data associated.
 
-It is this easy to export new data as features: build the (meta)data, feed it to `TF.save()` and there you go.
+It is this easy to export new data as features: build the (meta)data, feed it to
+`TF.save()` and there you go.
 
-## Save location
+Save location
+-------------
 
-The (meta)data will be written to the very last module in the list of locations that you specified when calling
-`Fabric()` or to what you passed as `module` in the same location.
-If that module does not exist, it will be created in the last `location`.
-If both `locations` and `modules` are empty, writing will take place in the current directory.
+The (meta)data will be written to the very last module in the list of locations
+that you specified when calling `Fabric()` or to what you passed as `module` in
+the same location. If that module does not exist, it will be created in the last
+`location`. If both `locations` and `modules` are empty, writing will take place
+in the current directory.
 
-## Clearing the cache
+Clearing the cache
+------------------
 
 ```python
 TF.clearCache()
 ```
 
-Text-Fabric precomputes data for you, so that it can be loaded faster.
-If the original data is updated, Text-Fabric detects it, and will recompute that data.
+Text-Fabric precomputes data for you, so that it can be loaded faster. If the
+original data is updated, Text-Fabric detects it, and will recompute that data.
 
-But there are cases, when the algorithms of Text-Fabric have changed, without any changes in the data,
-where you might want to clear the cache of precomputed results.
+But there are cases, when the algorithms of Text-Fabric have changed, without
+any changes in the data, where you might want to clear the cache of precomputed
+results.
 
-Calling this function just does it, and it is equivalent with manually removing all `.tfx` files inside
-the hidden `.tf` directory inside your dataset.
+Calling this function just does it, and it is equivalent with manually removing
+all `.tfx` files inside the hidden `.tf` directory inside your dataset.
 
 It is not needed to execute a `TF.load()` first.
 
-# MQL
-You can interchange with MQL data.
-Text-Fabric can read and write MQL dumps.
-An MQL dump is a text file, like an SQL dump.
-It contains the instructions to create and fill a complete database.
+MQL
+===
 
-## MQL export
+You can interchange with MQL data. Text-Fabric can read and write MQL dumps. An
+MQL dump is a text file, like an SQL dump. It contains the instructions to
+create and fill a complete database.
+
+MQL export
+----------
+
 You can export a complete dataset into single MQL database:
 
 ```python
 TF.exportMQL(dbName, dirName)
 ```
 
-The resulting MQL database has the following properties with respect to the Text-Fabric dataset it comes from:
+The resulting MQL database has the following properties with respect to the
+Text-Fabric dataset it comes from:
 
-* the TF *slots* correspond exactly with the MQL *monads* and have the same numbers;
-  provided the monad numbers in the MQL dump are consecutive.
-  In MQL this is not obligatory. Even if there gaps in the monads sequence, we will 
-  fill the holes during conversion, so the slots are tightly consecutive;
-* the TF *nodes* correspond exactly with the MQL *objects* and have the same numbers
+*   the TF *slots* correspond exactly with the MQL *monads* and have the same
+    numbers; provided the monad numbers in the MQL dump are consecutive. In MQL
+    this is not obligatory. Even if there gaps in the monads sequence, we will
+    fill the holes during conversion, so the slots are tightly consecutive;
+*   the TF *nodes* correspond exactly with the MQL *objects* and have the same
+    numbers
 
-MQL names for databases, object types and features must be valid C identifiers (yes, the computer language C).
-The requirements are:
+MQL names for databases, object types and features must be valid C identifiers
+(yes, the computer language C). The requirements are:
 
-* start with a letter (ASCII, upper-case or lower-case)
-* follow by any sequence of ASCII upper/lower-case letters or digits or underscores (`_`)
-* avoid being a reserved word in the C language
+*   start with a letter (ASCII, upper-case or lower-case)
+*   follow by any sequence of ASCII upper/lower-case letters or digits or
+    underscores (`_`)
+*   avoid being a reserved word in the C language
 
-So, we have to change names coming from TF if they are invalid in MQL.
-We do that by replacing illegal characters by `_`, and, if the result does not start with a letter,
-we prepend an `x`.
-We do not check whether the name is a reserved C word.
+So, we have to change names coming from TF if they are invalid in MQL. We do
+that by replacing illegal characters by `_`, and, if the result does not start
+with a letter, we prepend an `x`. We do not check whether the name is a reserved
+C word.
 
 With these provisos:
 
-* the given `dbName` correspond to the MQL *database name*
-* the TF *otypes* correspond to the MQL *objects*
-* the TF *features* correspond to the MQL *features*
+*   the given `dbName` correspond to the MQL *database name*
+*   the TF *otypes* correspond to the MQL *objects*
+*   the TF *features* correspond to the MQL *features*
 
-## Node features in MQL
-The values of TF features are of two types, `int` and `str`, and they translate to corresponding MQL types
-`integer` and `string`.
-The actual values do not undergo any transformation.
+Node features in MQL
+--------------------
+
+The values of TF features are of two types, `int` and `str`, and they translate
+to corresponding MQL types `integer` and `string`. The actual values do not
+undergo any transformation.
 
 That means that in queries, you use quotes if the feature is a string feature.
 Only if the feature is a number feature, you may omit the quotes:
 
-```
-[word sp='verb']
-[verse chapter=1 and verse=1]
-```
+    [word sp='verb']
+    [verse chapter=1 and verse=1]
 
-### Enumeration types
-It is attractive to use eumeration types for the values of a feature, where ever possible,
-because then you can query those features in MQL with `IN` and without quotes:
+### Enumeration types ###
 
-```
-[chapter book IN (Genesis, Exodus)]
-```
+It is attractive to use eumeration types for the values of a feature, where ever
+possible, because then you can query those features in MQL with `IN` and without
+quotes:
+
+    [chapter book IN (Genesis, Exodus)]
+
 We will generate enumerations for eligible features.
 
-Integer values can already be queried like this, even if they are not part of an enumeration.
-So we restrict ourselves to node features with string values.
-We put the following extra restrictions:
-* the number of distinct values is less than 1000
-* all values must be legal C names, in practice: starting with a letter,
-  followed by letters, digits, or `_`. The letters can only be plain ASCII letters,
-  uppercase and lowercase.
+Integer values can already be queried like this, even if they are not part of an
+enumeration. So we restrict ourselves to node features with string values. We
+put the following extra restrictions:
+
+*   the number of distinct values is less than 1000
+*   all values must be legal C names, in practice: starting with a letter,
+    followed by letters, digits, or `_`. The letters can only be plain ASCII
+    letters, uppercase and lowercase.
 
 Features that comply with these restrictions will get an enumeration type.
 
 Currently, we provide no ways to configure this in more detail.
 
-## Edge features in MQL
-**NB: We ignore the values on edge features.**
-There is no place for them in Emdros.
-There is only one concept of feature in MQL: object features, so node features.
-But TF edges without values can be seen as node features: nodes are mapped onto sets of nodes to which the edges go.
-And that notion is supported by Emdros.
+Edge features in MQL
+--------------------
 
-So, TF edge features are translated into MQL features of type `LIST OF id_d`, i.e. lists of object identifiers.
+**NB: We ignore the values on edge features.** There is no place for them in
+Emdros. There is only one concept of feature in MQL: object features, so node
+features. But TF edges without values can be seen as node features: nodes are
+mapped onto sets of nodes to which the edges go. And that notion is supported by
+Emdros.
 
-## Export location
-The exported file will be written to `dirName/dbName.mql`.
-If `dirName` starts with `~`, the `~` will be expanded to your home directory.
-Likewise, `..` will be expanded to the parent of the current directory, and `.` to the current directory, 
-both only at the start of `dirName`.
+So, TF edge features are translated into MQL features of type `LIST OF id_d`,
+i.e. lists of object identifiers.
+
+Export location
+---------------
+
+The exported file will be written to `dirName/dbName.mql`. If `dirName` starts
+with `~`, the `~` will be expanded to your home directory. Likewise, `..` will
+be expanded to the parent of the current directory, and `.` to the current
+directory, both only at the start of `dirName`.
 
 **NB:** The MQL export is usually quite massive (500 MB for the Hebrew Bible).
 It can be compressed greatly, especially by the program `bzip2`.
 
-If you try to import an MQL file in Emdros, and there exists already a file or directory with the same
-name as the MQL database, your import will fail spectacularly. 
-So do not do that.
-A good way to prevent it is:
+If you try to import an MQL file in Emdros, and there exists already a file or
+directory with the same name as the MQL database, your import will fail
+spectacularly. So do not do that. A good way to prevent it is:
 
-* export the MQL to outside your `text-fabric-data` directory, e.g. to `~/Downloads`;
-* before importing the MQL file, delete the previous copy;
+*   export the MQL to outside your `text-fabric-data` directory, e.g. to
+    `~/Downloads`;
+*   before importing the MQL file, delete the previous copy;
 
 So:
 
@@ -877,24 +974,27 @@ cd ~/Downloads
 rm dataset ; mql -b 3 < dataset.mql
 ```
 
-## MQL import
+MQL import
+----------
+
 You can convert an MQL database dump to a text-fabric dataset.
 
 ```python
 TF.importMQL(mqlFile, slotType=None, otext=None, meta=None)
 ```
 
-It is recommended to call this `importMQL` on a TF instance called with `locations=`targetDir` and
-`modules=['']`. 
-Then the resulting features will be written in the `targetDir`.
+It is recommended to call this `importMQL` on a TF instance called with
+`locations=`targetDir`and`modules=['']`. Then the resulting features will be written in the`targetDir\`.
 
-In fact, the rules are exactly the same as for `TF.save()`, see [Saving features](#Saving features).
+In fact, the rules are exactly the same as for `TF.save()`, see [Saving
+features]\(#Saving features).
 
-You have to tell which object type in the MQL file acts as the slot type, because TF cannot see that on its
-own.
+You have to tell which object type in the MQL file acts as the slot type,
+because TF cannot see that on its own.
 
-You can pass the information about sections and text formats as the parameter `otext`.
-This info will end up in the `otext.tf` feature. Pass it as a dictionary of keys and values, like so:
+You can pass the information about sections and text formats as the parameter
+`otext`. This info will end up in the `otext.tf` feature. Pass it as a
+dictionary of keys and values, like so:
 
 ```python
 otext = {
@@ -903,8 +1003,8 @@ otext = {
 }
 ```
 
-Likewise, you can add a dictionary of keys and values that will added to the metadata of all features.
-Handy to add provenance data here:
+Likewise, you can add a dictionary of keys and values that will added to the
+metadata of all features. Handy to add provenance data here:
 
 ```python
 meta = dict(
@@ -914,22 +1014,25 @@ meta = dict(
 )
 ```
 
-# Computed data
+Computed data
+=============
 
-In order to make the API work, Text-Fabric prepares some data and saves it in quick-load format.
-Most of this data are the features, but there is some extra data needed for the
-special functions of the GRID features and the L-API.
+In order to make the API work, Text-Fabric prepares some data and saves it in
+quick-load format. Most of this data are the features, but there is some extra
+data needed for the special functions of the GRID features and the L-API.
 
 Normally, you do not use this data, but since it is there, it might be valuable,
 so we have made it accessible in the `C`-api, which we document here.
 
-## Levels
+Levels
+------
 
-All object types have a level, defined by the average amount of slots object of that type usually
-occupy.
-The bigger the average object, the lower the levels. Books have the lowest level, words the highest level.
+All object types have a level, defined by the average amount of slots object of
+that type usually occupy. The bigger the average object, the lower the levels.
+Books have the lowest level, words the highest level.
 
-`C.levels.data` is a sorted list of object types plus basic information about them.
+`C.levels.data` is a sorted list of object types plus basic information about
+them.
 
 Each entry in the list has the shape
 
@@ -937,73 +1040,79 @@ Each entry in the list has the shape
     (otype, averageSlots, minNode, maxNode)
 ```
 
-where `otype` is the name of the node type, `averageSlots` the average size of objects in this type,
-measured in slots (usually words).
-`minNode` is the first node of this type, `maxNode` the last, and the nodes of this
-node type are exactly the nodes between these two values (including).
+where `otype` is the name of the node type, `averageSlots` the average size of
+objects in this type, measured in slots (usually words). `minNode` is the first
+node of this type, `maxNode` the last, and the nodes of this node type are
+exactly the nodes between these two values (including).
 
-## Order
+Order
+-----
 
-Order all nodes in the [canonical ordering](#sorting-nodes) is quite a bit of work,
-and we need this ordering all the time. 
+Order all nodes in the [canonical ordering](#sorting-nodes) is quite a bit of
+work, and we need this ordering all the time.
 
-`C.order.data` is an **array** of all nodes in the correct order.
-This is the order in which `N()` traverses all nodes.
+`C.order.data` is an **array** of all nodes in the correct order. This is the
+order in which `N()` traverses all nodes.
 
-## Rank
+Rank
+----
 
-I we want to order a set of nodes in the canonical ordering, we need to know which position
-each node takes in the canonical order, in other words, at what index we find it in the
-[`C.order.data`](#order) array.
+I we want to order a set of nodes in the canonical ordering, we need to know
+which position each node takes in the canonical order, in other words, at what
+index we find it in the [`C.order.data`](#order) array.
 
-`C.rank.data` is an **array** of all indices of all nodes in the canonical order array.
-It can be viewed as its inverse. 
+`C.rank.data` is an **array** of all indices of all nodes in the canonical order
+array. It can be viewed as its inverse.
 
-## Level Up and Down
+Level Up and Down
+-----------------
 
-`C.levUp.data` and `C.levDown.data` feed the `L.d()` and `L.u()` functions.
-They consist of a fair amount of megabytes, so they are heavily optimized.
-It is not advisable to use them directly, it is far better to use the `L` functions.
+`C.levUp.data` and `C.levDown.data` feed the `L.d()` and `L.u()` functions. They
+consist of a fair amount of megabytes, so they are heavily optimized. It is not
+advisable to use them directly, it is far better to use the `L` functions.
 
-Only when every bit of performance waste has to be squeezed out, this raw data might be a deal.
+Only when every bit of performance waste has to be squeezed out, this raw data
+might be a deal.
 
-## Boundary
+Boundary
+--------
 
-`C.boundary.data` feeds the `L.n()` and `L.p()` functions.
-It is a tuple consisting of `firstSlots` and `lastSlots`.
-They are indexes for the first slot and last slot of nodes.
-For each slot, `firstSlot` gives all nodes (except slots) that start at that slot, 
-and `lastSlot` gives all nodes (except slots) that end at that slot.
-Both `firstSlot` and `lastSlot` are tuples, and the information for node `n`
-can be found at position `n-MaxSlot-1`.
+`C.boundary.data` feeds the `L.n()` and `L.p()` functions. It is a tuple
+consisting of `firstSlots` and `lastSlots`. They are indexes for the first slot
+and last slot of nodes. For each slot, `firstSlot` gives all nodes (except
+slots) that start at that slot, and `lastSlot` gives all nodes (except slots)
+that end at that slot. Both `firstSlot` and `lastSlot` are tuples, and the
+information for node `n` can be found at position `n-MaxSlot-1`.
 
-## Sections
+Sections
+--------
 
-The `T`-api is good in mapping nodes unto sections, such as books, chapters, verses and back.
-It knows how many chapters each book has, and how many verses each chapter.
+The `T`-api is good in mapping nodes unto sections, such as books, chapters,
+verses and back. It knows how many chapters each book has, and how many verses
+each chapter.
 
-The `T` api is meant to make your life easier when you have to find passage labels by nodes
-or vice versa. 
-That is why you probably never need to consult the underlying data.
-But you can!
-That data is stored in 
+The `T` api is meant to make your life easier when you have to find passage
+labels by nodes or vice versa. That is why you probably never need to consult
+the underlying data. But you can! That data is stored in
 
 `C.sections.data`
 
-Let us assume for the sake of clarity, that the node type of section level 1 is `book`,
-that of level 2 is `chapter`, and that of level 3 is `verse`.
-And suppose that we have features, named `bookHeading`, `chapterHeading`, and `verseHeading` that
-give the names or numbers of these.
+Let us assume for the sake of clarity, that the node type of section level 1 is
+`book`, that of level 2 is `chapter`, and that of level 3 is `verse`. And
+suppose that we have features, named `bookHeading`, `chapterHeading`, and
+`verseHeading` that give the names or numbers of these.
 
-Then `C.section.data` is a tuple of two mappings , let us call them `chapters` and `verses`.
+Then `C.section.data` is a tuple of two mappings , let us call them `chapters`
+and `verses`.
 
-`chapters` is a mapping, keyed by `book` **nodes**, and the values are mappings themselves,
-keyed by chapter **headings**, and valued by the corresponding chapter **node**.
+`chapters` is a mapping, keyed by `book` **nodes**, and the values are mappings
+themselves, keyed by chapter **headings**, and valued by the corresponding
+chapter **node**.
 
-`verses` is a mapping, keyed by `book` **nodes**, and the values are mappings themselves,
-keyed by chapter **headings**, and valued by mappings, keyed by verse **headings** and
-valued by the corresponding verse **node**.
+`verses` is a mapping, keyed by `book` **nodes**, and the values are mappings
+themselves, keyed by chapter **headings**, and valued by mappings, keyed by
+verse **headings** and valued by the corresponding verse **node**.
 
----
-[Previous](Optimizations) -
-[Next](Roadmap)
+* * *
+
+[Previous](Optimizations) - [Next](Roadmap)
