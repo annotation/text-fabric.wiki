@@ -330,7 +330,7 @@ That will be explained further in a document that I'll love to write during Xmas
 
 ## New
 
-[`F.otype.sInterval()`](Api#grid-feature-otype)
+[`F.otype.sInterval()`](Api#warp-feature-otype)
 
 # 1.2.6
 

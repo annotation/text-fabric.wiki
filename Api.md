@@ -26,7 +26,7 @@ other module of your choice.
 
 If modules contain features with a name starting with `otext@`, then the format
 definitions in these features will be added to the format definitions in the
-regular `otext` feature (which is a GRID feature). In this way, modules that
+regular `otext` feature (which is a WARP feature). In this way, modules that
 define new features for text representation, also can add new formats to the
 Text-API.
 
@@ -273,7 +273,7 @@ There are several things to accomplish here, such as
 *   handle multilingual book names;
 *   switch between various text representations.
 
-The details of the Text API are dependent on the *grid* feature `otext`, which
+The details of the Text API are dependent on the *warp* feature `otext`, which
 is a config feature. It defines the main section levels (usually `book`,
 `chapter`, `verse`). It loads the features it needs (so you do not have to
 specify those features, unless you want to use them via `F`). And finally, it
@@ -394,7 +394,7 @@ well). In order to see what formats exist for your data set, use
 T.formats
 ```
 
-Remember that the formats are defined in the `otext` grid config feature of your
+Remember that the formats are defined in the `otext` warp config feature of your
 set, not by Text-Fabric.
 
 keyword | value | meaning
@@ -713,7 +713,7 @@ Inspect the values of `feature` and see how often they occur. The result is a
 list of pairs `(value, frequency)`, ordered by `frequency`, highest frequencies
 first.
 
-Grid feature otype
+Warp feature otype
 ------------------
 
 `otype` is a special node feature and has additional capabilities.
@@ -757,7 +757,7 @@ Same as `.f`, but now you get the nodes that are **to** `node`.
 Again, `Es('feature')` is the same as `E.feature`, but works also if `feature`
 is not a valid python identifier.
 
-Grid feature oslots
+Warp feature oslots
 -------------------
 
 `oslots` is a special edge feature and is mainly used to construct other parts
@@ -1023,7 +1023,7 @@ Computed data
 
 In order to make the API work, Text-Fabric prepares some data and saves it in
 quick-load format. Most of this data are the features, but there is some extra
-data needed for the special functions of the GRID features and the L-API.
+data needed for the special functions of the WARP features and the L-API.
 
 Normally, you do not use this data, but since it is there, it might be valuable,
 so we have made it accessible in the `C`-api, which we document here.
