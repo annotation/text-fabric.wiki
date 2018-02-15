@@ -11,6 +11,31 @@
 [searchTutorial](/Dans-labs/text-fabric/blob/master/docs/searchTutorial.ipynb)
 **after each major update**
 
+# 3.1.4
+2018-02-15
+
+Small fix in the Text API.
+If your data set does not have language dependent features, for 
+section level 1 headings, such as `book@en`, `book@sw`, the Text API
+will not break, and the plain `book` feature will be taken always.
+
+We also reformatted all code with a pep8 code formatter.
+
+# 3.1.3
+
+2018-01-29
+
+Small adaptions in conversion from MQL to TF,
+it can now also convert the MQL coming from CALAP dataset (Syriac).
+
+# 3.1.2
+
+2018-01-27
+
+Nothing changed, only the names of some variables and the text of some messages.
+The terminology has been maed more consistent with the fabric metaphor,
+in particular, *grid* has been replaced by *warp*.
+
 # 3.1.1
 
 2017-10-21
