@@ -356,6 +356,9 @@ node, which is the first or last slot belonging `n`, dependent on `lastSlot`.
 The result is a tuple, consisting of the book name (in language `lang`), the
 chapter number, and the verse number.
 
+**NB:** Nodes that lie outside any book, chapter, verse
+will get a `None` in the corresponding members of the returned tuple.
+
 **NB** Chapter and verse numbers will be considered to be strings or integers,
 depending on whether your dataset has declared the corresponding feature type as
 `str` or as `int`. Conceivably, other works might have chapter and verse numbers

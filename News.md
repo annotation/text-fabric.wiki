@@ -11,6 +11,12 @@
 [searchTutorial](/Dans-labs/text-fabric/blob/master/docs/searchTutorial.ipynb)
 **after each major update**
 
+# 3.1.5
+2018-02-15
+
+Fixed a small problem in `sectionFromNode(n)` when `n` is a node
+within a primary section but outside secundary/tertiary sections.
+
 # 3.1.4
 2018-02-15
 
