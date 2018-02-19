@@ -1,155 +1,185 @@
 <a name="top">
 
-[Previous](Home) -
-[Next](Data-Model)
+[Previous](Home) - [Next](Data-Model)
 
----
+* * *
 
 **walk through the**
-[tutorial](/Dans-labs/text-fabric/blob/master/docs/tutorial.ipynb)
-**and**
+[tutorial](/Dans-labs/text-fabric/blob/master/docs/tutorial.ipynb) **and**
 [searchTutorial](/Dans-labs/text-fabric/blob/master/docs/searchTutorial.ipynb)
 **after each major update**
 
-# 3.1.5
+3.2
+===
+
+2018-02-19
+
+**API change** Previously, the functions `L.d()` and `L.u()` took rank into
+account. In the Hebrew Bible, that means that `L.d(sentence)` will not return a
+verse, even if the verse is contained in the sentence.
+
+This might be handy for sentences and verses, but in general this behaviour
+causes problems. It also disturbs the expectiation that with these functions you
+get *all* embedders and embeddees.
+
+So we have lifted this restriction. Still, the results of the `L` functions have
+an ordering that takes into account the levels of the returned nodes.
+
+**Enhancement** Previously, Text-Fabric determined the levels of node types
+automatically, based on the average slot-size of nodes within the node types. So
+books get a lower level than chapters than verses than phrases, etc.
+
+However, working with cuneiform tablets revealed that containing node types may
+have a smaller average size than contained node types. This happens when a
+container type only contains small instances of the contained type and not the
+bigger ones.
+
+Now you can override the computation by text-fabric by means of a key-value in
+the *otext* feature. See the [api](Api#levels-of-node-types).
+
+3.1.5
+=====
+
 2018-02-15
 
-Fixed a small problem in `sectionFromNode(n)` when `n` is a node
-within a primary section but outside secundary/tertiary sections.
+Fixed a small problem in `sectionFromNode(n)` when `n` is a node within a
+primary section but outside secundary/tertiary sections.
 
-# 3.1.4
+3.1.4
+=====
+
 2018-02-15
 
-Small fix in the Text API.
-If your data set does not have language dependent features, for 
-section level 1 headings, such as `book@en`, `book@sw`, the Text API
-will not break, and the plain `book` feature will be taken always.
+Small fix in the Text API. If your data set does not have language dependent
+features, for section level 1 headings, such as `book@en`, `book@sw`, the Text
+API will not break, and the plain `book` feature will be taken always.
 
 We also reformatted all code with a pep8 code formatter.
 
-# 3.1.3
+3.1.3
+=====
 
 2018-01-29
 
-Small adaptions in conversion from MQL to TF,
-it can now also convert the MQL coming from CALAP dataset (Syriac).
+Small adaptions in conversion from MQL to TF, it can now also convert the MQL
+coming from CALAP dataset (Syriac).
 
-# 3.1.2
+3.1.2
+=====
 
 2018-01-27
 
 Nothing changed, only the names of some variables and the text of some messages.
-The terminology has been maed more consistent with the fabric metaphor,
-in particular, *grid* has been replaced by *warp*.
+The terminology has been maed more consistent with the fabric metaphor, in
+particular, *grid* has been replaced by *warp*.
 
-# 3.1.1
+3.1.1
+=====
 
 2017-10-21
 
-The `exportMQL()` function now generates one single enumeration type
-that serves for all enum features.
-That makes it possible to compare values of different enum features with
-each other, such as `ps` and `prs_ps`.
+The `exportMQL()` function now generates one single enumeration type that serves
+for all enum features. That makes it possible to compare values of different
+enum features with each other, such as `ps` and `prs_ps`.
 
-# 3.1
+3.1
+===
 
 2017-10-20
 
-The `exportMQL()` function now generates enumeration types for features,
-if certain conditions are fulfilled.
-That makes it possible to query those features with the `IN` relationship of MQL,
-like `[chapter book IN (Genesis, Exodus)]`.
+The `exportMQL()` function now generates enumeration types for features, if
+certain conditions are fulfilled. That makes it possible to query those features
+with the `IN` relationship of MQL, like `[chapter book IN (Genesis, Exodus)]`.
 
-# 3.0.8
+3.0.8
+=====
 
 2017-10-07
 
 When reading edges with values, also the edges without a value are taken in.
 
-# 3.0.7
+3.0.7
+=====
 
 2017-10-07
 
-Edges with edge values did not allow for the absence of values.
-Now they do.
+Edges with edge values did not allow for the absence of values. Now they do.
 
-# 3.0.6
-
-2017-10-05
-
-A major tweak in the [importMQL()](Api#mql-import) function so that it can handle
-gaps in the monad sequence.
-The issue arose when converting MQL for
-version 3 of the
-[BHSA](https://github.com/ETCBC/bhsa).
-In that version there are somewhat arbitrary gaps in the monad sequence between the books
-of the Hebrew Bible.
-I transform a gapped sequence of monads into a continuous sequence of slots.
-
-# 3.0.5
+3.0.6
+=====
 
 2017-10-05
 
-Another little tweak in the [importMQL()](Api#mql-import) function so that it can handle
-more patterns in the MQL dump file.
-The issue arose when converting MQL for
-version 3 of the
-[BHSA](https://github.com/ETCBC/bhsa).
+A major tweak in the [importMQL()](Api#mql-import) function so that it can
+handle gaps in the monad sequence. The issue arose when converting MQL for
+version 3 of the [BHSA](https://github.com/ETCBC/bhsa). In that version there
+are somewhat arbitrary gaps in the monad sequence between the books of the
+Hebrew Bible. I transform a gapped sequence of monads into a continuous sequence
+of slots.
 
-# 3.0.4
+3.0.5
+=====
+
+2017-10-05
+
+Another little tweak in the [importMQL()](Api#mql-import) function so that it
+can handle more patterns in the MQL dump file. The issue arose when converting
+MQL for version 3 of the [BHSA](https://github.com/ETCBC/bhsa).
+
+3.0.4
+=====
 
 2017-10-04
 
 Little tweak in the [importMQL()](Api#mql-import) function so that it can handle
-more patterns in the MQL dump file.
-The issue arose when converting MQL for
-[extrabiblical](https://github.com/ETCBC/extrabiblical)
-material.
+more patterns in the MQL dump file. The issue arose when converting MQL for
+[extrabiblical](https://github.com/ETCBC/extrabiblical) material.
 
-# 3.0.2, 3.0.3
+3.0.2, 3.0.3
+============
 
 2017-10-03
 
-No changes, only an update of the package metadata, to reflect that
-Text-Fabric has moved from
-[ETCBC](https://github.com/ETCBC)
-to
+No changes, only an update of the package metadata, to reflect that Text-Fabric
+has moved from [ETCBC](https://github.com/ETCBC) to
 [Dans-labs](https://github.com/Dans-labs).
 
-# 3.0.1
+3.0.1
+=====
 
 2017-10-02
 
 Bug fix in reading edge features with values.
 
-# 3.0.0
+3.0.0
+=====
 
 2017-10-02
 
-MQL! You can now convert MQL data into a TF dataset: [importMQL()](Api#mql-import).
-We had already [exportMQL()](Api#mql-export).
+MQL! You can now convert MQL data into a TF dataset:
+[importMQL()](Api#mql-import). We had already [exportMQL()](Api#mql-export).
 
-The consequence is that we can operate with much agility between the worlds of MQL and TF.
+The consequence is that we can operate with much agility between the worlds of
+MQL and TF.
 
 We can start with source data in MQL, convert it to TF, combine it with other TF
-data sources, compute additional stuff and add it, and then finally export it 
-as enriched MQL, so that the enriched data can be queried by MQL.
+data sources, compute additional stuff and add it, and then finally export it as
+enriched MQL, so that the enriched data can be queried by MQL.
 
-# 2.3.15
+2.3.15
+======
 
 2017-09-29
 
 Completion: TF defines the concept of
-[edges](https://github.com/Dans-labs/text-fabric/wiki/Api#edge-features)
-that carry a value.
-But so far we have not used them.
-It turned out that it was impossible to let TF know that an edge carries values,
-when
-[saving](https://github.com/Dans-labs/text-fabric/wiki/Api#saving-features)
-data as a new feature.
-Now it is possible.
+[edges](https://github.com/Dans-labs/text-fabric/wiki/Api#edge-features) that
+carry a value. But so far we have not used them. It turned out that it was
+impossible to let TF know that an edge carries values, when
+[saving](https://github.com/Dans-labs/text-fabric/wiki/Api#saving-features) data
+as a new feature. Now it is possible.
 
-# 2.3.14
+2.3.14
+======
 
 2017-09-29
 
@@ -157,8 +187,8 @@ Bug fix: it was not possible to get
 `T.nodeFromSection(('2_Chronicles', 36, 23))`, the last verse in the Bible.
 
 This is the consequence of a bug in precomputing the sections
-[sections](https://github.com/Dans-labs/text-fabric/wiki/Api#sections).
-The preparation step used 
+[sections](https://github.com/Dans-labs/text-fabric/wiki/Api#sections). The
+preparation step used
 
 ```python
 range(firstVerse, lastVerse)
@@ -166,250 +196,292 @@ range(firstVerse, lastVerse)
 
 somewhere, which should of course have been
 
-
 ```python
 range(firstVerse, lastVerse + 1)
 ```
 
-# 2.3.13
+2.3.13
+======
 
 2017-09-28
 
-Loading TF was not completely silent if `silent=True` was passed.
-Better now.
+Loading TF was not completely silent if `silent=True` was passed. Better now.
 
-# 2.3.12
-
-2017-09-18
-
-* Small fix in [TF.save()](https://github.com/Dans-labs/text-fabric/wiki/Api#saving-features).
-  The spec says that the metadata under the empty key will be inserted into all features, but in fact
-  this did not happen.
-  Instead it was used as a default when some feature did not have metadata specified.
-
-  From now on, that metadata will spread through all features.
-* New API function [explore](Api#exploring-features), to get a list of all known features in a dataset.
-
-# 2.3.11
+2.3.12
+======
 
 2017-09-18
 
-* Small fix in Search: the implementation of the relation operator `||` (disjoint slot sets) was faulty.
-  Repaired.
-* The [search tutorial]((/Dans-labs/text-fabric/blob/master/docs/searchTutorial.ipynb) got an extra example: 
-  how to look for gaps.
-  Gaps are not a primitive in the TF search language.
-  Yet the language turns out to be powerful enough to look for gaps.
-  This answers a question by Cody Kingham.
+*   Small fix in
+    [TF.save()](https://github.com/Dans-labs/text-fabric/wiki/Api#saving-features).
+    The spec says that the metadata under the empty key will be inserted into all
+    features, but in fact this did not happen. Instead it was used as a default
+    when some feature did not have metadata specified.
 
-# 2.3.10
+    From now on, that metadata will spread through all features.
+
+*   New API function [explore](Api#exploring-features), to get a list of all known
+    features in a dataset.
+
+2.3.11
+======
+
+2017-09-18
+
+*   Small fix in Search: the implementation of the relation operator `||`
+    (disjoint slot sets) was faulty. Repaired.
+*   The [search
+    tutorial]\((/Dans-labs/text-fabric/blob/master/docs/searchTutorial.ipynb) got
+    an extra example: how to look for gaps. Gaps are not a primitive in the TF
+    search language. Yet the language turns out to be powerful enough to look for
+    gaps. This answers a question by Cody Kingham.
+
+2.3.10
+======
 
 2017-08-24
 
-When defining text formats in the `otext.tf` feature, you can now include newlines and tabs in the formats.
-Enter them as `\n` and `\t`.
+When defining text formats in the `otext.tf` feature, you can now include
+newlines and tabs in the formats. Enter them as `\n` and `\t`.
 
-# 2.3.9
-
-2017-07-24
-
-TF has a list of default locations to look for data sources: `~/Downloads`, `~/github`, etc.
-Now `~/Dropbox` has been added to that list.
-
-# 2.3.8
+2.3.9
+=====
 
 2017-07-24
 
-The section levels (book, chapter, verse) were supposed to be customizable through the
-[otext](Data-Model#otext-config-feature-optional) feature.
-But in fact, up till version 2.3.7 this did not work.
-From now on the names of the section types and the features that name/number them, are given in the `otext` feature.
-It is still the case that exactly three levels must be specified, otherwise it does not work.
+TF has a list of default locations to look for data sources: `~/Downloads`,
+`~/github`, etc. Now `~/Dropbox` has been added to that list.
 
-# 2.3.7
+2.3.8
+=====
+
+2017-07-24
+
+The section levels (book, chapter, verse) were supposed to be customizable
+through the [otext](Data-Model#otext-config-feature-optional) feature. But in
+fact, up till version 2.3.7 this did not work. From now on the names of the
+section types and the features that name/number them, are given in the `otext`
+feature. It is still the case that exactly three levels must be specified,
+otherwise it does not work.
+
+2.3.7
+=====
 
 2017-05-12
 
-Fixes. Added an extra default location for looking for text-fabric-data sources, for the benefit
-of running text-fabric within a shared notebook service.
+Fixes. Added an extra default location for looking for text-fabric-data sources,
+for the benefit of running text-fabric within a shared notebook service.
 
-# 2.3.5, 2.3.6
+2.3.5, 2.3.6
+============
 
 2017-03-01
 
-Bug fix in Search. Spotted by Cody Kingham.
-Relational operators between atoms in the template got discarded after an outdent.
+Bug fix in Search. Spotted by Cody Kingham. Relational operators between atoms
+in the template got discarded after an outdent.
 
-# 2.3.4
+2.3.4
+=====
 
 2017-02-12
 
 Also the `Fabric()` call can be made silent now.
 
-# 2.3.3
+2.3.3
+=====
 
 2017-02-11
 
 Improvements:
 
-* you can load features more silently. See [`TF.load()`](Api#loading-features);
-* you can search more silently. See [`S.study()`](Api#prepare-for-search);
-* you can search more concisely. See the new [`S.search()`](Api#search-command);
-* when fetching results, the `amount` parameter of [`S.fetch()`](Api#getting-results) has been renamed to `limit`;
-* the tutorial notebooks (see links on top) have been updated.
+*   you can load features more silently. See [`TF.load()`](Api#loading-features);
+*   you can search more silently. See [`S.study()`](Api#prepare-for-search);
+*   you can search more concisely. See the new [`S.search()`](Api#search-command);
+*   when fetching results, the `amount` parameter of
+    [`S.fetch()`](Api#getting-results) has been renamed to `limit`;
+*   the tutorial notebooks (see links on top) have been updated.
 
-# 2.3.2
+2.3.2
+=====
 
 2017-02-03
 
-Bug fix: the results of `F.feature.s()`, `E.feature.f()`, and `E.features.t()` are now all tuples.
-They were a mixture of tuples and lists.
+Bug fix: the results of `F.feature.s()`, `E.feature.f()`, and `E.features.t()`
+are now all tuples. They were a mixture of tuples and lists.
 
-# 2.3.1
+2.3.1
+=====
 
 2017-01-23
 
-Bug fix: when searching simple queries with only one query node, the result nodes were
-delivered as integers, instead of 1-tuples of integers.
+Bug fix: when searching simple queries with only one query node, the result
+nodes were delivered as integers, instead of 1-tuples of integers.
 
-# 2.3
+2.3
+===
 
 2017-01-13
 
 We start archiving releases of Text-Fabric at [Zenodo](https://zenodo.org).
 
-# 2.2.1
+2.2.1
+=====
 
 2017-01-09
 
 Small fixes.
 
-# 2.2.0
+2.2.0
+=====
 
 2017-01-06
 
-## New: sortKey
+New: sortKey
+------------
 
 The API has a new member: [`sortKey`](Api#sorting-nodes)
 
-New relationships in templates: [`nearness`](Api#nearness-comparison).
-See for examples the end of the
+New relationships in templates: [`nearness`](Api#nearness-comparison). See for
+examples the end of the
 [searchTutorial](/Dans-labs/text-fabric/blob/master/docs/searchTutorial.ipynb).
 Thanks to James Cuénod for requesting nearness operators.
 
-## Fixes
+Fixes
+-----
 
-* in `S.glean()` word nodes were not printed;
-* the check whether the search graph consists of a single connected component did not handle the case
-  of one node without edges well;
+*   in `S.glean()` word nodes were not printed;
+*   the check whether the search graph consists of a single connected component
+    did not handle the case of one node without edges well;
 
-# 2.1.3
+2.1.3
+=====
 
 2017-01-04
 
 Various fixes.
 
-# 2.1.0
+2.1.0
+=====
 
 2017-01-04
 
-## New: relations
+New: relations
+--------------
 
 Some relations have been added to search templates:
 
-* `=:` and `:=` and `::`: *start at same slot*, *end at same slot*, *start at same slot and end at same slot*
-* `<:` and `:>`: *adjacent before* and *adjacent next*.
+*   `=:` and `:=` and `::`: *start at same slot*, *end at same slot*, *start at
+    same slot and end at same slot*
+*   `<:` and `:>`: *adjacent before* and *adjacent next*.
 
 The latter two can also be used through the `L`-api: `L.p()` and `L.n()`.
 
 The data that feeds them is precomputed and available as `C.boundary`.
 
-## New: enhanced search templates
+New: enhanced search templates
+------------------------------
 
-You can now easily make extra constraints in search templates without naming atoms.
+You can now easily make extra constraints in search templates without naming
+atoms.
 
-See the [searchTutorial](/Dans-labs/text-fabric/blob/master/docs/searchTutorial.ipynb)
+See the
+[searchTutorial](/Dans-labs/text-fabric/blob/master/docs/searchTutorial.ipynb)
 for an updated exposition on searching.
 
-# 2.0.0
+2.0.0
+=====
 
 2016-12-23
 
-## New: Search
+New: Search
+-----------
 
 ![warmXmas](Images/warmXmas.jpg)
 
-*Want to feel cosy with Christmas?
-Put your laptop on your lap, update Text-Fabric, and start playing with search.
-Your laptop will spin itself warm with your queries!*
+*Want to feel cosy with Christmas? Put your laptop on your lap, update
+Text-Fabric, and start playing with search. Your laptop will spin itself warm
+with your queries!*
 
 Text-Fabric just got a powerful search facility, based on (graph)-templates.
 
-It is still very fresh, and more experimentation will be needed.
-Feedback is welcome.
+It is still very fresh, and more experimentation will be needed. Feedback is
+welcome.
 
-Start with the [tutorial](/Dans-labs/text-fabric/blob/master/docs/searchTutorial.ipynb).
+Start with the
+[tutorial](/Dans-labs/text-fabric/blob/master/docs/searchTutorial.ipynb).
 
-The implementation of this search engine can be nicely explained with a textile metaphor:
-spinning wool into yarn and then stitching the yarns together.
+The implementation of this search engine can be nicely explained with a textile
+metaphor: spinning wool into yarn and then stitching the yarns together.
 
-That will be explained further in a document that I'll love to write during Xmas.
+That will be explained further in a document that I'll love to write during
+Xmas.
 
-# 1.2.7
+1.2.7
+=====
 
 2016-12-14
 
-## New
+New
+---
 
 [`F.otype.sInterval()`](Api#warp-feature-otype)
 
-# 1.2.6
+1.2.6
+=====
 
 2016-12-14
 
-## bug fix
+bug fix
+-------
 
-There was an error in computing the order of nodes.
-One of the consequences was that objects that occupy the same slots were not ordered properly.
-And that had as consequence that you could not go up from words in one-word phrases to their
+There was an error in computing the order of nodes. One of the consequences was
+that objects that occupy the same slots were not ordered properly. And that had
+as consequence that you could not go up from words in one-word phrases to their
 containing phrase.
 
 It has been remedied.
 
-##### Note:
-> Your computed data needs to be refreshed.
-This can be done by calling a new function [`TF.clearCache()`](Api#clearing-the-cache).
-When you use TF after this, you will see it working quite hard to recompute a bunch of data.
+##### Note: #####
 
-# 1.2.5
+> Your computed data needs to be refreshed. This can be done by calling a new
+> function [`TF.clearCache()`](Api#clearing-the-cache). When you use TF after
+> this, you will see it working quite hard to recompute a bunch of data.
+
+1.2.5
+=====
 
 2016-12-13
 
 Documentation update
 
-# 1.2.0
+1.2.0
+=====
 
 2016-12-08
 
-## NB: Data update needed
+NB: Data update needed
+----------------------
 
-## New
+New
+---
 
-### Frequency lists 
+### Frequency lists ###
 
-[`F.feature.freqList()`](Api#node-features): get a sorted frequency list for any feature.
-Handy as a first step in exploring a feature.
+[`F.feature.freqList()`](Api#node-features): get a sorted frequency list for any
+feature. Handy as a first step in exploring a feature.
 
-### Export to MQL
+### Export to MQL ###
 
 [`TF.exportMQL()`](Api#export-to-mql): export a whole dataset as a MQL database.
 Including all modules that you have loaded with it.
 
-## Changed
-The slot numbers start at 0, no longer at 1. 
-Personally I prefer the zero starting point, but Emdros insists on positive monads and objects ids.
-Most important is that users do not have to add/subtract one from the numbers they see in TF if they
-want to use it in MQL and vice versa.
+Changed
+-------
+
+The slot numbers start at 0, no longer at 1. Personally I prefer the zero
+starting point, but Emdros insists on positive monads and objects ids. Most
+important is that users do not have to add/subtract one from the numbers they
+see in TF if they want to use it in MQL and vice versa.
 
 Because of this you need to update your data too:
 

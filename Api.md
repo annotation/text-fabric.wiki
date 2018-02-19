@@ -206,14 +206,14 @@ L.u(node, otype=nodetype)
 ```
 
 Produces an ordered tuple of nodes **upward** from `node`, i.e. embedder nodes
-of `node`.
+of `node`. The result does not include `node`.
 
 ```python
 L.d(node, otype=nodetype)
 ```
 
 Produces an ordered tuple of nodes **downward** from `node`, i.e. embedded nodes
-of `node`.
+of `node`. The result does not include `node`.
 
 ```python
 L.n(node, otype=nodetype)
@@ -247,19 +247,26 @@ and the `L.d(n)` and `L.u(n)` methods.
 
 When we order nodes and report on which nodes embed which other nodes, we do not
 only take into account the sets of slots the nodes occupy, but also their
-*level*. See [levels](#levels).
+*level*. See [levels](#levels) and [text](#levels-of-node-types).
 
 Both the `L.d(n)` and `L.u(n)` work as follows:
 
-*   `L.d(n)` returns only nodes with a higher level in this case (so closer to
+*   `L.d(n)` returns nodes such that embedding nodes come before embedded nodes
     words)
-*   `L.u(n)` returns only nodes with a lower level in this case (so closer to
+*   `L.u(n)` returns nodes such that embedded nodes come before embedding nodes
     books)
 
-This has as a consequence that `n` is never in the result of `L.d(n)` or
-`L.u(n)`. And if a certain sentence contains an entire verse, even then that
-verse will not be in the `L.d()` of that sentence, and the sentence will not be
-in the `L.u()` of that verse!
+**N.B.:** Suppose you have node types `verse` and `sentence`, and usually a
+verse has multiple sentences, but not vice versa. Then you expect that
+
+*   `L.d(verseNode)` will contain sentence nodes,
+*   `L.d(sentenceNode)` will **not** contain verse nodes.
+
+But if there is a verse with exactly one sentence, and both have exactly the
+same words, then that is a case where:
+
+*   `L.d(verseNode)` will contain one sentence node,
+*   `L.d(sentenceNode)` will contain **one** verse node.
 
 Text
 ====
@@ -274,11 +281,25 @@ There are several things to accomplish here, such as
 *   switch between various text representations.
 
 The details of the Text API are dependent on the *warp* feature `otext`, which
-is a config feature. It defines the main section levels (usually `book`,
-`chapter`, `verse`). It loads the features it needs (so you do not have to
-specify those features, unless you want to use them via `F`). And finally, it
-makes some functions available by which you can make handy use of that
-information.
+is a config feature.
+
+### Levels of node types ###
+
+Usually, Text-Fabric computes the hierarchy of node types correctly, in the
+sense that node types that act as containers have a lower level than node types
+that act as containees. So books have the lowest level, words the highest. See
+[levels](#levels). However, if this level assignment turns out to be wrong for
+your dataset, you can configure the right order in the *otext* feature, by means
+of a key `levels` with value a comma separated list of levels. Example:
+
+    @levels=tablet,face,column,line,case,cluster,quad,comment,sign
+
+### Section levels ###
+
+In `otext` the main section levels (usually `book`, `chapter`, `verse`) can be
+defined. It loads the features it needs (so you do not have to specify those
+features, unless you want to use them via `F`). And finally, it makes some
+functions available by which you can make handy use of that information.
 
 In this documentation, we call the main section level `book`, the second level
 `chapter`, and the third level `verse`. Text-Fabric, however, is completely
@@ -356,8 +377,8 @@ node, which is the first or last slot belonging `n`, dependent on `lastSlot`.
 The result is a tuple, consisting of the book name (in language `lang`), the
 chapter number, and the verse number.
 
-**NB:** Nodes that lie outside any book, chapter, verse
-will get a `None` in the corresponding members of the returned tuple.
+**NB:** Nodes that lie outside any book, chapter, verse will get a `None` in the
+corresponding members of the returned tuple.
 
 **NB** Chapter and verse numbers will be considered to be strings or integers,
 depending on whether your dataset has declared the corresponding feature type as
@@ -1034,9 +1055,21 @@ so we have made it accessible in the `C`-api, which we document here.
 Levels
 ------
 
-All object types have a level, defined by the average amount of slots object of
+All node types have a level, defined by the average amount of slots object of
 that type usually occupy. The bigger the average object, the lower the levels.
 Books have the lowest level, words the highest level.
+
+However, this can be overruled. Suppose you have a node type *phrase* and above
+it a node type *cluster*, i.e. phrases are contained in clusters, but not vice
+versa. If all phrases are contained in clusters, and some clusters have more
+than one phrase, the automatic level ranking of node types works out well in
+this case. But if clusters only have very small phrases, and the big phrases do
+not occur in clusters, then the algorithm may assign a lower rank to clusters
+than to phrases.
+
+In general, it is too expensive to try to compute the levels in a sophisticated
+way. In order to remedy cases where the algorithm assigns wrong levels, you can
+add a `@levels` key to the `otext` config feature. See [text](#levels-of-node-types).
 
 `C.levels.data` is a sorted list of object types plus basic information about
 them.
