@@ -9,6 +9,14 @@
 [searchTutorial](/Dans-labs/text-fabric/blob/master/docs/searchTutorial.ipynb)
 **after each major update**
 
+3.2.1
+=====
+
+2018-02-26
+
+Added a sub module `cunei.py`, which contains methods to produce
+ATF transcriptions for nodes of certain types.
+
 3.2
 ===
 

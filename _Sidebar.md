@@ -8,6 +8,7 @@
 * [Search Design](Search-design)
 * [File Formats](File-formats)
   * [Optimizations](Optimizations)
+* [Special additions](Additions)
 
 ### Text-Fabric usage
 
