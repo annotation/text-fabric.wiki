@@ -9,13 +9,29 @@
 [searchTutorial](/Dans-labs/text-fabric/blob/master/docs/searchTutorial.ipynb)
 **after each major update**
 
+3.2.4
+=====
+
+2018-03-20
+
+The short API names `F`, `T`, `L` etc. have been aliased to longer names:
+`Feature`, `Text`, `Locality`, etc.
+
+3.2.2
+=====
+
+2018-02-27
+
+Removed the sub module `cunei.py`. It is better to keep corpus dependent modules
+in outside the TF package.
+
 3.2.1
 =====
 
 2018-02-26
 
-Added a sub module `cunei.py`, which contains methods to produce
-ATF transcriptions for nodes of certain types.
+Added a sub module `cunei.py`, which contains methods to produce ATF
+transcriptions for nodes of certain types.
 
 3.2
 ===

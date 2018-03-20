@@ -108,6 +108,9 @@ This will export every member of the API (such as `N`, `F`, `E`, `L`, `T`,
 `info`) to the global namespace. From now on, we will omit the `api.` in our
 documentation.
 
+There are also longer names which can be used as aliases to the single capital
+letters.
+
 Navigating nodes
 ================
 
@@ -200,6 +203,8 @@ Locality
 
 Here are the methods by which you can navigate easily from a node to its
 neighbours: embedders and embeddees, previous and next nodes.
+
+Locality is exposed as `L` or `Locality`.
 
 ```python
 L.u(node, otype=nodetype)
@@ -328,6 +333,8 @@ The names of the books may be available in multiple languages. The book names
 are stored in node features with names of the form `book@`*la*, where *la* is
 the [ISO 639](https://nl.wikipedia.org/wiki/ISO_639) two-letter code for that
 language. Text-Fabric will always load these features.
+
+The Text API is exposed as `T` or `Text`.
 
 ```python
 T.languages
@@ -704,12 +711,14 @@ Node features
 
 ```python
 Fall()
+AllFeatures()
 ```
 
 Returns a sorted list of all usable, loaded feature names.
 
 ```python
 F.feature.v(node)
+Feature.feature.v(node)
 ```
 
 Get the value of a `feature` for `node`. The feature name can be used unquoted
@@ -717,6 +726,7 @@ if it is a valid python identifier. If not, you should say:
 
 ```python
 Fs('feature').v(node)
+FeatureString('feature').v(node)
 ```
 
 This works for all feature names, so you can call features programmatically.
@@ -757,12 +767,14 @@ Edge features
 
 ```python
 Eall()
+AllEdges()
 ```
 
 Returns a sorted list of all usable, loaded edge names.
 
 ```python
 E.feature.f(node)
+Edge.feature.f(node)
 ```
 
 Get the nodes reached by edges **from** `node`. The result is an order tuple
@@ -1069,9 +1081,11 @@ than to phrases.
 
 In general, it is too expensive to try to compute the levels in a sophisticated
 way. In order to remedy cases where the algorithm assigns wrong levels, you can
-add a `@levels` key to the `otext` config feature. See [text](#levels-of-node-types).
+add a `@levels` key to the `otext` config feature. See
+[text](#levels-of-node-types).
 
-`C.levels.data` is a sorted list of object types plus basic information about
+`C.levels.data` alias `Computed.levels.data`
+is a sorted list of object types plus basic information about
 them.
 
 Each entry in the list has the shape
@@ -1092,7 +1106,7 @@ Order all nodes in the [canonical ordering](#sorting-nodes) is quite a bit of
 work, and we need this ordering all the time.
 
 `C.order.data` is an **array** of all nodes in the correct order. This is the
-order in which `N()` traverses all nodes.
+order in which `N()` alias `Node()` traverses all nodes.
 
 Rank
 ----
