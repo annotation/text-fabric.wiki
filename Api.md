@@ -637,7 +637,8 @@ We have these kinds of lines in a template:
 
 ### Feature lines ###
 
-A white-space separated list of *key*=*values*.
+A white-space separated list of *key*`=`*values*.
+The `=`*values* part is optional.
 
 *   there may be no space around the `=`.
 *   *key* must be a feature name that exists in the dataset. If it references a
@@ -645,6 +646,8 @@ A white-space separated list of *key*=*values*.
 *   *values* must be a `|` separated list of feature values, no quotes. No spaces
     around the `|`. If you need a space or `|` or `\\` in a value, escape it by a
     `\\`. Escape tabs and newlines as `\\t` and `\\n`.
+*   if `=`*values* is left out, the meaning is: only nodes that have the feature `key`,
+    i.e. nodes for which the value of `key` is not `None`.
 
 ### Operator lines ###
 

@@ -9,6 +9,26 @@
 [searchTutorial](/Dans-labs/text-fabric/blob/master/docs/searchTutorial.ipynb)
 **after each major update**
 
+3.2.5
+=====
+2018-03-23
+
+Enhancement in search templates: you can now test for the presence of features.
+Till now, you could only test for one or more concrete values of features.
+So, in addition to things like
+
+```
+word number=plural tense=yiqtol
+```
+
+you can also say things like
+
+```
+word number=plural tense
+```
+
+and it will give you words in the plural that have a tense.
+
 3.2.4
 =====
 
