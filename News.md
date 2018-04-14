@@ -9,6 +9,18 @@
 [searchTutorial](/Dans-labs/text-fabric/blob/master/docs/searchTutorial.ipynb)
 **after each major update**
 
+3.2.6
+=====
+2018-04-14
+
+* Text-Fabric now contains corpus specific extras:
+  * `bhsa.py` for the Hebrew Bible (BHSA)
+  * `cunei.py` for the Proto-cuneiform corpus Uruk
+* The `Fabric(locations=locations, modules=modules)` constructor now
+  uses `['']` as default value for modules. 
+  Now you can use the `locations` parameter on its own to specify the search paths for TF features,
+  leaving the `modules` parameter undefined, if you wish.
+
 3.2.5
 =====
 2018-03-23
