@@ -9,35 +9,42 @@
 [searchTutorial](/Dans-labs/text-fabric/blob/master/docs/searchTutorial.ipynb)
 **after each major update**
 
-3.2.6
-=====
+3.3
+===
+
 2018-04-14
 
-* Text-Fabric now contains corpus specific extras:
-  * `bhsa.py` for the Hebrew Bible (BHSA)
-  * `cunei.py` for the Proto-cuneiform corpus Uruk
-* The `Fabric(locations=locations, modules=modules)` constructor now
-  uses `['']` as default value for modules. 
-  Now you can use the `locations` parameter on its own to specify the search paths for TF features,
-  leaving the `modules` parameter undefined, if you wish.
+Small fix in the bhsa api.
 
-3.2.5
+Bumped the version number because of the inclusion of corpus specific APIs.
+
+3.2.6
 =====
-2018-03-23
+
+2018-04-14
+
+*   Text-Fabric now contains corpus specific extras:
+    *   `bhsa.py` for the Hebrew Bible (BHSA)
+    *   `cunei.py` for the Proto-cuneiform corpus Uruk
+*   The `Fabric(locations=locations, modules=modules)` constructor now uses `['']`
+    as default value for modules. Now you can use the `locations` parameter on its
+    own to specify the search paths for TF features, leaving the `modules`
+    parameter undefined, if you wish.
+
+    3.2.5
+    =====
+
+    2018-03-23
 
 Enhancement in search templates: you can now test for the presence of features.
-Till now, you could only test for one or more concrete values of features.
-So, in addition to things like
+Till now, you could only test for one or more concrete values of features. So,
+in addition to things like
 
-```
-word number=plural tense=yiqtol
-```
+    word number=plural tense=yiqtol
 
 you can also say things like
 
-```
-word number=plural tense
-```
+    word number=plural tense
 
 and it will give you words in the plural that have a tense.
 
