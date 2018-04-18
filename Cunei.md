@@ -228,7 +228,7 @@ subcases anymore. Such cases correspond to individual lines in the ATF.
 
 *   a positive integer, indicating the level of (sub)cases you want. `1` is
     top-level cases, `2` is subcases, `3` is subsubcases, and so on;
-*   `withChildren=False`. If `False`, only subcases that have the feature
+*   `terminal=True`. If `True`, only subcases that have the feature
     `fullNumber` are delivered (so only terminal subcases). Otherwise, all cases
     of that level will be delivered.
 

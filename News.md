@@ -9,6 +9,22 @@
 [searchTutorial](/Dans-labs/text-fabric/blob/master/docs/searchTutorial.ipynb)
 **after each major update**
 
+3.3.1
+=====
+
+2018-04-18
+
+Change in the cunei api. `casesByLevel()` now takes an optional argument
+`terminal` instead of `withChildren`, with opposite values.
+
+`withChildren=False` is ambiguous: will it deliver only cases that have no
+children (intended), or will it deliver cases and their children (understood,
+but not intended).
+
+`terminal=True`: delivers only cases that are terminal.
+
+`terminal=False`: delivers all cases at that level.
+
 3.3
 ===
 
