@@ -9,6 +9,27 @@
 [searchTutorial](/Dans-labs/text-fabric/blob/master/docs/searchTutorial.ipynb)
 **after each major update**
 
+3.3.3
+=====
+
+2018-04-19
+
+Cunei API: `casesByLevel()` returns case nodes in corpus order.
+
+3.3.2
+=====
+
+2018-04-18
+
+Change in the cunei api reflecting that undivided lines have no cases now (was:
+they had a single case with the same material as the line).
+Also: the feature `fullNumber` on cases is now called `number`, and contains
+the full hierarchical part leading to a case.
+There is an extra feature `terminal` on lines and cases if they are not subdivided.
+
+Changes in Cunei and Bhsa api:
+* fixed a bug that occurred when working outside a github repository.
+
 3.3.1
 =====
 

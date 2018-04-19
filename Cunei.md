@@ -204,8 +204,10 @@ transcription line.
 
 Very much like the built-in
 [T.sectionFromNode](https://github.com/Dans-labs/text-fabric/wiki/Api#sectioning)
-of Text-Fabric. It gives you a section tuple, if you give it the node a terminal
-case, i.e. a transcription line.
+of Text-Fabric. It gives you a section tuple, if you give it a node.
+If the node corresponds to something inside a transcription line,
+it will navigate to up to the terminal case or line in which it is contained,
+and use its number.
 
 **Takes**
 
@@ -217,6 +219,22 @@ case, i.e. a transcription line.
 
 *   a 3-tuple `(` *tabletNumber*, *face*:*columnNumber*, *hierarchical line
     number* `)`; the hierarchical number will not contain `.`s.
+
+### lineFromNode ###
+
+If called on a node corresponding to something inside a transcription line,
+it will navigate to up to the terminal case or line in which it is contained,
+and return that node.
+
+**Takes**
+
+*   a node
+
+**Returns**
+
+*   `None` if node correpsonds to something bigger than what is expressed on a single transcription line;
+    otherwise it returns the node corresponding to the transcription line of the thing
+    expressed by the node, which is a terminal line or a terminal case. 
 
 ### casesByLevel ###
 
