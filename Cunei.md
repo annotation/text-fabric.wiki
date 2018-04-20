@@ -204,10 +204,9 @@ transcription line.
 
 Very much like the built-in
 [T.sectionFromNode](https://github.com/Dans-labs/text-fabric/wiki/Api#sectioning)
-of Text-Fabric. It gives you a section tuple, if you give it a node.
-If the node corresponds to something inside a transcription line,
-it will navigate to up to the terminal case or line in which it is contained,
-and use its number.
+of Text-Fabric. It gives you a section tuple, if you give it a node. If the node
+corresponds to something inside a transcription line, it will navigate to up to
+the terminal case or line in which it is contained, and use its number.
 
 **Takes**
 
@@ -222,9 +221,9 @@ and use its number.
 
 ### lineFromNode ###
 
-If called on a node corresponding to something inside a transcription line,
-it will navigate to up to the terminal case or line in which it is contained,
-and return that node.
+If called on a node corresponding to something inside a transcription line, it
+will navigate to up to the terminal case or line in which it is contained, and
+return that node.
 
 **Takes**
 
@@ -232,9 +231,10 @@ and return that node.
 
 **Returns**
 
-*   `None` if node correpsonds to something bigger than what is expressed on a single transcription line;
-    otherwise it returns the node corresponding to the transcription line of the thing
-    expressed by the node, which is a terminal line or a terminal case. 
+*   `None` if node correpsonds to something bigger than what is expressed on a
+    single transcription line; otherwise it returns the node corresponding to the
+    transcription line of the thing expressed by the node, which is a terminal
+    line or a terminal case.
 
 ### casesByLevel ###
 
@@ -246,9 +246,9 @@ subcases anymore. Such cases correspond to individual lines in the ATF.
 
 *   a positive integer, indicating the level of (sub)cases you want. `1` is
     top-level cases, `2` is subcases, `3` is subsubcases, and so on;
-*   `terminal=True`. If `True`, only subcases that have the feature
-    `fullNumber` are delivered (so only terminal subcases). Otherwise, all cases
-    of that level will be delivered.
+*   `terminal=True`. If `True`, only subcases that have the feature `fullNumber`
+    are delivered (so only terminal subcases). Otherwise, all cases of that level
+    will be delivered.
 
 ### cdli ###
 
@@ -290,6 +290,30 @@ have, by default, a caption that links to the relevant page on CDLI.
 The result will be returned as a *row* of images. Subsequent calls to `photo()`
 and `lineart()` will result in vertically stacked rows. So you can control the
 two-dimensional layout of your images.
+
+**Details**
+
+The optional parameters `height` and `width` control the height and width of the
+images. The value should be a valid
+[CSS](https://developer.mozilla.org/en-US/docs/Web/CSS/length) length, such as
+`100px`, `10em`, `32vw`. If you pass an integer, or a decimal string without
+unit, your value will be converted to that many `px`.
+
+These parameters are interpreted as setting a maximum value (in fact they will
+end up as `max-width` and `max-height` on the final `<img/>` element in the
+HTML.
+
+So if you specify both `width` and `height`, the image will be placed in tightly
+in a box of those dimensions without changing the aspect ratio.
+
+If you want to force that the width of height you pass is completely consumed,
+you can prefix your value with a `!`. In that case the aspect ratio maybe
+changed. You can use the `!` also for both `height` and `width`. In that case,
+the rectangle will be completely filled, and the aspect ratio will be adjusted
+to that of the rectangle.
+
+The way the effect of the `!` is achieved, is by adding `min-width` and
+`min-height` properties to the `<img/>` element.
 
 **Implementation details**
 

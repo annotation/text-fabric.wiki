@@ -9,6 +9,13 @@
 [searchTutorial](/Dans-labs/text-fabric/blob/master/docs/searchTutorial.ipynb)
 **after each major update**
 
+3.3.4
+=====
+
+2018-04-20
+
+Cunei API: Better height and width control for images. Leaner captions.
+
 3.3.3
 =====
 
