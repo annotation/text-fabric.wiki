@@ -9,6 +9,20 @@
 [searchTutorial](/Dans-labs/text-fabric/blob/master/docs/searchTutorial.ipynb)
 **after each major update**
 
+3.5
+===
+
+2018-04-23
+
+[Search](Api#search):
+* You can use regular expressions to specifify feature values in queries.
+* You could already search for nodes which have a non-None value for a certain feature.
+  Now you can also search for the complement: nodes that do not have a certain feature.
+
+Bhsa API:
+
+The display of query results also works with lexeme nodes.
+
 3.3.4
 =====
 

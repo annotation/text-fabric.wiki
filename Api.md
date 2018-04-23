@@ -638,19 +638,36 @@ We have these kinds of lines in a template:
     features of an atom, handy in those cases where the features occupy a lot of
     space.
 
-### Feature lines ###
+### Features ###
 
-A white-space separated list of *key*`=`*values*. The `=`*values* part is
-optional.
+The **features** above is a specification of what features with which values to
+search for. This specification must be written as a white-space separated list
+of **feature specs**.
 
-*   there may be no space around the `=`.
+A **feature spec** may have these forms:
+
+form | meaning
+---- | -------
+\* *key* | feature *key* may have any value except `None`
+\* *key*`!` | feature *key* must have value `None` (synonymous for: *key* has no value)
+\* *key*`=`*values* | feature *key* has one of the values specified
+\* *key*`~`*regular expression* | feature *key* has a value and it matches *regular expression*
+
+**Additional constraints**
+
+*   There may be no space around the `=`, nor the `~`.
 *   *key* must be a feature name that exists in the dataset. If it references a
     feature that is not yet loaded, the feature will be loaded automatically.
 *   *values* must be a `|` separated list of feature values, no quotes. No spaces
     around the `|`. If you need a space or `|` or `\\` in a value, escape it by a
     `\\`. Escape tabs and newlines as `\\t` and `\\n`.
-*   if `=`*values* is left out, the meaning is: only nodes that have the feature
-    `key`, i.e. nodes for which the value of `key` is not `None`.
+*   *regular expression* must be a string that conforms to the Python
+    [regular axpression syntax](https://docs.python.org/3/library/re.html#regular-expression-syntax)
+    *   If you that syntax prescribes a`\\`, you have to write it twice.
+    *   If you need a space in your regular expression, you have to escape it with a
+        `\\`.
+    *   You can do regular expressions only on string valued features, not on
+        number-valued features.
 
 ### Operator lines ###
 
