@@ -92,6 +92,7 @@ Displays the material that corresponds to a node in a rich way.
 *   `seqNumber` an arbitrary number which will be displayed in a heading above the
     display; this prepares the way for displaying query results, which are a
     sequence of tuples of nodes;
+*   `item='Result'` is the caption for each displayed item;
 *   `withNodes=True` whether node numbers should be displayed;
 *   `suppress=set()` a set of feature names that should NOT be displayed;
 
@@ -126,6 +127,10 @@ Displays a list of query results.
 **Takes**
 
 *   `results` a list of tuples of nodes, e.g. obtained by `B.search()`;
+*   `condensed=True`: condense the results like in SHEBANQ:
+    instead of showing all results one by one, we show all verses with all results in it highlighted.
+    That way, we blur the distinction between the individual results,
+    but it is easier to oversee where the results are;
 *   `start=0` a starting point in the result list;
 *   `end=len(results)` an end point in the result list;
 *   `withNodes=True` whether node numbers should be displayed;
@@ -138,5 +143,5 @@ Displays a list of query results.
 
 **Details**
 
-Every result will be preceded by a heading indicating the sequence number of the
-result and summary of the tuple of nodes, with or without the node numbers.
+Every result/passage will be preceded by a heading indicating the sequence number of the
+result/passage and summary of the tuple of nodes, with or without the node numbers.

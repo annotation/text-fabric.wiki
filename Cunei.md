@@ -264,6 +264,110 @@ Delivers a link to a tablet page on CDLI, to be placed in an output cell.
 
 *   a HTML link to CDLI, down to the page of this individual tablet.
 
+### tabletLink ###
+
+Produces a link to a tablet on CDLI.
+
+**Takes**
+
+*   an arbitrary node;
+*   `text=None` optional link text;
+
+**Returns**
+
+*   a hyperlink to CDLI, to the page of the individual tablet of which the node is
+    part. The text of the link the contents of the `text` parameter if it is
+    given, else it is the p-number of the tablet.
+
+**Example**
+
+```python
+B.tabletLink(10000)
+```
+
+### pretty ###
+
+Displays the material that corresponds to a node in a rich way.
+
+**Takes**
+
+*   `n` a node of arbitrary type;
+*   `withNodes=True` whether node numbers should be displayed;
+*   `lineNumbers=True` whether corresponding line numbers in the ATF source should
+    be displayed;
+*   `suppress=set()` a set of feature names that should NOT be displayed;
+
+**Returns**
+
+*   the material of the node in rich HTML.
+
+### prettyTuple ###
+
+Displays the material that corresponds to a node in a rich way.
+
+**Takes**
+
+*   `ns` an iterable (list, tuple, set, etc) of arbitrary nodes;
+*   `seqNumber` an arbitrary number which will be displayed in a heading above the
+    display; this prepares the way for displaying query results, which are a
+    sequence of tuples of nodes;
+*   `item='Result'` is the caption for each displayed item;
+*   `withNodes=True` whether node numbers should be displayed;
+*   `lineNumbers=True` whether corresponding line numbers in the ATF source should
+    be displayed;
+*   `suppress=set()` a set of feature names that should NOT be displayed;
+
+**Returns**
+
+*   the material of the tuple in rich HTML.
+
+**Details**
+
+We examine all nodes in the tuple.
+We collect and show all tablets in which they occur and highlight the material
+corresponding to the nodes in all tuples.
+
+### search ###
+
+Searches in the same way as `T.search()`.
+
+**Takes**
+
+*   `query` a TF search string;
+
+**Returns**
+
+*   the results of the query as list; hence you can expect the number of results
+    with `len()`.
+
+### show ###
+
+Displays a list of query results.
+
+**Takes**
+
+*   `results` a list of tuples of nodes, e.g. obtained by `B.search()`;
+*   `condensed=True`: condense the results:
+    instead of showing all results one by one, we show all tablets with all results in it highlighted.
+    That way, we blur the distinction between the individual results,
+    but it is easier to oversee where the results are.
+*   `start=0` a starting point in the result list;
+*   `end=len(results)` an end point in the result list;
+*   `withNodes=True` whether node numbers should be displayed;
+*   `lineNumbers=True` whether corresponding line numbers in the ATF source should
+    be displayed;
+*   `suppress=set()` a set of feature names that should NOT be displayed;
+
+**Returns**
+
+*   a rich display of all results from `start` to `end` but never more than 100 at
+    a time.
+
+**Details**
+
+Every result/tablet will be preceded by a heading indicating the sequence number of the
+result/tablet and summary of the tuple of nodes, with or without the node numbers.
+
 ### photo and lineart ###
 
 Fetches photos or linearts for tablets, signs or quads, and returns it in a way

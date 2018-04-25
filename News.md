@@ -9,15 +9,37 @@
 [searchTutorial](/Dans-labs/text-fabric/blob/master/docs/searchTutorial.ipynb)
 **after each major update**
 
+3.5.1
+=====
+
+2018-04-25
+
+Bhsa API:
+
+*   Search/show: you can now show results condensed: i.e. a list of passages with
+    highlighted results is returned.
+    This is how SHEBANQ represents the results of a query.
+    If you have two results in the same verse,
+    with `condensed=True` you get one verse display with two highlights,
+    with `condensed=False` you get two verse displays with one highlight each.
+
+Cunei API:
+
+*   Search/show: the `pretty`, `prettyTuple`, `show` functions of the Bhsa API
+    have bee translated to the Cunei API.
+    You can now get **very** pretty displays of search results.
+
 3.5
 ===
 
 2018-04-23
 
 [Search](Api#search):
-* You can use regular expressions to specifify feature values in queries.
-* You could already search for nodes which have a non-None value for a certain feature.
-  Now you can also search for the complement: nodes that do not have a certain feature.
+
+*   You can use regular expressions to specifify feature values in queries.
+*   You could already search for nodes which have a non-None value for a certain
+    feature. Now you can also search for the complement: nodes that do not have a
+    certain feature.
 
 Bhsa API:
 
@@ -43,16 +65,17 @@ Cunei API: `casesByLevel()` returns case nodes in corpus order.
 2018-04-18
 
 Change in the cunei api reflecting that undivided lines have no cases now (was:
-they had a single case with the same material as the line).
-Also: the feature `fullNumber` on cases is now called `number`, and contains
-the full hierarchical part leading to a case.
-There is an extra feature `terminal` on lines and cases if they are not subdivided.
+they had a single case with the same material as the line). Also: the feature
+`fullNumber` on cases is now called `number`, and contains the full hierarchical
+part leading to a case. There is an extra feature `terminal` on lines and cases
+if they are not subdivided.
 
 Changes in Cunei and Bhsa api:
-* fixed a bug that occurred when working outside a github repository.
 
-3.3.1
-=====
+*   fixed a bug that occurred when working outside a github repository.
+
+    3.3.1
+    =====
 
 2018-04-18
 
