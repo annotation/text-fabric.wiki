@@ -9,7 +9,7 @@
 [searchTutorial](/Dans-labs/text-fabric/blob/master/docs/searchTutorial.ipynb)
 **after each major update**
 
-3.5.2
+3.4.2
 =====
 
 2018-04-26
@@ -18,7 +18,7 @@ Better search documentation.
 
 Cunei API: small fixes.
 
-3.5.1
+3.4.1
 =====
 
 2018-04-25
@@ -38,7 +38,7 @@ Cunei API:
     have bee translated to the Cunei API.
     You can now get **very** pretty displays of search results.
 
-3.5
+3.4
 ===
 
 2018-04-23
