@@ -1,6 +1,3 @@
-Create TF
-=========
-
 We describe a conversion of an [example text](ExampleText) to Text-Fabric.
 
 This is not meant as a recipe, but as a description of the pieces of information
@@ -266,6 +263,11 @@ each word in the text.
 
 Using TF itself it is not that hard to create a new feature `pos`, that maps
 each word node to the part of speech of that word.
+
+See for example how Cody Kingham
+[adds](https://github.com/ETCBC/lingo/blob/master/heads/Heads2TF.ipynb)
+the notion of linguistic head to the BHSA
+datasource of the Hebrew Bible.
 
 #### Step 9: add the new feature ####
 
