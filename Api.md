@@ -482,11 +482,251 @@ Search
 ======
 
 You can query for graph like structures in your data set. The structure you are
-interested in has to be written as a *search template*, offered to the `S`-api
-function `study()`, after which you can get the results.
+interested in has to be written as a *search template*, offered to `S.search()`
+which returns the matching results as tuples of nodes.
 
-To get a gentle introduction in everything about search, consult the
-[searchTutorial](https://github.com/Dans-labs/text-fabric/blob/master/docs/searchTutorial.ipynb)
+Search template introduction
+----------------------------
+
+The template consists of a bunch of lines, possibly indented, that specify
+objects to look for. Here is a simple example:
+
+    book name=Genesis|Exodus
+       chapter number=2
+          sentence
+            word pos=verb gender=feminine number=plural
+            word pos=noun gender=feminine number=singular
+
+This template looks for word combinations within a sentence within chapter 2 of
+either Genesis or Exodus, where one of the words is a verb and the other is a
+noun. Both have a feminine inflection, but the verb is plural and the noun is
+singular.
+
+The indentation signifies embedding, i.e. containment. The two words are
+contained in the same sentence, the sentence is contained in the chapter, the
+chapter in the book.
+
+The conditions you specify on book, chapter, word are all conditions in terms of
+[node features](Api#node-features). You can use all features in the corpus for
+this.
+
+The order of the two words is immaterial. If there are cases where the verb
+follows the noun, they will be included in the results.
+
+Also, the words do not have to be adjacent. If there are cases with words
+intervening between the noun and the verb, they will be included in the results.
+
+Speaking of results: the `S.search()` function returns its results as tuples of
+nodes:
+
+```python
+(book, chapter, sentence, word1, word2)
+```
+
+With these nodes in hand, you can programmatically gather all information about
+the results that the corpus provides.
+
+If the order between the verb and the noun is important, you can specify that as
+an additional constraint. You can give the words a name, and state a relational
+condition. Here we state that the noun precedes the verb.
+
+    book name=Genesis|Exodus
+       chapter number=2
+          sentence
+            vb:word pos=verb gender=feminine number=plural
+            nn:word pos=noun gender=feminine number=singular
+    nn < vb
+
+This can be written a bit more economically as:
+
+    book name=Genesis|Exodus
+       chapter number=2
+          sentence
+            word pos=verb gender=feminine number=plural
+            > word pos=noun gender=feminine number=singular
+
+If you insist that the noun immediately precedes the verb, you can use a
+different relational operator:
+
+    book name=Genesis|Exodus
+       chapter number=2
+          sentence
+            word pos=verb gender=feminine number=plural
+            :> word pos=noun gender=feminine number=singular
+
+There are more kinds of relational operators.
+
+If the noun must be the first word in the sentence, you can specify it as
+
+    book name=Genesis|Exodus
+       chapter number=2
+          s:sentence
+            w:word pos=noun gender=feminine number=singular
+            <: word pos=verb gender=feminine number=plural
+    s =: w
+
+or a bit more economically:
+
+    book name=Genesis|Exodus
+       chapter number=2
+          sentence
+            =: word pos=noun gender=feminine number=singular
+            <: word pos=verb gender=feminine number=plural
+
+If the verb must be the last word in the sentence, you can specify it as
+
+    book name=Genesis|Exodus
+       chapter number=2
+          s:sentence
+            word pos=noun gender=feminine number=singular
+            <: w:word pos=verb gender=feminine number=plural
+    s := w
+
+or a bit more economically:
+
+    book name=Genesis|Exodus
+       chapter number=2
+          s:sentence
+            word pos=noun gender=feminine number=singular
+            <: word pos=verb gender=feminine number=plural
+            :=
+
+You can also use the [edge features](Api#edge-features) in the corpus as
+relational operators as well.
+
+Suppose we have an edge feature `sub` between clauses, such that if main clause
+*m* has subordinate clauses *s1*, *s2* and *s3*, then
+
+    E.sub.f(m) = (s1, s2, s3)
+
+You can use this relation in search. Suppose we want to find the noun verb pair
+in subordinate clauses only. We can use this template:
+
+    book name=Genesis|Exodus
+       chapter number=2
+          m:clause
+            s:clause
+              word pos=verb gender=feminine number=plural
+              :> word pos=noun gender=feminine number=singular
+    m -sub> s
+
+Read `m -sub> s` as: there is a `sub`-arrow from `m` to `s`.
+
+To get a more specific introduction to search, consult the search tutorials for
+[Hebrew](https://github.com/ETCBC/bhsa/blob/master/tutorial/search.ipynb) and
+[Cuneiform](https://github.com/Nino-cunei/tutorials/blob/master/search.ipynb).
+
+Search template reference
+-------------------------
+
+### General ###
+
+We have these kinds of lines in a template:
+
+*   *atom* lines
+    * (simple): **indent name:otype features**
+      * `  vb: word pos=verb gender=feminine`
+      * The indent is significant.
+        Indent is counted as the number of white space characters, where
+        tabs count for just 1. **Avoid tabs!**.
+      * The **name:** part is optional.
+    *  (with relop): **indent op name:otype features**
+      * `  <: word pos=verb gender=feminine`
+      * The relation operator specifies an extra constraint between a preceding atom and
+        this atom.
+      * The preceding atom may be the parent, provided we are at its first
+        child, or it may the preceding sibling.
+      * You can leave out the **name:otype features** bit.
+        In that case, the relation holds between the preceding atom and its
+        parent.
+*   *feature* lines: **features**
+    * Indent is not significant. Continuation of feature constraints after
+      a preceding atom line or other feature line.
+      This way you can divide lengthy feature constraints over multiple lines.
+*   *relation* lines: **name operator name**
+    * `s := w`
+    * `m -sub> s`
+    * Indents and spacing are ignored.
+    * There must be white-space around the operator.
+*   *white-space or empty* lines
+    * Everywhere allowed.
+    * Always ignored.
+
+### Features ###
+
+The **features** above is a specification of what features with which values to
+search for. This specification must be written as a white-space separated list
+of **feature specs**.
+
+A **feature spec** may have these forms:
+
+form | meaning
+---- | -------
+\* *key* | feature *key* may have any value except `None`
+\* *key*`!` | feature *key* must have value `None` (synonymous for: *key* has no value)
+\* *key*`=`*values* | feature *key* has one of the values specified
+\* *key*`~`*regular expression* | feature *key* has a value and it matches *regular expression*
+
+**Additional constraints**
+
+*   There may be no space around the `=`, nor the `~`.
+*   *key* must be a feature name that exists in the dataset. If it references a
+    feature that is not yet loaded, the feature will be loaded automatically.
+*   *values* must be a `|` separated list of feature values, no quotes. No spaces
+    around the `|`. If you need a space or `|` or `\\` in a value, escape it by a
+    `\\`. Escape tabs and newlines as `\\t` and `\\n`.
+*   *regular expression* must be a string that conforms to the Python
+    [regular axpression syntax](https://docs.python.org/3/library/re.html#regular-expression-syntax)
+    *   If that syntax prescribes a`\\`, you have to write it twice.
+    *   If you need a space in your regular expression, you have to escape it with a
+        `\\`.
+    *   You can do regular expressions only on string valued features, not on
+        number-valued features.
+
+### Operator lines ###
+
+#### Node comparison ####
+
+*   `=`: is equal (meaning the same node, a clause and a verse that occupy the
+    same slots are still unequal)
+*   `#`: is unequal (meaning a different node, a clause and a verse that occupy
+    the same slots are still unequal)
+*   `<` `>`: before and after (in the *canonical ordering*)
+
+#### Slot comparison ####
+
+*   `==`: occupy the same slots (identical slot sets)
+*   `&&`: overlap (the intersection of both slot sets is not empty)
+*   `##`: occupy different slots (but they may overlap, the set of slots of the
+    two are different as sets)
+*   `||`: occupy disjoint slots (no slot occupied by the one is also occupied by
+    the other)
+*   `[[ ]]`: embeds and contains (slot set inclusion, in both directions)
+*   `<<` `>>`: before and after (with respect to the slots occupied: left ends
+    before right starts and vice versa)
+*   `<:` `:>`: *adjacent* before and after (with respect to the slots occupied:
+    left ends immediately before right starts and vice versa)
+*   `=:` left and right start at the same slot
+*   `:=` left and right end at the same slot
+*   `::` left and right start and end at the same slot
+
+#### Nearness comparison ####
+
+Some of the adjacency relations can actually be weakened. Instead of requiring
+that one slot is equal to an other slot, you can require that they are *k-near*,
+i.e. they are at most *k* apart. Here are the relationships where you can do
+that. Instead of typing the letter `k`, provide the actual number you want.
+
+*   `<k:` `:k>`: `k`-*adjacent* before and after (with respect to the slots
+    occupied: left ends `k`-near where right starts and vice versa)
+*   `=k:` left and right start at `k`-near slots
+*   `:k=` left and right end at `k`-near slots
+*   `:k:` left and right start and end at `k`-near slots
+
+#### Based on edge features ####
+
+*   `-`*name*`>` `<`*name*`-`: connected by the edge feature *name*, in both
+    directions
 
 Search command
 --------------
@@ -500,7 +740,7 @@ Searches for combinations of nodes that together match the `searchTemplate`. If
 
 This method returns a *generator* which yields the results one by one. A result
 is a tuple of nodes, where each node corresponds to an *atom*-line in your
-[search template](#search-template-reference).
+[search template](#search-template-introduction).
 
 Searching is complex. The search template must be parsed, interpreted, and
 translated into a search plan. The following methods expose parts of the search
@@ -613,106 +853,6 @@ S.fetch(limit=10)
 ```
 
 is a handy way to see the first bunch of results.
-
-Search template reference
--------------------------
-
-### General ###
-
-We have these kinds of lines in a template:
-
-*   white-space lines (everywhere allowed, will be always ignored)
-*   relation lines: **name operator name**. Indents and spacing are ignored, but
-    there must be space around the operator.
-*   atom lines (simple): **indent name:otype features**. The indent is
-    significant. Indent is counted as the number of white space characters, where
-    tabs count for just 1. **Avoid tabs!**. The **name:** part is optional.
-*   atom lines (with relation operator): **indent op name:otype features**. The
-    relation operator specifies an extra constraint between a preceding atom and
-    this atom. The preceding atom may be the parent, provided we are at its first
-    child, or it it the preceding sibling. You can leave out the name, otype and
-    features. In that case, the relation holds between the preceding atom and its
-    parent. The **name:** part is optional.
-*   feature lines: **features**. Indent is not significant. Only allowed after an
-    atom line or after a feature line. Feature lines are continuations of the
-    features of an atom, handy in those cases where the features occupy a lot of
-    space.
-
-### Features ###
-
-The **features** above is a specification of what features with which values to
-search for. This specification must be written as a white-space separated list
-of **feature specs**.
-
-A **feature spec** may have these forms:
-
-form | meaning
----- | -------
-\* *key* | feature *key* may have any value except `None`
-\* *key*`!` | feature *key* must have value `None` (synonymous for: *key* has no value)
-\* *key*`=`*values* | feature *key* has one of the values specified
-\* *key*`~`*regular expression* | feature *key* has a value and it matches *regular expression*
-
-**Additional constraints**
-
-*   There may be no space around the `=`, nor the `~`.
-*   *key* must be a feature name that exists in the dataset. If it references a
-    feature that is not yet loaded, the feature will be loaded automatically.
-*   *values* must be a `|` separated list of feature values, no quotes. No spaces
-    around the `|`. If you need a space or `|` or `\\` in a value, escape it by a
-    `\\`. Escape tabs and newlines as `\\t` and `\\n`.
-*   *regular expression* must be a string that conforms to the Python
-    [regular axpression syntax](https://docs.python.org/3/library/re.html#regular-expression-syntax)
-    *   If you that syntax prescribes a`\\`, you have to write it twice.
-    *   If you need a space in your regular expression, you have to escape it with a
-        `\\`.
-    *   You can do regular expressions only on string valued features, not on
-        number-valued features.
-
-### Operator lines ###
-
-#### Node comparison ####
-
-*   `=`: is equal (meaning the same node, a clause and a verse that occupy the
-    same slots are still unequal)
-*   `#`: is unequal (meaning a different node, a clause and a verse that occupy
-    the same slots are still unequal)
-*   `<` `>`: before and after (in the *canonical ordering*)
-
-#### Slot comparison ####
-
-*   `==`: occupy the same slots (identical slot sets)
-*   `&&`: overlap (the intersection of both slot sets is not empty)
-*   `##`: occupy different slots (but they may overlap, the set of slots of the
-    two are different as sets)
-*   `||`: occupy disjoint slots (no slot occupied by the one is also occupied by
-    the other)
-*   `[[ ]]`: embeds and contains (slot set inclusion, in both directions)
-*   `<<` `>>`: before and after (with respect to the slots occupied: left ends
-    before right starts and vice versa)
-*   `<:` `:>`: *adjacent* before and after (with respect to the slots occupied:
-    left ends immediately before right starts and vice versa)
-*   `=:` left and right start at the same slot
-*   `:=` left and right end at the same slot
-*   `::` left and right start and end at the same slot
-
-#### Nearness comparison ####
-
-Some of the adjacency relations can actually be weakened. Instead of requiring
-that one slot is equal to an other slot, you can require that they are *k-near*,
-i.e. they are at most *k* apart. Here are the relationships where you can do
-that. Instead of typing the letter `k`, provide the actual number you want.
-
-*   `<k:` `:k>`: `k`-*adjacent* before and after (with respect to the slots
-    occupied: left ends `k`-near where right starts and vice versa)
-*   `=k:` left and right start at `k`-near slots
-*   `:k=` left and right end at `k`-near slots
-*   `:k:` left and right start and end at `k`-near slots
-
-#### Based on edge features ####
-
-*   `-`*name*`>` `<`*name*`-`: connected by the edge feature *name*, in both
-    directions
 
 Search strategies
 -----------------

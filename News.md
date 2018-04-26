@@ -9,6 +9,15 @@
 [searchTutorial](/Dans-labs/text-fabric/blob/master/docs/searchTutorial.ipynb)
 **after each major update**
 
+3.5.2
+=====
+
+2018-04-26
+
+Better search documentation.
+
+Cunei API: small fixes.
+
 3.5.1
 =====
 
