@@ -610,6 +610,15 @@ in subordinate clauses only. We can use this template:
               :> word pos=noun gender=feminine number=singular
     m -sub> s
 
+or a bit more economically:
+
+    book name=Genesis|Exodus
+      chapter number=2
+        clause
+          -sub> clause
+            word    pos=verb gender=feminine number=plural
+            :> word pos=noun gender=feminine number=singular
+
 Read `m -sub> s` as: there is a `sub`-arrow from `m` to `s`.
 
 To get a more specific introduction to search, consult the search tutorials for
@@ -624,33 +633,31 @@ Search template reference
 We have these kinds of lines in a template:
 
 *   *atom* lines
-    * (simple): **indent name:otype features**
-      * `  vb: word pos=verb gender=feminine`
-      * The indent is significant.
-        Indent is counted as the number of white space characters, where
-        tabs count for just 1. **Avoid tabs!**.
-      * The **name:** part is optional.
-    *  (with relop): **indent op name:otype features**
-      * `  <: word pos=verb gender=feminine`
-      * The relation operator specifies an extra constraint between a preceding atom and
-        this atom.
-      * The preceding atom may be the parent, provided we are at its first
-        child, or it may the preceding sibling.
-      * You can leave out the **name:otype features** bit.
-        In that case, the relation holds between the preceding atom and its
-        parent.
+    *   (simple): **indent name:otype features**
+        *   `vb: word pos=verb gender=feminine`
+        *   The indent is significant. Indent is counted as the number of white space
+            characters, where tabs count for just 1. **Avoid tabs!**.
+        *   The **name:** part is optional.
+    *   (with relop): **indent op name:otype features**
+    *   `<: word pos=verb gender=feminine`
+    *   The relation operator specifies an extra constraint between a preceding atom
+        and this atom.
+    *   The preceding atom may be the parent, provided we are at its first child, or
+        it may the preceding sibling.
+    *   You can leave out the **name:otype features** bit. In that case, the
+        relation holds between the preceding atom and its parent.
 *   *feature* lines: **features**
-    * Indent is not significant. Continuation of feature constraints after
-      a preceding atom line or other feature line.
-      This way you can divide lengthy feature constraints over multiple lines.
+    *   Indent is not significant. Continuation of feature constraints after a
+        preceding atom line or other feature line. This way you can divide lengthy
+        feature constraints over multiple lines.
 *   *relation* lines: **name operator name**
-    * `s := w`
-    * `m -sub> s`
-    * Indents and spacing are ignored.
-    * There must be white-space around the operator.
+    *   `s := w`
+    *   `m -sub> s`
+    *   Indents and spacing are ignored.
+    *   There must be white-space around the operator.
 *   *white-space or empty* lines
-    * Everywhere allowed.
-    * Always ignored.
+    *   Everywhere allowed.
+    *   Always ignored.
 
 ### Features ###
 
