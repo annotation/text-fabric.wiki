@@ -9,6 +9,17 @@
 [searchTutorial](/Dans-labs/text-fabric/blob/master/docs/searchTutorial.ipynb)
 **after each major update**
 
+3.4.4
+=====
+
+2018-04-27
+
+Cunei API:
+
+*   new functions `plain()` and `table()` for plainly representing nodes, tuples
+    and result lists, as opposed to the abundant representations by `pretty()` and
+    `show()`.
+
 3.4.2
 =====
 
@@ -26,17 +37,16 @@ Cunei API: small fixes.
 Bhsa API:
 
 *   Search/show: you can now show results condensed: i.e. a list of passages with
-    highlighted results is returned.
-    This is how SHEBANQ represents the results of a query.
-    If you have two results in the same verse,
-    with `condensed=True` you get one verse display with two highlights,
-    with `condensed=False` you get two verse displays with one highlight each.
+    highlighted results is returned. This is how SHEBANQ represents the results of
+    a query. If you have two results in the same verse, with `condensed=True` you
+    get one verse display with two highlights, with `condensed=False` you get two
+    verse displays with one highlight each.
 
 Cunei API:
 
 *   Search/show: the `pretty`, `prettyTuple`, `show` functions of the Bhsa API
-    have bee translated to the Cunei API.
-    You can now get **very** pretty displays of search results.
+    have bee translated to the Cunei API. You can now get **very** pretty displays
+    of search results.
 
 3.4
 ===

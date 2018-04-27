@@ -282,8 +282,29 @@ Produces a link to a tablet on CDLI.
 **Example**
 
 ```python
-B.tabletLink(10000)
+CN.tabletLink(10000)
 ```
+
+### plain ###
+
+Displays the material that corresponds to a node in a simple way.
+
+**Takes**
+
+*   `n` a node of arbitrary type;
+*   `linked=True` whether the result should be a link to the CDLI page of the
+    containing tablet
+*   `lineart=True` whether to display a lineart image in addition (only relevant
+    for signs and quads)
+*   `withNodes=True` whether node numbers should be displayed;
+*   `lineNumbers=True` whether corresponding line numbers in the ATF source should
+    be displayed;
+*   `asString=False` if `False`, displays markdown directly, otherwise returns the
+    markdown as a string.
+
+**Returns**
+
+*   the plain node representation in markdown if `asString`, otherwise nothing.
 
 ### pretty ###
 
@@ -292,18 +313,45 @@ Displays the material that corresponds to a node in a rich way.
 **Takes**
 
 *   `n` a node of arbitrary type;
+*   `lineart=True` whether to display a lineart image in addition (only relevant
+    for signs and quads)
 *   `withNodes=True` whether node numbers should be displayed;
 *   `lineNumbers=True` whether corresponding line numbers in the ATF source should
     be displayed;
 *   `suppress=set()` a set of feature names that should NOT be displayed;
+*   `highlights=set()` a set of nodes that should be highlighted;
 
 **Returns**
 
 *   the material of the node in rich HTML.
 
+### plainTuple ###
+
+Displays the material that corresponds to a tuple of nodes in a simple way.
+
+**Takes**
+
+*   `ns` an iterable (list, tuple, set, etc) of arbitrary nodes;
+*   `seqNumber` an arbitrary number which will be displayed in a heading above the
+    display; this prepares the way for displaying query results, which are a
+    sequence of tuples of nodes;
+*   `linked=0` the column number where we should add a link to the CDLI page of
+    the containing tablet
+*   `lineart=True` whether to display a lineart image in addition (only relevant
+    for signs and quads)
+*   `withNodes=True` whether node numbers should be displayed;
+*   `lineNumbers=True` whether corresponding line numbers in the ATF source should
+    be displayed;
+*   `asString=False` if `False`, displays markdown directly, otherwise returns the
+    markdown as a string.
+
+**Returns**
+
+*   the plain tuple representation in markdown if `asString`, otherwise nothing.
+
 ### prettyTuple ###
 
-Displays the material that corresponds to a node in a rich way.
+Displays the material that corresponds to a tuple of nodes in a rich way.
 
 **Takes**
 
@@ -312,6 +360,8 @@ Displays the material that corresponds to a node in a rich way.
     display; this prepares the way for displaying query results, which are a
     sequence of tuples of nodes;
 *   `item='Result'` is the caption for each displayed item;
+*   `lineart=True` whether to display a lineart image in addition (only relevant
+    for signs and quads)
 *   `withNodes=True` whether node numbers should be displayed;
 *   `lineNumbers=True` whether corresponding line numbers in the ATF source should
     be displayed;
@@ -323,9 +373,8 @@ Displays the material that corresponds to a node in a rich way.
 
 **Details**
 
-We examine all nodes in the tuple.
-We collect and show all tablets in which they occur and highlight the material
-corresponding to the nodes in all tuples.
+We examine all nodes in the tuple. We collect and show all tablets in which they
+occur and highlight the material corresponding to the nodes in all tuples.
 
 ### search ###
 
@@ -340,19 +389,52 @@ Searches in the same way as `T.search()`.
 *   the results of the query as list; hence you can expect the number of results
     with `len()`.
 
-### show ###
+### table ###
 
-Displays a list of query results.
+Displays a list of query results. The list is displayed as a compact markdown
+table.
 
 **Takes**
 
-*   `results` a list of tuples of nodes, e.g. obtained by `B.search()`;
-*   `condensed=True`: condense the results:
-    instead of showing all results one by one, we show all tablets with all results in it highlighted.
-    That way, we blur the distinction between the individual results,
-    but it is easier to oversee where the results are.
+*   `results` a list of tuples of nodes, e.g. obtained by `CN.search()`;
 *   `start=0` a starting point in the result list;
 *   `end=len(results)` an end point in the result list;
+*   `linked=0` the column number where we should add a link to the CDLI page of
+    the containing tablet
+*   `lineart=True` whether to display a lineart image in addition (only relevant
+    for signs and quads)
+*   `withNodes=True` whether node numbers should be displayed;
+*   `lineNumbers=True` whether corresponding line numbers in the ATF source should
+    be displayed;
+*   `asString=False` if `False`, displays markdown directly, otherwise returns the
+    markdown as a string.
+
+**Returns**
+
+*   the plain results representation in markdown if `asString`, otherwise nothing.
+
+**Details**
+
+Every result/tablet will be preceded by a heading indicating the sequence number
+of the result/tablet and summary of the tuple of nodes, with or without the node
+numbers.
+
+### show ###
+
+Displays a list of query results. Every result is displayed in tablet context in
+rich HTML.
+
+**Takes**
+
+*   `results` a list of tuples of nodes, e.g. obtained by `CN.search()`;
+*   `condensed=True`: condense the results: instead of showing all results one by
+    one, we show all tablets with all results in it highlighted. That way, we blur
+    the distinction between the individual results, but it is easier to oversee
+    where the results are.
+*   `start=0` a starting point in the result list;
+*   `end=len(results)` an end point in the result list;
+*   `lineart=True` whether to display a lineart image in addition (only relevant
+    for signs and quads)
 *   `withNodes=True` whether node numbers should be displayed;
 *   `lineNumbers=True` whether corresponding line numbers in the ATF source should
     be displayed;
@@ -365,8 +447,9 @@ Displays a list of query results.
 
 **Details**
 
-Every result/tablet will be preceded by a heading indicating the sequence number of the
-result/tablet and summary of the tuple of nodes, with or without the node numbers.
+Every result/tablet will be preceded by a heading indicating the sequence number
+of the result/tablet and summary of the tuple of nodes, with or without the node
+numbers.
 
 ### photo and lineart ###
 
