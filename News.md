@@ -9,6 +9,17 @@
 [searchTutorial](/Dans-labs/text-fabric/blob/master/docs/searchTutorial.ipynb)
 **after each major update**
 
+3.4.5
+=====
+
+2018-04-28
+
+Bhsa API:
+
+*   new functions `plain()` and `table()` for plainly representing nodes, tuples
+    and result lists, as opposed to the abundant representations by `pretty()` and
+    `show()`.
+
 3.4.4
 =====
 

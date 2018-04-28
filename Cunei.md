@@ -335,8 +335,8 @@ Displays the material that corresponds to a tuple of nodes in a simple way.
 *   `seqNumber` an arbitrary number which will be displayed in a heading above the
     display; this prepares the way for displaying query results, which are a
     sequence of tuples of nodes;
-*   `linked=0` the column number where we should add a link to the CDLI page of
-    the containing tablet
+*   `linked=1` the column number where we should add a link to the CDLI page of
+    the containing tablet (the first data column is column 1)
 *   `lineart=True` whether to display a lineart image in addition (only relevant
     for signs and quads)
 *   `withNodes=True` whether node numbers should be displayed;
@@ -397,10 +397,10 @@ table.
 **Takes**
 
 *   `results` a list of tuples of nodes, e.g. obtained by `CN.search()`;
-*   `start=0` a starting point in the result list;
+*   `start=1` a starting point in the result list;
 *   `end=len(results)` an end point in the result list;
-*   `linked=0` the column number where we should add a link to the CDLI page of
-    the containing tablet
+*   `linked=1` the column number where we should add a link to the CDLI page of
+    the containing tablet (the first data column is column 1)
 *   `lineart=True` whether to display a lineart image in addition (only relevant
     for signs and quads)
 *   `withNodes=True` whether node numbers should be displayed;
@@ -416,8 +416,7 @@ table.
 **Details**
 
 Every result/tablet will be preceded by a heading indicating the sequence number
-of the result/tablet and summary of the tuple of nodes, with or without the node
-numbers.
+of the result/tablet.
 
 ### show ###
 
@@ -431,7 +430,7 @@ rich HTML.
     one, we show all tablets with all results in it highlighted. That way, we blur
     the distinction between the individual results, but it is easier to oversee
     where the results are.
-*   `start=0` a starting point in the result list;
+*   `start=1` a starting point in the result list;
 *   `end=len(results)` an end point in the result list;
 *   `lineart=True` whether to display a lineart image in addition (only relevant
     for signs and quads)

@@ -57,6 +57,23 @@ Produces a link to SHEBANQ
 B.shbLink(100000)
 ```
 
+### plain ###
+
+Displays the material that corresponds to a node in a simple way.
+
+**Takes**
+
+*   `n` a node of arbitrary type;
+*   `linked=True` whether the result should be a link to SHEBANQ
+    to the appropriate book/chapter/verse;
+*   `withNodes=True` whether node numbers should be displayed;
+*   `asString=False` if `False`, displays markdown directly, otherwise returns the
+    markdown as a string.
+
+**Returns**
+
+*   the plain node representation in markdown if `asString`, otherwise nothing.
+
 ### pretty ###
 
 Displays the material that corresponds to a node in a rich way.
@@ -81,6 +98,26 @@ the words.
 
 If the node is a sentence, clause, phrase, etc, then exactly that constituent
 will be dislayed.
+
+### plainTuple ###
+
+Displays the material that corresponds to a tuple of nodes in a simple way.
+
+**Takes**
+
+*   `ns` an iterable (list, tuple, set, etc) of arbitrary nodes;
+*   `seqNumber` an arbitrary number which will be displayed in a heading above the
+    display; this prepares the way for displaying query results, which are a
+    sequence of tuples of nodes;
+*   `linked=1` the column number where we should add a link to SHEBANQ
+    (the first data column is column 1)
+*   `withNodes=True` whether node numbers should be displayed;
+*   `asString=False` if `False`, displays markdown directly, otherwise returns the
+    markdown as a string.
+
+**Returns**
+
+*   the plain tuple representation in markdown if `asString`, otherwise nothing.
 
 ### prettyTuple ###
 
@@ -119,6 +156,31 @@ Searches in the same way as `T.search()`.
 
 *   the results of the query as list; hence you can expect the number of results
     with `len()`.
+
+### table ###
+
+Displays a list of query results. The list is displayed as a compact markdown
+table.
+
+**Takes**
+
+*   `results` a list of tuples of nodes, e.g. obtained by `B.search()`;
+*   `start=1` a starting point in the result list;
+*   `end=len(results)` an end point in the result list;
+*   `linked=1` the column number where we should add a link to SHEBANQ
+    (the first data column is column 1)
+*   `withNodes=True` whether node numbers should be displayed;
+*   `asString=False` if `False`, displays markdown directly, otherwise returns the
+    markdown as a string.
+
+**Returns**
+
+*   the plain results representation in markdown if `asString`, otherwise nothing.
+
+**Details**
+
+Every result/verse will be preceded by a heading indicating the sequence number
+of the result/verse.
 
 ### show ###
 
