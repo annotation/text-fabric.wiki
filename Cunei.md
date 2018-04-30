@@ -259,6 +259,8 @@ Delivers a link to a tablet page on CDLI, to be placed in an output cell.
 *   a node of type `tablet` or a P-number;
 *   an optional `linkText=None` with the text of the link; if None, the P-number
     of the tablet will be used.
+*   `asString=False` if `False`, displays the formatted results directly, otherwise returns the
+    HTML as a string.
 
 **Returns**
 
@@ -272,6 +274,8 @@ Produces a link to a tablet on CDLI.
 
 *   an arbitrary node;
 *   `text=None` optional link text;
+*   `asString=False` if `False`, displays the formatted results directly, otherwise returns the
+    HTML as a string.
 
 **Returns**
 

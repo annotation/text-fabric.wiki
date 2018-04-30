@@ -9,6 +9,11 @@
 [searchTutorial](/Dans-labs/text-fabric/blob/master/docs/searchTutorial.ipynb)
 **after each major update**
 
+3.4.8
+=====
+
+Cunei: Prevented spurious `</div>` in nbviewer.
+
 3.4.7
 =====
 
