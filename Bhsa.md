@@ -66,7 +66,7 @@ Displays the material that corresponds to a node in a simple way.
 *   `n` a node of arbitrary type;
 *   `linked=True` whether the result should be a link to SHEBANQ
     to the appropriate book/chapter/verse;
-*   `withNodes=True` whether node numbers should be displayed;
+*   `withNodes=False` whether node numbers should be displayed;
 *   `asString=False` if `False`, displays markdown directly, otherwise returns the
     markdown as a string.
 
@@ -81,7 +81,7 @@ Displays the material that corresponds to a node in a rich way.
 **Takes**
 
 *   `n` a node of arbitrary type;
-*   `withNodes=True` whether node numbers should be displayed;
+*   `withNodes=False` whether node numbers should be displayed;
 *   `suppress=set()` a set of feature names that should NOT be displayed;
 
 **Returns**
@@ -111,7 +111,7 @@ Displays the material that corresponds to a tuple of nodes in a simple way.
     sequence of tuples of nodes;
 *   `linked=1` the column number where we should add a link to SHEBANQ
     (the first data column is column 1)
-*   `withNodes=True` whether node numbers should be displayed;
+*   `withNodes=False` whether node numbers should be displayed;
 *   `asString=False` if `False`, displays markdown directly, otherwise returns the
     markdown as a string.
 
@@ -130,7 +130,7 @@ Displays the material that corresponds to a node in a rich way.
     display; this prepares the way for displaying query results, which are a
     sequence of tuples of nodes;
 *   `item='Result'` is the caption for each displayed item;
-*   `withNodes=True` whether node numbers should be displayed;
+*   `withNodes=False` whether node numbers should be displayed;
 *   `suppress=set()` a set of feature names that should NOT be displayed;
 
 **Returns**
@@ -169,7 +169,7 @@ table.
 *   `end=len(results)` an end point in the result list;
 *   `linked=1` the column number where we should add a link to SHEBANQ
     (the first data column is column 1)
-*   `withNodes=True` whether node numbers should be displayed;
+*   `withNodes=False` whether node numbers should be displayed;
 *   `asString=False` if `False`, displays markdown directly, otherwise returns the
     markdown as a string.
 
@@ -195,7 +195,7 @@ Displays a list of query results.
     but it is easier to oversee where the results are;
 *   `start=0` a starting point in the result list;
 *   `end=len(results)` an end point in the result list;
-*   `withNodes=True` whether node numbers should be displayed;
+*   `withNodes=False` whether node numbers should be displayed;
 *   `suppress=set()` a set of feature names that should NOT be displayed;
 
 **Returns**

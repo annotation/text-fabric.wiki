@@ -9,13 +9,17 @@
 [searchTutorial](/Dans-labs/text-fabric/blob/master/docs/searchTutorial.ipynb)
 **after each major update**
 
-3.4.8-9
-=======
+3.4.8-9-10
+==========
 
-Cunei: Prevented spurious `</div>` in nbviewer.
+Various small fixes, such as:
 
-3.4.7
-=====
+*   Bhsa: Lexeme links in pretty displays.
+
+*   Cunei: Prevented spurious `</div>` in nbviewer.
+
+    3.4.7
+    =====
 
 Cunei: Modified local image names
 
