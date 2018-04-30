@@ -9,6 +9,16 @@
 [searchTutorial](/Dans-labs/text-fabric/blob/master/docs/searchTutorial.ipynb)
 **after each major update**
 
+3.4.7
+=====
+
+Cunei: Modified local image names
+
+3.4.6
+=====
+
+Small tweaks in search.
+
 3.4.5
 =====
 
@@ -404,9 +414,9 @@ Loading TF was not completely silent if `silent=True` was passed. Better now.
 
 *   Small fix in Search: the implementation of the relation operator `||`
     (disjoint slot sets) was faulty. Repaired.
-*   The [search
-    tutorial]\((/Dans-labs/text-fabric/blob/master/docs/searchTutorial.ipynb) got
-    an extra example: how to look for gaps. Gaps are not a primitive in the TF
+*   The
+    [search tutorial](/Dans-labs/text-fabric/blob/master/docs/searchTutorial.ipynb)
+    got an extra example: how to look for gaps. Gaps are not a primitive in the TF
     search language. Yet the language turns out to be powerful enough to look for
     gaps. This answers a question by Cody Kingham.
 

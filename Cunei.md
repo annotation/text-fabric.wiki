@@ -459,8 +459,8 @@ have, by default, a caption that links to the relevant page on CDLI.
 
 **Takes**
 
-*   one or more **nodes**; as far as they are of type tablet`,`quad`or`sign\`, a
-    photo or lineart will be looked up for them; instead of a node you mat also
+*   one or more **nodes**; as far as they are of type `tablet`, `quad` or `sign`,
+    a photo or lineart will be looked up for them; instead of a node you may also
     supply the P-number or the name of the sign or quad;
 *   an optional **key** (a string), specifying which of the available images for
     this node you want to use; if you want to know which keys are available for a

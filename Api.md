@@ -669,10 +669,10 @@ A **feature spec** may have these forms:
 
 form | meaning
 ---- | -------
-\* *key* | feature *key* may have any value except `None`
-\* *key*`!` | feature *key* must have value `None` (synonymous for: *key* has no value)
-\* *key*`=`*values* | feature *key* has one of the values specified
-\* *key*`~`*regular expression* | feature *key* has a value and it matches *regular expression*
+*key* | feature *key* may have any value except `None`
+*key*`!` | feature *key* must have value `None` (synonymous for: *key* has no value)
+*key*`=`*values* | feature *key* has one of the values specified
+*key*`~`*regular expression* | feature *key* has a value and it matches *regular expression*
 
 **Additional constraints**
 
@@ -680,13 +680,13 @@ form | meaning
 *   *key* must be a feature name that exists in the dataset. If it references a
     feature that is not yet loaded, the feature will be loaded automatically.
 *   *values* must be a `|` separated list of feature values, no quotes. No spaces
-    around the `|`. If you need a space or `|` or `\\` in a value, escape it by a
-    `\\`. Escape tabs and newlines as `\\t` and `\\n`.
+    around the `|`. If you need a space or `|` or `\` in a value, escape it by a
+    `\`. Escape tabs and newlines as `\t` and `\n`.
 *   *regular expression* must be a string that conforms to the Python
     [regular axpression syntax](https://docs.python.org/3/library/re.html#regular-expression-syntax)
-    *   If that syntax prescribes a`\\`, you have to write it twice.
+    *   If that syntax prescribes a`\`, you have to write it twice: `\`.
     *   If you need a space in your regular expression, you have to escape it with a
-        `\\`.
+        `\`.
     *   You can do regular expressions only on string valued features, not on
         number-valued features.
 
@@ -1194,10 +1194,15 @@ TF.importMQL(mqlFile, slotType=None, otext=None, meta=None)
 ```
 
 It is recommended to call this `importMQL` on a TF instance called with
-`locations=`targetDir`and`modules=['']`. Then the resulting features will be written in the`targetDir\`.
 
-In fact, the rules are exactly the same as for `TF.save()`, see [Saving
-features]\(#Saving features).
+```python
+locations=targetDir, modules=''
+```
+
+then the resulting features will be written in the targetDir.
+
+In fact, the rules are exactly the same as for `TF.save()`, see
+[Saving features](#Saving-features).
 
 You have to tell which object type in the MQL file acts as the slot type,
 because TF cannot see that on its own.
