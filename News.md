@@ -9,8 +9,8 @@
 [searchTutorial](/Dans-labs/text-fabric/blob/master/docs/searchTutorial.ipynb)
 **after each major update**
 
-3.4.8
-=====
+3.4.8-9
+=======
 
 Cunei: Prevented spurious `</div>` in nbviewer.
 
