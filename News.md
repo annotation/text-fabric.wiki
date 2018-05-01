@@ -9,8 +9,22 @@
 [searchTutorial](/Dans-labs/text-fabric/blob/master/docs/searchTutorial.ipynb)
 **after each major update**
 
-3.4.8-9-10
-==========
+3.4.11
+======
+
+2018-05-01
+
+Cunei
+
+*   cases are divided horizontally and vertically, alternatingly with their
+    nesting level;
+*   cases have a feature **depth** now, indicating at which level of nesting they
+    are.
+
+    3.4.8-9-10
+    ==========
+
+2018-04-30
 
 Various small fixes, such as:
 
@@ -18,8 +32,8 @@ Various small fixes, such as:
 
 *   Cunei: Prevented spurious `</div>` in nbviewer.
 
-    3.4.7
-    =====
+3.4.7
+=====
 
 Cunei: Modified local image names
 
