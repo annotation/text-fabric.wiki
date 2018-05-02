@@ -1341,6 +1341,24 @@ chapter **node**.
 themselves, keyed by chapter **headings**, and valued by mappings, keyed by
 verse **headings** and valued by the corresponding verse **node**.
 
+Miscellaneous
+=============
+
+## Banner and version
+
+You can call up a banner, showing the name and the version of the Text-Fabric
+library by means of
+
+```python
+TF.banner
+```
+
+And the version itself is in
+
+```python
+TF.version
+```
+
 * * *
 
 [Previous](Optimizations) - [Next](Roadmap)

@@ -9,6 +9,13 @@
 [searchTutorial](/Dans-labs/text-fabric/blob/master/docs/searchTutorial.ipynb)
 **after each major update**
 
+3.4.12
+======
+
+2018-05-02
+
+The Cunei and Bhsa APIs show the version of Text-Fabric that is being called.
+
 3.4.11
 ======
 

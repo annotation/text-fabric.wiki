@@ -86,5 +86,8 @@
     *   [`C.levDown`](Api#level-up-and-down)
     *   [`C.boundary`](Api#boundary)
     *   [`C.sections`](Api#sections)
+*   [Miscellaneous](Api#miscellaneous)
+    *   [`TF.banner`](Api#banner-and-version)
+    *   [`TF.version`](Api#version-and-version)
 
 [Create TF](CreateTF)
