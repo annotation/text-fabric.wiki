@@ -46,3 +46,4 @@ Examples:
 
 * `pretty(1) =` `[` The `]`
 * `pretty(100) =` `speaker1: `[phrase {` The `} {` great `} : [phrase(edited {`(his`}`
+* `pretty(1000) = `[phrase {` The `} {` great `} : {` man `}]`
