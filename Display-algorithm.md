@@ -127,7 +127,9 @@ If the node continues there, there will be no border. If the node starts or end 
 
 This is only an idea, and probably it will not work without a lot of additional care.
 
-Anyway, you're invited to come up with a surprising solution! Something out-of-the-box and yet practical.
+# Challenge to the reader
+
+**Anyway, you're invited to come up with a surprising solution! Something out-of-the-box and yet practical.**
 
 ## Additional requirements:
 
