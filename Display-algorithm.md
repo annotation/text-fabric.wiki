@@ -48,6 +48,14 @@ Examples:
 * `pretty(100) =` `speaker1: `[phrase {` The `} {` great `} : [phrase(edited {`(his`}`
 * `pretty(1000) = `[phrase {` The `} {` great `} : {` man `}]`
 
+Real examples:
+
+[BHSA](https://nbviewer.jupyter.org/github/annotation/tutorials/blob/master/bhsa/display.ipynb)
+[Uruk](https://nbviewer.jupyter.org/github/annotation/tutorials/blob/master/uruk/display.ipynb)
+[Old Babylonian](https://nbviewer.jupyter.org/github/annotation/tutorials/blob/master/oldbabylonian/display.ipynb)
+[DSS](https://nbviewer.jupyter.org/github/annotation/tutorials/blob/master/bhsa/dss.ipynb)
+
+
 ## Problem statement
 
 Given a set of nodes and their linking to slots, find a way to represent an arbitrary node the `plain` way and
