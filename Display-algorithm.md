@@ -155,3 +155,17 @@ This is only an idea, and probably it will not work without a lot of additional 
 Currently, there is still corpus dependent Python code in some apps.
 This whole effort is meant to reduce the size of that code.
 So we discourage new hooks for corpus dependent code.
+
+# Interested?
+
+Let me know!
+
+How?
+
+* Create an issue in this repo?
+* On Slack (ancient-data or etcbc) if you're already there?
+* Mail (dirk.roorda@dans.knaw.nl)
+
+What are the rewards?
+
+Recognition and involvement.
