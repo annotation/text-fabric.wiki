@@ -50,10 +50,10 @@ Examples:
 
 Real examples:
 
-[BHSA](https://nbviewer.jupyter.org/github/annotation/tutorials/blob/master/bhsa/display.ipynb)
-[Uruk](https://nbviewer.jupyter.org/github/annotation/tutorials/blob/master/uruk/display.ipynb)
-[Old Babylonian](https://nbviewer.jupyter.org/github/annotation/tutorials/blob/master/oldbabylonian/display.ipynb)
-[DSS](https://nbviewer.jupyter.org/github/annotation/tutorials/blob/master/bhsa/dss.ipynb)
+* [BHSA](https://nbviewer.jupyter.org/github/annotation/tutorials/blob/master/bhsa/display.ipynb)
+* [Uruk](https://nbviewer.jupyter.org/github/annotation/tutorials/blob/master/uruk/jumps.ipynb)
+* [Old Babylonian](https://nbviewer.jupyter.org/github/annotation/tutorials/blob/master/oldbabylonian/display.ipynb)
+* [DSS](https://nbviewer.jupyter.org/github/annotation/tutorials/blob/master/bhsa/dss.ipynb)
 
 
 ## Problem statement
