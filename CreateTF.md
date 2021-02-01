@@ -1,1 +1,1 @@
-This documentation has moved to https://dans-labs.github.io/text-fabric/
+This documentation has moved to https://annotation.github.io/text-fabric/tf
