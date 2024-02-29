@@ -164,7 +164,7 @@ How?
 
 * Create an issue in this repo?
 * On Slack (ancient-data or etcbc) if you're already there?
-* Mail (dirk.roorda@dans.knaw.nl)
+* Mail (text.annotation@icloud.com)
 
 What are the rewards?
 
